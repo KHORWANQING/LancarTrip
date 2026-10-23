@@ -1150,6 +1150,14 @@ def is_food_place(place):
     return category in {"food", "makanan"} or "restaurant" in category
 
 
+def displayed_operating_hours(place):
+    """Return the same stored hours that the Malay itinerary card displays."""
+    return (
+        getattr(place, "operating_hours_ms", None)
+        or getattr(place, "operating_hours", None)
+    )
+
+
 def check_attraction_opening_hours(operating_hours, scheduled_minutes):
     """Check an arrival time against an unambiguous daily opening interval.
 
@@ -1171,11 +1179,13 @@ def check_attraction_opening_hours(operating_hours, scheduled_minutes):
         # Full matches deliberately reject qualifiers such as "Approx.",
         # "Mon-Fri", "except holidays" and a second opening interval.
         match = re.fullmatch(
-            r"(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm)\s*[-–—]\s*"
-            r"(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm)", text
+            r"(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm|pg|ptg|pagi|petang|mlm)\s*[-–—]\s*"
+            r"(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm|pg|ptg|pagi|petang|mlm)", text
         )
         if match:
             h1, m1, period1, h2, m2, period2 = match.groups()
+            period1 = "am" if period1 in {"pg", "pagi"} else "pm" if period1 in {"ptg", "petang", "mlm"} else period1
+            period2 = "am" if period2 in {"pg", "pagi"} else "pm" if period2 in {"ptg", "petang", "mlm"} else period2
             opening = (int(h1) % 12 + (12 if period1 == "pm" else 0)) * 60 + int(m1 or 0)
             closing = (int(h2) % 12 + (12 if period2 == "pm" else 0)) * 60 + int(m2 or 0)
         else:
@@ -1207,11 +1217,52 @@ def check_attraction_opening_hours(operating_hours, scheduled_minutes):
     }
 
 
+ATTRACTION_SLOT_MINUTES = {"Morning": 10 * 60, "Afternoon": 14 * 60, "Evening": 17 * 60}
+ATTRACTION_SLOT_LABELS = {"Morning": "Pagi", "Afternoon": "Tengah hari", "Evening": "Malam"}
+
+
+def same_day_opening_candidates(detail, day_entries):
+    """Return advisory slots and their occupants, without changing the schedule.
+
+    These check only the target attraction's stored opening hours. Occupancy
+    refers to attraction slots, not free travel time or a validated swap.
+    """
+    hours = displayed_operating_hours(detail.place)
+    current = ATTRACTION_SLOT_MINUTES.get(detail.suggested_time)
+    if check_attraction_opening_hours(hours, current)["status"] != "conflict":
+        return []
+    candidates = []
+    for slot, minutes in ATTRACTION_SLOT_MINUTES.items():
+        if slot == detail.suggested_time:
+            continue
+        if check_attraction_opening_hours(hours, minutes)["status"] != "within_hours":
+            continue
+        occupants = [
+            {
+                "name": getattr(entry["detail"].place, "place_name", "Tarikan"),
+                "name_ms": getattr(entry["detail"].place, "place_name_ms", None),
+            }
+            for entry in day_entries
+            if entry["kind"] == "place"
+            and entry["detail"] is not detail
+            and entry["detail"].day_number == detail.day_number
+            and entry["detail"].suggested_time == slot
+        ]
+        candidates.append({
+            "slot": slot,
+            "label": ATTRACTION_SLOT_LABELS[slot],
+            "clock": f"{minutes // 60:02d}:{minutes % 60:02d}",
+            "occupied": bool(occupants),
+            "occupants": occupants,
+        })
+    return candidates
+
+
 def itinerary_schedule_by_day(itinerary, food_plan_by_day=None):
     """Merge sightseeing and meal stops into one chronological day timeline."""
     food_plan_by_day = food_plan_by_day or {}
-    place_time_order = {"Morning": 10 * 60, "Afternoon": 14 * 60, "Evening": 17 * 60}
-    place_time_labels = {"Morning": "Pagi", "Afternoon": "Tengah hari", "Evening": "Malam"}
+    place_time_order = ATTRACTION_SLOT_MINUTES
+    place_time_labels = ATTRACTION_SLOT_LABELS
     schedule = {day: [] for day in range(1, itinerary.duration + 1)}
     for detail in itinerary.details:
         if is_food_place(detail.place):
@@ -1223,8 +1274,9 @@ def itinerary_schedule_by_day(itinerary, food_plan_by_day=None):
             "sort_time": place_time_order.get(suggested_time, 10 * 60),
             "time": place_time_labels.get(suggested_time, "Pagi"),
             "detail": detail,
+            "operating_hours": displayed_operating_hours(detail.place),
             "opening_hours_check": check_attraction_opening_hours(
-                getattr(detail.place, "operating_hours", None), check_minutes
+                displayed_operating_hours(detail.place), check_minutes
             ),
             "scheduled_clock": (
                 f"{check_minutes // 60:02d}:{check_minutes % 60:02d}"
@@ -1241,6 +1293,9 @@ def itinerary_schedule_by_day(itinerary, food_plan_by_day=None):
             })
     for entries in schedule.values():
         entries.sort(key=lambda entry: entry["sort_time"])
+        for entry in entries:
+            if entry["kind"] == "place" and entry["opening_hours_check"]["status"] == "conflict":
+                entry["opening_candidates"] = same_day_opening_candidates(entry["detail"], entries)
     return schedule
 
 

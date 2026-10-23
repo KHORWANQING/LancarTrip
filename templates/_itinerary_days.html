@@ -44,11 +44,11 @@
               <p>{{ (detail.place.description_ms if session.get('language') == 'ms' and detail.place.description_ms else detail.place.description) or 'Tempat pelancongan yang disyorkan untuk destinasi ini.' }}</p>
               <div class="place-meta">
                 <span>{{ detail.place.address_ms if session.get('language') == 'ms' and detail.place.address_ms else detail.place.address }}</span>
-                {% set operating_hours = detail.place.operating_hours_ms or detail.place.operating_hours %}
+                {% set operating_hours = entry.operating_hours %}
                 {% set operating_hours = operating_hours|replace('Approx.', 'Anggaran')|replace('Approx', 'Anggaran')|replace('Open 24 hours', 'Buka 24 jam')|replace('Open daily', 'Buka setiap hari')|replace('open daily', 'Buka setiap hari')|replace('shops vary', 'waktu kedai berbeza')|replace('Check official calendar', 'Semak kalendar rasmi')|replace('Check official listing', 'Semak senarai rasmi')|replace('AM', 'PG')|replace('PM', 'PTG') %}
                 <span>{{ operating_hours }}</span>
-                {% if entry.opening_hours_check %}
-                  <span class="opening-hours-check{% if entry.opening_hours_check.status == 'conflict' %} text-danger{% else %} text-muted{% endif %}"
+                {% if entry.opening_hours_check and entry.opening_hours_check.status == 'conflict' %}
+                  <span class="opening-hours-check text-danger"
                         data-opening-status="{{ entry.opening_hours_check.status }}">
                     {% if entry.scheduled_clock %}Waktu cadangan: {{ entry.scheduled_clock }} · {% endif %}{{ entry.opening_hours_check.message }}
                   </span>
@@ -58,6 +58,29 @@
                 {% if ticket_fee and ticket_fee|lower not in ['free', 'no', 'none', 'gratis'] %}<span>Tiket: {{ ticket_fee }}</span>{% endif %}
                 <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={{ (detail.place.place_name ~ ', ' ~ detail.place.address)|urlencode }}">Buka di Google Maps</a>
               </div>
+              {% if entry.opening_hours_check and entry.opening_hours_check.status == 'conflict' %}
+                <div class="opening-hours-candidates small mt-2">
+                  <strong>Cadangan waktu lain pada hari yang sama</strong>
+                  {% if entry.opening_candidates %}
+                    <ul class="mb-2">
+                      {% for candidate in entry.opening_candidates %}
+                        <li>
+                          {{ candidate.label }} ({{ candidate.clock }}) ·
+                          {% if candidate.occupied %}
+                            Sudah diperuntukkan kepada:
+                            {% for occupant in candidate.occupants %}{{ occupant.name_ms if session.get('language') == 'ms' and occupant.name_ms else occupant.name }}{% if not loop.last %}, {% endif %}{% endfor %}.
+                          {% else %}
+                            Belum diperuntukkan kepada tarikan lain.
+                          {% endif %}
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% else %}
+                    <p class="mb-2">Tiada cadangan dalam slot pagi, tengah hari atau malam yang ditetapkan. Waktu lain perlu disemak dengan pengendali.</p>
+                  {% endif %}
+                  <p class="text-muted mb-0">Cadangan ini hanya berdasarkan semakan waktu operasi. Masa perjalanan dan tempoh lawatan masih perlu disemak. Setiap cadangan dinilai secara berasingan; jadual asal belum diubah.</p>
+                </div>
+              {% endif %}
             </div>
           </article>
         {% endif %}
