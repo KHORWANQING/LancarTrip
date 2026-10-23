@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Admin Login') }}{% endblock %}
+{% block content %}
+<div class="form-shell auth-shell">
+  <span class="eyebrow">{{ _('Administration') }}</span>
+  <h1>{{ _('Admin Login') }}</h1>
+  <p class="text-muted">{{ _('Access tourism data management and recommendation records.') }}</p>
+  <form method="post">
+    <label class="form-label" for="email">{{ _('Email') }}</label>
+    <input class="form-control mb-3" id="email" name="email" type="email" required>
+    <label class="form-label" for="password">{{ _('Password') }}</label>
+    <input class="form-control mb-3" id="password" name="password" type="password" required>
+    <button class="btn btn-primary w-100" type="submit">{{ _('Login') }}</button>
+  </form>
+  <a class="btn btn-link px-0 mt-2" href="{{ url_for('user.ai_dialog') }}">Kembali ke perancang perjalanan</a>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+[
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": 191,
+    "place_name": "Alor Setar Tower",
+    "destination": "Kedah",
+    "address": "Alor Setar, Kedah",
+    "latitude": 6.1245,
+    "longitude": 100.3675,
+    "verification_status": "verified",
+    "source_url": "https://tota.hamradio.my/towers/menara-alor-setar/"
+  }
+]

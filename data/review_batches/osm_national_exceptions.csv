@@ -1,0 +1,225 @@
+place_id,place_name,destination,category,existing_address,old_latitude,old_longitude,proposed_latitude,proposed_longitude,source_url,verification_status,verification_notes,osm_type,osm_id
+99,BOH Tea Centre Sungei Palas,Cameron Highlands,Nature,"Brinchang, 39100 Cameron Highlands, Pahang",,,,,https://www.openstreetmap.org/way/359315178,unresolved,No sufficiently similar OSM name,way,359315178
+101,The Sheep Sanctuary,Cameron Highlands,Nature,"Pasar Kea Farm, 39100 Brinchang, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+102,Cameron Lavender Garden,Cameron Highlands,Nature,"Tringkap, 39100 Cameron Highlands, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+103,Big Red Strawberry Farm,Cameron Highlands,Food,"Brinchang, 39100 Brinchang, Pahang",,,,,https://www.openstreetmap.org/node/5521455487,unresolved,No sufficiently similar OSM name,node,5521455487
+104,Cactus Valley,Cameron Highlands,Nature,"Pekan Brinchang, 39100 Brinchang, Pahang",,,,,https://www.openstreetmap.org/node/2609103342,unresolved,No sufficiently similar OSM name,node,2609103342
+106,Kea Farm Market,Cameron Highlands,Shopping,"Kea Farm, 39100 Brinchang, Pahang",,,,,https://www.openstreetmap.org/node/5960695485,unresolved,No sufficiently similar OSM name,node,5960695485
+148,Cameron Valley Tea House,Cameron Highlands,Food,"Batu 34, Jalan Besar, Cameron Highlands",,,,,https://www.openstreetmap.org/node/5579579962,unresolved,No sufficiently similar OSM name,node,5579579962
+149,MARDI Agro Technology Park,Cameron Highlands,Nature,"Tanah Rata, Cameron Highlands",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+150,Cameron Highlands Butterfly Garden,Cameron Highlands,Nature,"Kea Farm, Brinchang, Cameron Highlands",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+151,Cameron Highlands Bee Farm,Cameron Highlands,Nature,"Brinchang, Cameron Highlands",,,,,https://www.openstreetmap.org/node/5521455487,unresolved,No sufficiently similar OSM name,node,5521455487
+152,Raju's Hill Strawberry Farm,Cameron Highlands,Nature,"Kea Farm, Brinchang, Cameron Highlands",,,,,https://www.openstreetmap.org/node/5521455487,unresolved,No sufficiently similar OSM name,node,5521455487
+153,Robinson Falls,Cameron Highlands,Nature,"Tanah Rata, Cameron Highlands",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+154,Lata Iskandar Waterfall,Cameron Highlands,Nature,"Jalan Tapah-Cameron Highlands, Perak",,,,,https://www.openstreetmap.org/node/4264145689,unresolved,No sufficiently similar OSM name,node,4264145689
+155,Mount Brinchang Viewpoint,Cameron Highlands,Nature,"Brinchang, Cameron Highlands",,,,,https://www.openstreetmap.org/node/11861730981,unresolved,No sufficiently similar OSM name,node,11861730981
+265,Kedai Makan Tanah Rata,Cameron Highlands,Food,"Tanah Rata, Cameron Highlands",,,,,https://www.openstreetmap.org/node/7886604885,unresolved,No sufficiently similar OSM name,node,7886604885
+283,Restoran Hot Pot Time,Cameron Highlands,Food,"Brinchang, Cameron Highlands",,,,,https://www.openstreetmap.org/node/4574628489,unresolved,No sufficiently similar OSM name,node,4574628489
+284,Fatt Choi Coffee Cabin,Cameron Highlands,Food,"Brinchang, Cameron Highlands",,,,,https://www.openstreetmap.org/node/9957564987,needs_verification,Candidate requires manual name/address/branch confirmation,node,9957564987
+331,Singh Chapati,Cameron Highlands,Food,"Tanah Rata, Cameron Highlands",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+332,The Lord's Cafe,Cameron Highlands,Food,"Tanah Rata, Cameron Highlands",,,,,https://www.openstreetmap.org/node/2244450691,unresolved,No sufficiently similar OSM name,node,2244450691
+93,Genting SkyWorlds Theme Park,Genting Highlands,Theme Park,"Genting Highlands, 69000 Bentong, Pahang",,,,,https://www.openstreetmap.org/node/8356509378,unresolved,No sufficiently similar OSM name,node,8356509378
+95,Awana SkyWay Cable Car,Genting Highlands,Nature,"Awana Transportation Hub, 69000 Genting Highlands, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+96,Chin Swee Caves Temple,Genting Highlands,Heritage,"Genting Highlands, 69000 Genting Highlands, Pahang",,,,,https://www.openstreetmap.org/node/5855931296,unresolved,No sufficiently similar OSM name,node,5855931296
+97,SkyAvenue & Casino De Genting,Genting Highlands,Shopping,"Genting Highlands, 69000 Genting Highlands, Pahang",,,,,https://www.openstreetmap.org/node/8356509378,unresolved,No sufficiently similar OSM name,node,8356509378
+98,Genting Highlands Premium Outlets,Genting Highlands,Shopping,"KM13, 69000 Genting Highlands, Pahang",,,,,https://www.openstreetmap.org/node/8356509378,unresolved,No sufficiently similar OSM name,node,8356509378
+248,Restoran Nasi Lemak Angah,Genting Highlands,Food,"Genting Highlands, Pahang",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+282,Kafe Awana,Genting Highlands,Food,"Genting Highlands, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+334,Ming Ren Xuan,Genting Highlands,Food,"Genting Highlands, Pahang",,,,,https://www.openstreetmap.org/node/2902909330,unresolved,No sufficiently similar OSM name,node,2902909330
+433,Ripley's Believe It or Not! Genting,Genting Highlands,Museum,"SkyAvenue, Genting Highlands, Pahang",,,,,https://www.openstreetmap.org/node/8356509378,unresolved,No sufficiently similar OSM name,node,8356509378
+434,Genting Strawberry Leisure Farm,Genting Highlands,Nature,"Gohtong Jaya, Genting Highlands, Pahang",,,,,https://www.openstreetmap.org/node/8356509378,unresolved,No sufficiently similar OSM name,node,8356509378
+435,Happy Bee Farm,Genting Highlands,Nature,"Gohtong Jaya, Genting Highlands, Pahang",,,,,https://www.openstreetmap.org/node/11198888680,unresolved,No sufficiently similar OSM name,node,11198888680
+437,Muzium Seni Digital Genting,Genting Highlands,Museum,"Genting Highlands, Pahang",,,,,https://www.openstreetmap.org/node/8356509378,unresolved,No sufficiently similar OSM name,node,8356509378
+438,Taman Rekreasi Gohtong Jaya,Genting Highlands,Nature,"Gohtong Jaya, Genting Highlands, Pahang",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+156,Sam Poh Tong Temple,Ipoh,Heritage,"Gunung Rapat, Ipoh, Perak",,,,,https://www.openstreetmap.org/node/5855931296,unresolved,No sufficiently similar OSM name,node,5855931296
+157,Ipoh Old Town,Ipoh,Heritage,"Old Town, Ipoh, Perak",,,,,https://www.openstreetmap.org/way/299647034,unresolved,No sufficiently similar OSM name,way,299647034
+277,Ipoh Old Town White Coffee,Ipoh,Food,"Bandaraya Ipoh, Perak",,,,,https://www.openstreetmap.org/way/299647034,unresolved,No sufficiently similar OSM name,way,299647034
+278,Restoran Thean Chun,Ipoh,Food,"Jalan Bandar Timah, Ipoh, Perak",,,,,https://www.openstreetmap.org/node/4574628489,unresolved,No sufficiently similar OSM name,node,4574628489
+439,Stesen Kereta Api Ipoh,Ipoh,Heritage,"Jalan Panglima Bukit Gantang Wahab, Ipoh, Perak",,,,,https://www.openstreetmap.org/way/299647034,unresolved,No sufficiently similar OSM name,way,299647034
+440,Menara Jam Memorial Birch Ipoh,Ipoh,Heritage,"Dataran Ipoh, Ipoh, Perak",,,,,https://www.openstreetmap.org/way/299647034,unresolved,No sufficiently similar OSM name,way,299647034
+441,Muzium Darul Ridzuan Ipoh,Ipoh,Museum,"Jalan Panglima Bukit Gantang Wahab, Ipoh, Perak",,,,,https://www.openstreetmap.org/way/299647034,unresolved,No sufficiently similar OSM name,way,299647034
+442,Taman Rekreasi Gunung Lang Ipoh,Ipoh,Nature,"Jalan Kuala Kangsar, Ipoh, Perak",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+443,Masjid Negeri Perak,Ipoh,Heritage,"Jalan Sultan Idris Shah, Ipoh, Perak",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+444,Taman Tema Animasi MAPS Ipoh,Ipoh,Theme Park,"Meru Raya, Ipoh, Perak",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+445,Laluan Sungai Kinta Ipoh,Ipoh,Nature,"Pusat bandar Ipoh, Perak",,,,,https://www.openstreetmap.org/way/299647034,unresolved,No sufficiently similar OSM name,way,299647034
+166,Johor Bahru Old Chinese Temple,Johor,Heritage,"Jalan Trus, Johor Bahru, Johor",,,,,https://www.openstreetmap.org/node/5855931296,unresolved,No sufficiently similar OSM name,node,5855931296
+167,Sultan Abu Bakar State Mosque,Johor,Heritage,"Jalan Skudai, Johor Bahru, Johor",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+168,Sultan Abu Bakar Royal Palace Museum,Johor,Museum,"Istana Besar, Johor Bahru, Johor",,,,,https://www.openstreetmap.org/node/4286639513,unresolved,No sufficiently similar OSM name,node,4286639513
+169,Danga Bay,Johor,Nature,"Johor Bahru, Johor",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+171,Desaru Fruit Farm,Johor,Nature,"Sungai Cemaran, Desaru, Johor",,,,,https://www.openstreetmap.org/node/5521455487,unresolved,No sufficiently similar OSM name,node,5521455487
+172,Endau-Rompin National Park,Johor,Nature,Johor-Pahang border,,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+249,Medan Selera Johor,Johor,Food,"Johor Bahru, Johor",,,,,https://www.openstreetmap.org/node/10946614751,unresolved,No sufficiently similar OSM name,node,10946614751
+267,IT Roo Cafe,Johor,Food,"Jalan Dhoby, Johor Bahru, Johor",,,,,https://www.openstreetmap.org/node/2244450691,unresolved,No sufficiently similar OSM name,node,2244450691
+292,Kacang Pool Haji,Johor,Food,"Johor Bahru, Johor",,,,,https://www.openstreetmap.org/way/579172007,unresolved,No sufficiently similar OSM name,way,579172007
+293,Restoran ZZ Sup Tulang,Johor,Food,"Johor Bahru, Johor",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+294,Warong Saga,Johor,Food,"Johor Bahru, Johor",,,,,https://www.openstreetmap.org/node/4370656625,unresolved,No sufficiently similar OSM name,node,4370656625
+401,Taman Negara Johor Endau-Rompin Peta,Johor,Nature,"Kahang, Johor",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+402,Zoo Johor,Johor,Nature,"Johor Bahru, Johor",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+403,Air Terjun Kota Tinggi,Johor,Nature,"Kota Tinggi, Johor",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+250,Warong Selera Kampung,Kedah,Food,"Alor Setar, Kedah",,,,,https://www.openstreetmap.org/node/10946614751,unresolved,No sufficiently similar OSM name,node,10946614751
+268,Kedai Kopi Kim Heong,Kedah,Food,"Alor Setar, Kedah",,,,,https://www.openstreetmap.org/node/7886604885,needs_verification,Candidate requires manual name/address/branch confirmation,node,7886604885
+295,Laksa Teluk Kechai,Kedah,Food,"Kuala Kedah, Kedah",,,,,https://www.openstreetmap.org/node/4212227495,unresolved,No sufficiently similar OSM name,node,4212227495
+354,Muzium Negeri Kedah,Kedah,Museum,"Alor Setar, Kedah",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+358,Rumah Kelahiran Tun Dr Mahathir,Kedah,Museum,"Alor Setar, Kedah",,,,,https://www.openstreetmap.org/node/8307728617,unresolved,No sufficiently similar OSM name,node,8307728617
+360,Tanjung Chali,Kedah,Nature,"Alor Setar, Kedah",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+225,Kota Bharu State Museum,Kelantan,Museum,"Kota Bharu, Kelantan",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+226,Kampung Kraftangan,Kelantan,Shopping,"Kota Bharu, Kelantan",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+251,Medan Selera Wakaf Che Yeh,Kelantan,Food,"Kota Bharu, Kelantan",,,,,https://www.openstreetmap.org/node/10946614751,unresolved,No sufficiently similar OSM name,node,10946614751
+256,Warung Pantai Cahaya Bulan,Kelantan,Food,"Pantai Cahaya Bulan, Kota Bharu, Kelantan",,,,,https://www.openstreetmap.org/node/5937992866,unresolved,No sufficiently similar OSM name,node,5937992866
+272,Restoran Yati Ayam Percik,Kelantan,Food,"Kota Bharu, Kelantan",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+297,Restoran Nasi Ulam Cikgu,Kelantan,Food,"Kota Bharu, Kelantan",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+298,Restoran Kak Mah Nasi Kerabu,Kelantan,Food,"Kota Bharu, Kelantan",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+299,Kedai Kopi Pok Loh,Kelantan,Food,"Kota Bharu, Kelantan",,,,,https://www.openstreetmap.org/node/7886604885,needs_verification,Candidate requires manual name/address/branch confirmation,node,7886604885
+369,Muzium Perang Bank Kerapu,Kelantan,Museum,"Kota Bharu, Kelantan",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+372,Masjid Muhammadi,Kelantan,Heritage,"Kota Bharu, Kelantan",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+373,Muzium Kraftangan Kelantan,Kelantan,Museum,"Kota Bharu, Kelantan",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+375,Taman Negara Gunung Stong,Kelantan,Nature,"Dabong, Kelantan",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+376,Pasar Siti Khadijah,Kelantan,Shopping,"Kota Bharu, Kelantan",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+69,Petronas Twin Towers,Kuala Lumpur,Heritage,"Kuala Lumpur City Centre, 50088 Kuala Lumpur",,,,,https://www.openstreetmap.org/way/1026830206,unresolved,No sufficiently similar OSM name,way,1026830206
+70,KL Tower,Kuala Lumpur,Heritage,"2 Jalan Punchak, Off Jalan P. Ramlee, 50250 Kuala Lumpur",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+71,Batu Caves,Kuala Lumpur,Heritage,"Gombak, 68100 Batu Caves, Selangor",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+72,Merdeka Square & Sultan Abdul Samad Building,Kuala Lumpur,Heritage,"Jalan Raja, City Centre, 50050 Kuala Lumpur",,,,,https://www.openstreetmap.org/node/6592318485,unresolved,No sufficiently similar OSM name,node,6592318485
+73,Aquaria KLCC,Kuala Lumpur,Theme Park,"Kuala Lumpur Convention Centre, 50088 Kuala Lumpur",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+74,KL Bird Park,Kuala Lumpur,Nature,"KL Bird Park, 920, Jalan Cenderawasih, 50480 Kuala Lumpur",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+75,Petaling Street & Kwai Chai Hong,Kuala Lumpur,Food,"Chinatown, 50000 Kuala Lumpur",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+76,National Museum of Malaysia,Kuala Lumpur,Museum,"Jalan Damansara, 50566 Kuala Lumpur",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+78,Perdana Botanical Garden,Kuala Lumpur,Nature,"Jalan Kebun Bunga, Tasik Perdana, 50480 Kuala Lumpur",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+116,Kuala Lumpur City Centre Park,Kuala Lumpur,Nature,"KLCC, Kuala Lumpur",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+118,Thean Hou Temple,Kuala Lumpur,Heritage,"65 Persiaran Endah, Kuala Lumpur",,,,,https://www.openstreetmap.org/node/5855931296,unresolved,No sufficiently similar OSM name,node,5855931296
+123,Kuala Lumpur Deer Park,Kuala Lumpur,Nature,"Lake Gardens, Kuala Lumpur",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+124,Titiwangsa Lake Gardens,Kuala Lumpur,Nature,"Jalan Tun Razak, Kuala Lumpur",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+125,Royal Selangor Visitor Centre,Kuala Lumpur,Museum,"Setapak, Kuala Lumpur",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+128,Merdeka 118 Park and Viewpoint,Kuala Lumpur,Heritage,"Bandar Merdeka, Kuala Lumpur",,,,,https://www.openstreetmap.org/node/11861730981,unresolved,No sufficiently similar OSM name,node,11861730981
+321,Restoran Village Park,Kuala Lumpur,Food,"Damansara, Kuala Lumpur",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+324,Kampung Baru Night Market,Kuala Lumpur,Food,"Kampung Baru, Kuala Lumpur",,,,,https://www.openstreetmap.org/node/5960695485,unresolved,No sufficiently similar OSM name,node,5960695485
+259,Restoran Kak Yan,Langkawi,Food,"Kuah, Langkawi, Kedah",,,,,https://www.openstreetmap.org/node/4574628489,unresolved,No sufficiently similar OSM name,node,4574628489
+260,Scarborough Fish & Chips,Langkawi,Food,"Jalan Ulu Melaka, Langkawi, Kedah",,,,,https://www.openstreetmap.org/node/6217975288,unresolved,No sufficiently similar OSM name,node,6217975288
+328,Orkid Ria Seafood Restaurant,Langkawi,Food,"Pantai Cenang, Langkawi, Kedah",,,,,https://www.openstreetmap.org/node/4741036991,unresolved,No sufficiently similar OSM name,node,4741036991
+329,Wonderland Food Store,Langkawi,Food,"Kuah, Langkawi, Kedah",,,,,https://www.openstreetmap.org/node/7208228386,unresolved,No sufficiently similar OSM name,node,7208228386
+2,A Famosa,Melaka,Heritage,"Bandar Hilir, 75000 Melaka, Malaysia",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+4,The Stadthuys,Melaka,Historic Building,"Jalan Gereja, Bandar Hilir, 75000 Melaka, Malaysia",,,,,https://www.openstreetmap.org/way/354761088,needs_verification,Candidate requires manual name/address/branch confirmation,way,354761088
+5,Melaka River Cruise,Melaka,Nature,"Jeti Muara Sungai Melaka, Jalan Persisiran Bunga Raya, 75100 Melaka, Malaysia",,,,,https://www.openstreetmap.org/node/6197241186,unresolved,No sufficiently similar OSM name,node,6197241186
+42,A Famosa Fort,Melaka,Historical Fort,"Jalan Parameswara, Bandar Hilir, 78000 Melaka",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+43,St. Paul's Hill & Church,Melaka,History & Heritage,"Jalan St. Paul, 75000 Melaka",,,,,https://www.openstreetmap.org/node/12395392021,unresolved,No sufficiently similar OSM name,node,12395392021
+45,Maritime Museum of Melaka,Melaka,Museum,"Jalan Merdeka, Bandar Hilir, 78000 Melaka",,,,,https://www.openstreetmap.org/node/6197241186,unresolved,No sufficiently similar OSM name,node,6197241186
+47,Kampung Kling Mosque,Melaka,Heritage,"Jalan Kampung Kling, 75200 Melaka",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+48,Baba & Nyonya Heritage Museum,Melaka,Museum,"48-50,Jalan Tun Tan Cheng Lock, 75200 Melaka",,,,,https://www.openstreetmap.org/node/6601382198,unresolved,No sufficiently similar OSM name,node,6601382198
+49,Melaka Straits Mosque,Melaka,Heritage,"Jalan Tanjung Kling, 76450 Melaka",,,,,https://www.openstreetmap.org/node/6197241186,unresolved,No sufficiently similar OSM name,node,6197241186
+51,A'Famosa Resort,Melaka,Resort,"Jalan Kemus, Alor Gajah, 78000 Melaka",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+52,Melaka Zoo,Melaka,Zoo,"Jalan Zoo, 75450 Melaka",,,,,https://www.openstreetmap.org/node/6197241186,needs_verification,Candidate requires manual name/address/branch confirmation,node,6197241186
+53,Taman Mini Malaysia & ASEAN,Melaka,Theme Park,"Jalan Paya Rumput, 76300 Melaka",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+54,Melaka Crocodile & Recreational Park,Melaka,Park,"Jalan Paya Rumput, 76300 Melaka",,,,,https://www.openstreetmap.org/node/6197241186,unresolved,No sufficiently similar OSM name,node,6197241186
+55,Melaka Wonderland,Melaka,Water Park,"Jalan Ayer Keroh, 75450 Melaka",,,,,https://www.openstreetmap.org/node/6197241186,unresolved,No sufficiently similar OSM name,node,6197241186
+57,Klebang Beach,Melaka,Nature,"Klebang, 75450 Melaka",,,,,https://www.openstreetmap.org/node/5657856844,unresolved,No sufficiently similar OSM name,node,5657856844
+60,Hang Tuah Centre,Melaka,Heritage,"Jalan Hang Tuah, 75300 Melaka",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+62,The Shore Sky Tower,Melaka,Observation Tower,"Jalan Pantai, 75100 Melaka",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+146,Encore Melaka,Melaka,Arts,"Kota Melaka, Melaka",,,,,https://www.openstreetmap.org/node/6197241186,unresolved,No sufficiently similar OSM name,node,6197241186
+147,Melaka River Walk,Melaka,Heritage,Melaka city centre,,,,,https://www.openstreetmap.org/node/6197241186,unresolved,No sufficiently similar OSM name,node,6197241186
+253,Ee Ji Ban Chicken Rice Ball,Melaka,Food,"Jalan Melaka Raya, Melaka",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+275,Jonker 88,Melaka,Food,"Jalan Hang Jebat, Melaka",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+301,McQuek's Satay Celup,Melaka,Food,"Bandar Hilir, Melaka",,,,,https://www.openstreetmap.org/node/4307210089,unresolved,No sufficiently similar OSM name,node,4307210089
+302,D'Tiffin Malaysia,Melaka,Food,"Jalan Hang Jebat, Melaka",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+303,Cendol Jam Besar,Melaka,Food,"Bandar Hilir, Melaka",,,,,https://www.openstreetmap.org/node/274829806,unresolved,No sufficiently similar OSM name,node,274829806
+216,Port Dickson Beach,Negeri Sembilan,Nature,"Port Dickson, Negeri Sembilan",,,,,https://www.openstreetmap.org/node/5657856844,unresolved,No sufficiently similar OSM name,node,5657856844
+217,Muzium Diraja Seri Menanti,Negeri Sembilan,Museum,"Seri Menanti, Negeri Sembilan",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+218,Kota Lukut Museum and Fort,Negeri Sembilan,Heritage,"Lukut, Negeri Sembilan",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+254,Restoran Seri Menanti,Negeri Sembilan,Food,"Seri Menanti, Negeri Sembilan",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+281,Restoran Seri Mesra,Negeri Sembilan,Food,"Port Dickson, Negeri Sembilan",,,,,https://www.openstreetmap.org/node/4574628489,unresolved,No sufficiently similar OSM name,node,4574628489
+305,Aunty Aini's Garden Cafe,Negeri Sembilan,Food,"Nilai, Negeri Sembilan",,,,,https://www.openstreetmap.org/node/2244450691,unresolved,No sufficiently similar OSM name,node,2244450691
+306,Restoran Wadi Ar-Raudah,Negeri Sembilan,Food,"Seremban, Negeri Sembilan",,,,,https://www.openstreetmap.org/node/4574628489,unresolved,No sufficiently similar OSM name,node,4574628489
+377,Muzium Negeri Sembilan,Negeri Sembilan,Museum,"Seremban, Negeri Sembilan",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+378,Taman Tasik Seremban,Negeri Sembilan,Nature,"Seremban, Negeri Sembilan",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+380,Pusat Eko-Pelajaran Sungai Menyala,Negeri Sembilan,Nature,"Port Dickson, Negeri Sembilan",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+381,Taman Negeri Kenaboi,Negeri Sembilan,Nature,"Jelebu, Negeri Sembilan",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+382,Kuil Sri Balathandayuthapani,Negeri Sembilan,Heritage,"Seremban, Negeri Sembilan",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+384,Alive 3D Art Gallery,Negeri Sembilan,Museum,"Port Dickson, Negeri Sembilan",,,,,https://www.openstreetmap.org/node/4683146489,unresolved,No sufficiently similar OSM name,node,4683146489
+177,Taman Negara National Park,Pahang,Nature,"Kuala Tahan, Pahang",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+178,Taman Negara Canopy Walkway,Pahang,Nature,"Kuala Tahan, Pahang",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+179,Kuala Gandah Elephant Conservation Centre,Pahang,Nature,"Lanchang, Pahang",,,,,https://www.openstreetmap.org/node/11637227942,unresolved,No sufficiently similar OSM name,node,11637227942
+180,Fraser's Hill,Pahang,Nature,"Raub, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+181,Bukit Tinggi Berjaya Hills,Pahang,Nature,"Bukit Tinggi, Bentong, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+182,Janda Baik,Pahang,Nature,"Bentong, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+261,Restoran Tepi Sungai,Pahang,Food,"Kuala Tahan, Pahang",,,,,https://www.openstreetmap.org/node/4574628489,unresolved,No sufficiently similar OSM name,node,4574628489
+307,Kula Cakes,Pahang,Food,"Kuantan, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+308,Restoran Sara Thai,Pahang,Food,"Kuantan, Pahang",,,,,https://www.openstreetmap.org/node/4574628489,unresolved,No sufficiently similar OSM name,node,4574628489
+309,Restoran Terminal Satay Zul,Pahang,Food,"Kuantan, Pahang",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+310,Gobang Maju Patin,Pahang,Food,"Kuantan, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+410,Masjid Negeri Pahang,Pahang,Heritage,"Kuantan, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+412,Pusat Pemuliharaan Penyu Cherating,Pahang,Nature,"Cherating, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+415,Muzium Sultan Abu Bakar Pekan,Pahang,Museum,"Pekan, Pahang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+416,Taman Esplanad Kuantan,Pahang,Nature,"Kuantan, Pahang",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+161,Royal Belum State Park,Perak,Nature,"Gerik, Perak",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+163,Taiping Zoo and Night Safari,Perak,Nature,"Taiping, Perak",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+164,Matang Mangrove Forest Reserve,Perak,Nature,"Matang, Perak",,,,,https://www.openstreetmap.org/node/5047462824,unresolved,No sufficiently similar OSM name,node,5047462824
+262,Restoran Tasik Temenggor,Perak,Food,"Gerik, Perak",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+263,Kedai Kopi Taiping,Perak,Food,"Bandar Taiping, Perak",,,,,https://www.openstreetmap.org/node/7886604885,unresolved,No sufficiently similar OSM name,node,7886604885
+311,Restoran FMS,Perak,Food,"Jalan Sultan Idris Shah, Ipoh, Perak",,,,,https://www.openstreetmap.org/node/4574628489,needs_verification,Candidate requires manual name/address/branch confirmation,node,4574628489
+419,Muzium Geologi Ipoh,Perak,Museum,"Ipoh, Perak",,,,,https://www.openstreetmap.org/way/299647034,unresolved,No sufficiently similar OSM name,way,299647034
+421,Kinta Riverwalk,Perak,Nature,"Ipoh, Perak",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+423,Masjid Ubudiah,Perak,Heritage,"Kuala Kangsar, Perak",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+425,Jambatan Victoria,Perak,Heritage,"Kuala Kangsar, Perak",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+257,Kedai Makanan Laut Kuala Perlis,Perlis,Food,"Kuala Perlis, Perlis",,,,,https://www.openstreetmap.org/node/7886604885,unresolved,No sufficiently similar OSM name,node,7886604885
+314,Restoran Nelayan Kuala Perlis,Perlis,Food,"Kuala Perlis, Perlis",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+315,Laksa Kak Su,Perlis,Food,"Kangar, Perlis",,,,,https://www.openstreetmap.org/node/4212227495,unresolved,No sufficiently similar OSM name,node,4212227495
+316,Warung Pokok Sawa,Perlis,Food,"Kangar, Perlis",,,,,https://www.openstreetmap.org/node/5937992866,unresolved,No sufficiently similar OSM name,node,5937992866
+367,Galeri Diraja Arau,Perlis,Heritage,"Arau, Perlis",,,,,https://www.openstreetmap.org/way/23780849,unresolved,No sufficiently similar OSM name,way,23780849
+368,Padang Besar,Perlis,Shopping,"Padang Besar, Perlis",,,,,https://www.openstreetmap.org/way/655690128,unresolved,No sufficiently similar OSM name,way,655690128
+134,Street of Harmony,Pulau Pinang,Heritage,"Jalan Masjid Kapitan Keling, George Town, Pulau Pinang",,,,,https://www.openstreetmap.org/node/5042522621,unresolved,No sufficiently similar OSM name,node,5042522621
+140,Penang Peranakan Mansion,Pulau Pinang,Museum,"29 Church Street, George Town, Pulau Pinang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+145,Penang Botanic Gardens Waterfall,Pulau Pinang,Nature,"Jalan Kebun Bunga, George Town, Pulau Pinang",,,,,https://www.openstreetmap.org/node/4264145689,unresolved,No sufficiently similar OSM name,node,4264145689
+276,Restoran Line Clear,Pulau Pinang,Food,"George Town, Pulau Pinang",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+317,Siam Road Char Kway Teow,Pulau Pinang,Food,"Jalan Siam, George Town, Pulau Pinang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+318,Deens Maju Nasi Kandar,Pulau Pinang,Food,"Jalan Gurdwara, George Town, Pulau Pinang",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+319,Air Itam Laksa,Pulau Pinang,Food,"Air Itam, Pulau Pinang",,,,,https://www.openstreetmap.org/node/4212227495,unresolved,No sufficiently similar OSM name,node,4212227495
+320,Cecil Street Market,Pulau Pinang,Food,"Lebuh Cecil, George Town, Pulau Pinang",,,,,https://www.openstreetmap.org/node/5960695485,unresolved,No sufficiently similar OSM name,node,5960695485
+258,Medan Selera Putrajaya,Putrajaya,Food,"Presint 1, Putrajaya",,,,,https://www.openstreetmap.org/node/10946614751,unresolved,No sufficiently similar OSM name,node,10946614751
+325,Restoran Selera Putra,Putrajaya,Food,"Presint 1, Putrajaya",,,,,https://www.openstreetmap.org/node/10946614751,needs_verification,Candidate requires manual name/address/branch confirmation,node,10946614751
+427,Jambatan Seri Wawasan,Putrajaya,Heritage,Putrajaya,,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+428,Perdana Putra,Putrajaya,Heritage,"Persiaran Perdana, Putrajaya",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+429,Tasik Putrajaya,Putrajaya,Nature,Putrajaya,,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+430,Astaka Maghribi,Putrajaya,Heritage,"Taman Persahabatan, Putrajaya",,,,,https://www.openstreetmap.org/node/6395034868,unresolved,No sufficiently similar OSM name,node,6395034868
+432,Taman Ekuin Putrajaya,Putrajaya,Nature,"Presint 5, Putrajaya",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+238,Pasar Besar Kota Kinabalu,Sabah,Food,"Jalan Tun Fuad Stephens, Kota Kinabalu, Sabah",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+239,The Waterfront,Sabah,Food,"Jalan Tun Fuad Stephens, Kota Kinabalu, Sabah",,,,,https://www.openstreetmap.org/node/13105833727,needs_verification,Candidate requires manual name/address/branch confirmation,node,13105833727
+240,Limau & Linen,Sabah,Food,"Kota Kinabalu, Sabah",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+241,Mamasita Mexican Restaurant,Sabah,Food,"Kota Kinabalu, Sabah",,,,,https://www.openstreetmap.org/node/4741036991,unresolved,No sufficiently similar OSM name,node,4741036991
+289,Restoran D'Place Kinabalu,Sabah,Food,"Kota Kinabalu, Sabah",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+291,Welcome Tea House,Sabah,Food,"Kota Kinabalu, Sabah",,,,,https://www.openstreetmap.org/node/5579579962,unresolved,No sufficiently similar OSM name,node,5579579962
+335,Happy Place,Sabah,Food,"Kota Kinabalu, Sabah",,,,,https://www.openstreetmap.org/node/11198888680,unresolved,No sufficiently similar OSM name,node,11198888680
+337,Tana Borneo,Sabah,Food,"Kota Kinabalu, Sabah",,,,,https://www.openstreetmap.org/node/9564999088,unresolved,No sufficiently similar OSM name,node,9564999088
+338,OITOM,Sabah,Food,"Kota Kinabalu, Sabah",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+340,Housia Cafe,Sabah,Food,"Kota Kinabalu, Sabah",,,,,https://www.openstreetmap.org/node/2244450691,unresolved,No sufficiently similar OSM name,node,2244450691
+341,My Native Sabah,Sabah,Food,"Kota Kinabalu, Sabah",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+342,Borneo Spice,Sabah,Food,"Penampang, Sabah",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+242,Lepau Restaurant,Sarawak,Food,"Jalan Haji Taha, Kuching, Sarawak",,,,,https://www.openstreetmap.org/node/4741036991,needs_verification,Candidate requires manual name/address/branch confirmation,node,4741036991
+243,Top Spot Food Court,Sarawak,Food,"Jalan Bukit Mata, Kuching, Sarawak",,,,,https://www.openstreetmap.org/node/7208228386,unresolved,No sufficiently similar OSM name,node,7208228386
+244,White Barouk,Sarawak,Food,"Kuching, Sarawak",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+245,Petanak Central Market,Sarawak,Food,"Jalan Petanak, Kuching, Sarawak",,,,,https://www.openstreetmap.org/node/5326820924,unresolved,No sufficiently similar OSM name,node,5326820924
+246,Open Air Market Kuching,Sarawak,Food,"Jalan Market, Kuching, Sarawak",,,,,https://www.openstreetmap.org/node/5960695485,unresolved,No sufficiently similar OSM name,node,5960695485
+247,Song Kheng Hai Hawker Centre,Sarawak,Food,"Jalan Padungan, Kuching, Sarawak",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+285,Benson Seafood Centre,Sarawak,Food,"Kuching, Sarawak",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+287,Lau Ya Keng Food Court,Sarawak,Food,"Kuching, Sarawak",,,,,https://www.openstreetmap.org/node/7208228386,unresolved,No sufficiently similar OSM name,node,7208228386
+344,Kubah Ria Food Centre,Sarawak,Food,"Kuching, Sarawak",,,,,https://www.openstreetmap.org/node/7208228386,unresolved,No sufficiently similar OSM name,node,7208228386
+130,i-City Shah Alam,Selangor,Theme Park,"i-City, Shah Alam, Selangor",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+131,National Botanic Gardens Shah Alam,Selangor,Nature,"Bukit Cahaya Seri Alam, Shah Alam, Selangor",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+133,Kuala Selangor Fireflies Park,Selangor,Nature,"Kampung Kuantan, Kuala Selangor",,,,,https://www.openstreetmap.org/node/3321491949,unresolved,No sufficiently similar OSM name,node,3321491949
+264,Medan Selera Shah Alam,Selangor,Food,"Shah Alam, Selangor",,,,,https://www.openstreetmap.org/node/10946614751,unresolved,No sufficiently similar OSM name,node,10946614751
+279,Restoran Ana Ikan Bakar Petai,Selangor,Food,"Shah Alam, Selangor",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+347,Restoran Sate Kajang Haji Samuri,Selangor,Food,"Kajang, Selangor",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+349,Fatty Sang,Selangor,Food,"Klang, Selangor",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+388,Pusat Sains Negara Cawangan Utara,Selangor,Museum,"Bukit Kiara, Selangor",,,,,https://www.openstreetmap.org/node/9315903688,unresolved,No sufficiently similar OSM name,node,9315903688
+389,FRIM Kepong,Selangor,Nature,"Kepong, Selangor",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+391,Selangor Fruit Valley,Selangor,Nature,"Bestari Jaya, Selangor",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+219,Redang Island,Terengganu,Nature,"Kuala Nerus, Terengganu",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+220,Perhentian Islands,Terengganu,Nature,"Besut, Terengganu",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+221,Kenyir Lake,Terengganu,Nature,"Hulu Terengganu, Terengganu",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+222,Pasar Payang,Terengganu,Shopping,"Kuala Terengganu, Terengganu",,,,,https://www.openstreetmap.org/node/6139884176,unresolved,No sufficiently similar OSM name,node,6139884176
+223,Islamic Civilization Park,Terengganu,Heritage,"Kuala Terengganu, Terengganu",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+255,Restoran Terapung Tasik Kenyir,Terengganu,Food,"Tasik Kenyir, Terengganu",,,,,https://www.openstreetmap.org/node/5595578721,unresolved,No sufficiently similar OSM name,node,5595578721
+350,Warung Pok Nong,Terengganu,Food,"Kuala Terengganu, Terengganu",,,,,https://www.openstreetmap.org/node/5937992866,unresolved,No sufficiently similar OSM name,node,5937992866
+351,Nasi Dagang Kak Pah,Terengganu,Food,"Kuala Terengganu, Terengganu",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+395,Jeti dan Tebing Sungai Kuala Terengganu,Terengganu,Heritage,"Kuala Terengganu, Terengganu",,,,,https://www.openstreetmap.org/way/1417656452,unresolved,No sufficiently similar OSM name,way,1417656452
+397,Taman Herba Sekayu,Terengganu,Nature,"Hulu Terengganu, Terengganu",,,,,https://www.openstreetmap.org/way/1033432682,unresolved,No sufficiently similar OSM name,way,1033432682
+398,Santuari Kelah,Terengganu,Nature,"Kuala Berang, Terengganu",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+399,Pelayaran Sungai Marang,Terengganu,Nature,"Marang, Terengganu",,,,,,unresolved,No OSM candidate shares a meaningful name token,,
+400,Pulau Kapas,Terengganu,Nature,"Marang, Terengganu",,,,,,unresolved,No OSM candidate shares a meaningful name token,,

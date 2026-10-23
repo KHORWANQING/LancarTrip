@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Admin Dashboard') }}{% endblock %}
+{% block content %}
+<div class="page-toolbar">
+  <div>
+    <span class="eyebrow">{{ _('Administration') }}</span>
+    <h1>{{ _('Admin Homepage') }}</h1>
+    <p>{{ _('Manage tourism data used by the itinerary generator.') }}</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{{ url_for('admin.places') }}">{{ _('Manage Places') }}</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('admin.logout') }}">{{ _('Logout') }}</a>
+  </div>
+</div>
+<div class="stats-grid">
+  <div class="stat-card"><div class="card-body"><div class="stat-label">{{ _('Active Places') }}</div><div class="display-6">{{ active_count }}</div></div></div>
+  <div class="stat-card"><div class="card-body"><div class="stat-label">{{ _('Destinations') }}</div><div class="display-6">{{ destination_count }}</div></div></div>
+  <div class="stat-card"><div class="card-body"><div class="stat-label">{{ _('Data Status') }}</div><div class="display-6">{{ _('Live') }}</div></div></div>
+</div>
+<section class="content-panel mt-3">
+  <div class="section-heading">
+    <h2>{{ _('Admin Tasks') }}</h2>
+    <p>{{ _('Maintain destination records so user itinerary recommendations stay accurate.') }}</p>
+  </div>
+  <div class="admin-task-grid">
+    <a href="{{ url_for('admin.add_place') }}">{{ _('Add new destination data') }}</a>
+    <a href="{{ url_for('admin.places') }}">{{ _('Search or filter records') }}</a>
+  </div>
+</section>
+{% endblock %}

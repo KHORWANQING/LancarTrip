@@ -1,0 +1,61 @@
+{% if food_restriction_message %}
+  <div class="alert alert-warning mb-4" role="status">{{ food_restriction_message }}</div>
+{% endif %}
+{% for day, entries in schedule_by_day.items() %}
+  <section class="day-panel">
+    <div class="day-heading">
+      <span>Hari {{ day }}</span>
+      <small>· {{ entries|length }} hentian</small>
+    </div>
+    <div class="timeline">
+      {% set timeline = namespace(last_time='') %}
+      {% for entry in entries %}
+        {% set time_label = entry.time %}
+        {% set show_time = time_label != timeline.last_time %}
+        {% set timeline.last_time = time_label %}
+        {% if entry.kind == 'food' %}
+          {% set meal = entry.meal %}
+          <article class="timeline-item food-timeline-item">
+            <div class="time-pill{% if not show_time %} time-pill-empty{% endif %}">{{ time_label }}</div>
+            <div class="place-card food-place-card">
+              <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+                <h2>🍽️ {{ meal.name_ms if session.get('language') == 'ms' else meal.name }}</h2>
+                <span class="category-badge">{{ meal.meal_ms if session.get('language') == 'ms' else meal.meal }}</span>
+              </div>
+              <div class="place-meta">
+                <span>{{ meal.price_range }}</span>
+                {% if meal.dietary_match_label %}
+                  <span class="dietary-note">{{ meal.dietary_match_label }}</span>
+                {% endif %}
+                <span>{{ meal.operating_hours_ms if session.get('language') == 'ms' else meal.operating_hours }}</span>
+                {% if meal.review_url %}<a class="food-review-link" target="_blank" rel="noopener" href="{{ meal.review_url }}">Google Reviews</a>{% endif %}
+              </div>
+            </div>
+          </article>
+        {% else %}
+          {% set detail = entry.detail %}
+          <article class="timeline-item">
+            <div class="time-pill{% if not show_time %} time-pill-empty{% endif %}">{{ time_label }}</div>
+            <div class="place-card">
+              <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+                <h2><a href="{{ url_for('user.place_details', place_id=detail.place.id) }}">{{ detail.place.place_name_ms if session.get('language') == 'ms' and detail.place.place_name_ms else detail.place.place_name }}</a></h2>
+                <span class="category-badge">{{ detail.place.category_ms if session.get('language') == 'ms' and detail.place.category_ms else detail.place.category }}</span>
+              </div>
+              <p>{{ (detail.place.description_ms if session.get('language') == 'ms' and detail.place.description_ms else detail.place.description) or 'Tempat pelancongan yang disyorkan untuk destinasi ini.' }}</p>
+              <div class="place-meta">
+                <span>{{ detail.place.address_ms if session.get('language') == 'ms' and detail.place.address_ms else detail.place.address }}</span>
+                {% set operating_hours = detail.place.operating_hours_ms or detail.place.operating_hours %}
+                {% set operating_hours = operating_hours|replace('Approx.', 'Anggaran')|replace('Approx', 'Anggaran')|replace('Open 24 hours', 'Buka 24 jam')|replace('Open daily', 'Buka setiap hari')|replace('open daily', 'Buka setiap hari')|replace('shops vary', 'waktu kedai berbeza')|replace('Check official calendar', 'Semak kalendar rasmi')|replace('Check official listing', 'Semak senarai rasmi')|replace('AM', 'PG')|replace('PM', 'PTG') %}
+                <span>{{ operating_hours }}</span>
+                {% set ticket_fee = translate_ticket_fee(detail.place.entrance_fee_ms or detail.place.entrance_fee, session.get('language')) %}
+                {% set ticket_fee = ticket_fee|replace('Free / Percuma', 'Percuma')|replace('Free', 'Percuma')|replace('free', 'Percuma')|replace('Check official operator website', 'Semak laman web rasmi pengendali') %}
+                {% if ticket_fee and ticket_fee|lower not in ['free', 'no', 'none', 'gratis'] %}<span>Tiket: {{ ticket_fee }}</span>{% endif %}
+                <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={{ (detail.place.place_name ~ ', ' ~ detail.place.address)|urlencode }}">Buka di Google Maps</a>
+              </div>
+            </div>
+          </article>
+        {% endif %}
+      {% else %}<p class="text-muted mb-0">Tiada tempat ditetapkan untuk hari ini.</p>{% endfor %}
+    </div>
+  </section>
+{% endfor %}

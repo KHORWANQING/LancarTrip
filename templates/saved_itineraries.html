@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Saved Itineraries') }}{% endblock %}
+{% block content %}
+<section class="content-panel wide-panel">
+  <div class="section-heading">
+    <span class="eyebrow">{{ _('Your plans') }}</span>
+    <h1>{{ _('Saved Itineraries') }}</h1>
+    <p>{{ _('Return to itineraries you saved from previous travel queries.') }}</p>
+  </div>
+  {% if itineraries %}
+    <div class="saved-list">
+    {% for itinerary in itineraries %}
+      <div class="saved-item">
+        <a class="saved-item-main" href="{{ url_for('user.itinerary', itinerary_id=itinerary.id) }}">
+          <span>
+            <strong>{{ itinerary.destination }}</strong>
+            <small>{{ itinerary.duration }} {{ _('day(s)') }}</small>
+          </span>
+          <em>{{ itinerary.generated_date.strftime("%Y-%m-%d") }}</em>
+        </a>
+        <form method="post" action="{{ url_for('user.delete_saved_itinerary', itinerary_id=itinerary.id) }}" onsubmit="return confirm('{{ _('Delete this saved itinerary?') }}')">
+          <button class="btn btn-sm btn-outline-danger" type="submit">{{ _('Delete') }}</button>
+        </form>
+      </div>
+    {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">{{ _('No saved itineraries yet.') }}</div>
+  {% endif %}
+</section>
+{% endblock %}

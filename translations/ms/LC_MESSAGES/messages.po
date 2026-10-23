@@ -1,0 +1,989 @@
+# Malay translations for Travel Itinerary System.
+# Copyright (C) 2026 Travel Itinerary System
+# This file is distributed under the same license as the Travel Itinerary
+# System project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Travel Itinerary System\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-31 11:46+0800\n"
+"PO-Revision-Date: 2026-06-20 12:00+0000\n"
+"Last-Translator: \n"
+"Language: ms\n"
+"Language-Team: ms\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: templates/base.html:15
+msgid "TI Itinerary System"
+msgstr "Sistem Itinerari TI"
+
+#: templates/base.html:32 templates/dashboard.html:2
+msgid "Dashboard"
+msgstr "Papan Pemuka"
+
+#: templates/base.html:33
+msgid "Generate"
+msgstr "Jana"
+
+#: templates/base.html:34
+msgid "Saved"
+msgstr "Tersimpan"
+
+#: templates/admin/dashboard.html:12 templates/base.html:35
+msgid "Logout"
+msgstr "Keluar"
+
+#: templates/admin/login.html:13 templates/base.html:37 templates/login.html:2
+#: templates/login.html:6 templates/login.html:13
+msgid "Login"
+msgstr "Masuk"
+
+#: templates/base.html:38 templates/signup.html:2 templates/signup.html:17
+msgid "Sign Up"
+msgstr "Daftar"
+
+#: templates/base.html:39
+msgid "Admin"
+msgstr "Admin"
+
+#: templates/dashboard.html:6
+msgid "Travel planner"
+msgstr "Perancang perjalanan"
+
+#: templates/dashboard.html:7
+msgid "Welcome"
+msgstr "Selamat datang"
+
+#: templates/dashboard.html:8
+msgid ""
+"Generate a clear day-by-day itinerary from a simple Malay or English "
+"travel query."
+msgstr ""
+"Jana itinerari harian yang jelas daripada pertanyaan perjalanan ringkas "
+"dalam Bahasa Melayu atau Inggeris."
+
+#: templates/dashboard.html:10 templates/query.html:19
+msgid "Generate Itinerary"
+msgstr "Jana Itinerari"
+
+#: templates/dashboard.html:16
+msgid "Quick Start"
+msgstr "Mula Pantas"
+
+#: templates/dashboard.html:17
+msgid "Try one of these query formats when generating your plan."
+msgstr "Cuba salah satu format pertanyaan ini apabila menjana rancangan anda."
+
+#: templates/dashboard.html:29 templates/saved_itineraries.html:7
+msgid "Saved Itineraries"
+msgstr "Itinerari Tersimpan"
+
+#: templates/dashboard.html:33
+msgid "View Saved Plans"
+msgstr "Lihat Rancangan Tersimpan"
+
+#: templates/itinerary.html:2 templates/itinerary.html:7
+msgid "Itinerary"
+msgstr "Itinerari"
+
+msgid "Estimated Time"
+msgstr "Anggaran Masa"
+
+msgid "Estimated Cost"
+msgstr "Anggaran Kos"
+
+msgid "Not available"
+msgstr "Tidak tersedia"
+
+msgid "Flight Tickets"
+msgstr "Tiket Penerbangan"
+
+msgid "Budget"
+msgstr "Bajet"
+
+msgid "Select a flight budget"
+msgstr "Pilih bajet penerbangan"
+
+msgid "Show recommended flights"
+msgstr "Tunjukkan penerbangan yang disyorkan"
+
+msgid "included in trip budget"
+msgstr "termasuk dalam bajet perjalanan"
+
+msgid "Showing airline search links for the selected budget"
+msgstr "Memaparkan pautan carian syarikat penerbangan untuk bajet yang dipilih"
+
+msgid "Prices on airline websites are live and may change; verify the final price before booking."
+msgstr "Harga di laman web syarikat penerbangan adalah semasa dan mungkin berubah; semak harga akhir sebelum membuat tempahan."
+
+msgid "Search the airline website and confirm the live fare."
+msgstr "Cari di laman web syarikat penerbangan dan sahkan tambang semasa."
+
+msgid "Select a flight budget to see recommended flights."
+msgstr "Pilih bajet penerbangan untuk melihat penerbangan yang disyorkan."
+
+#: templates/itinerary.html:6
+msgid "Generated plan"
+msgstr "Rancangan yang dijana"
+
+#: templates/itinerary.html:8
+msgid "day(s), generated"
+msgstr "hari, dijana"
+
+#: templates/admin/place_form.html:75 templates/itinerary.html:13
+#: templates/itinerary.html:16
+msgid "Save"
+msgstr "Simpan"
+
+#: templates/itinerary.html:18
+msgid "Print"
+msgstr "Cetak"
+
+#: templates/itinerary.html:25
+msgid "Day"
+msgstr "Hari"
+
+#: templates/itinerary.html:26
+msgid "stop(s)"
+msgstr "perhentian"
+
+#: templates/itinerary.html:37
+msgid "Tourism place recommended for this destination."
+msgstr "Tempat pelancongan yang disyorkan untuk destinasi ini."
+
+#: templates/itinerary.html:45
+msgid "No place assigned for this day."
+msgstr "Tiada tempat ditugaskan untuk hari ini."
+
+#: templates/itinerary.html:50
+msgid "Modify query"
+msgstr "Ubah pertanyaan"
+
+#: templates/login.html:5
+msgid "User access"
+msgstr "Akses pengguna"
+
+#: templates/login.html:7
+msgid "Sign in to generate, save, and print your travel itineraries."
+msgstr "Log masuk untuk menjana, menyimpan dan mencetak itinerari perjalanan anda."
+
+#: templates/admin/login.html:9 templates/login.html:9 templates/signup.html:11
+msgid "Email"
+msgstr "E-mel"
+
+#: templates/admin/login.html:11 templates/login.html:11
+#: templates/signup.html:13
+msgid "Password"
+msgstr "Kata Laluan"
+
+#: templates/login.html:15
+msgid "New user?"
+msgstr "Pengguna baharu?"
+
+#: templates/login.html:15
+msgid "Create an account"
+msgstr "Buat akaun"
+
+#: templates/place_details.html:9
+msgid "Detailed tourism information for this place."
+msgstr "Maklumat pelancongan terperinci untuk tempat ini."
+
+#: templates/admin/place_form.html:24 templates/admin/places.html:35
+#: templates/place_details.html:12
+msgid "Category"
+msgstr "Kategori"
+
+#: templates/admin/place_form.html:32 templates/place_details.html:13
+msgid "Operating Hours"
+msgstr "Waktu Operasi"
+
+#: templates/place_details.html:14
+msgid "Visit Duration"
+msgstr "Tempoh Lawatan"
+
+#: templates/admin/place_form.html:60 templates/place_details.html:15
+msgid "Entrance Fee"
+msgstr "Bayaran Masuk"
+
+#: templates/admin/place_form.html:40 templates/place_details.html:16
+msgid "Address"
+msgstr "Alamat"
+
+#: templates/place_details.html:17
+msgid "Contact"
+msgstr "Hubungan"
+
+#: templates/place_details.html:19
+msgid "Back"
+msgstr "Kembali"
+
+#: templates/query.html:2
+msgid "Travel Query"
+msgstr "Pertanyaan Perjalanan"
+
+#: templates/query.html:6
+msgid "Generate itinerary"
+msgstr "Jana itinerari"
+
+#: templates/query.html:7
+msgid "Submit Travel Query"
+msgstr "Hantar Pertanyaan Perjalanan"
+
+#: templates/query.html:8
+msgid "Enter the destination and duration in one sentence."
+msgstr "Masukkan destinasi dan tempoh dalam satu ayat."
+
+#: templates/query.html:11
+msgid "Tip:"
+msgstr "Petua:"
+
+#: templates/query.html:11
+msgid ""
+"You can generate and view itineraries without logging in. To save your "
+"itineraries,"
+msgstr ""
+"Anda boleh menjana dan melihat itinerari tanpa log masuk. Untuk menyimpan"
+" itinerari anda,"
+
+#: templates/query.html:11
+msgid "log in"
+msgstr "log masuk"
+
+#: templates/query.html:11
+msgid "or"
+msgstr "atau"
+
+#: templates/query.html:11
+msgid "create an account"
+msgstr "buat akaun"
+
+#: templates/query.html:16
+msgid "Travel query"
+msgstr "Pertanyaan perjalanan"
+
+#: templates/query.html:20
+msgid "Supported examples: Pulau Pinang, Langkawi, Melaka"
+msgstr "Contoh yang disokong: Pulau Pinang, Langkawi, Melaka"
+
+#: templates/query.html:25
+msgid "Structured Output"
+msgstr "Output Berstruktur"
+
+#: templates/admin/place_form.html:20 templates/admin/places.html:34
+#: templates/query.html:27
+msgid "Destination"
+msgstr "Destinasi"
+
+#: templates/query.html:28
+msgid "Duration"
+msgstr "Tempoh"
+
+#: templates/query.html:28 templates/saved_itineraries.html:17
+msgid "day(s)"
+msgstr "hari"
+
+#: templates/query.html:29
+msgid "Intent"
+msgstr "Niat"
+
+#: templates/saved_itineraries.html:6
+msgid "Your plans"
+msgstr "Rancangan anda"
+
+#: templates/saved_itineraries.html:8
+msgid "Return to itineraries you saved from previous travel queries."
+msgstr ""
+"Kembali ke itinerari yang anda simpan daripada pertanyaan perjalanan "
+"sebelumnya."
+
+#: templates/admin/places.html:50 templates/saved_itineraries.html:22
+msgid "Delete"
+msgstr "Hapus"
+
+#: templates/saved_itineraries.html:28
+msgid "No saved itineraries yet."
+msgstr "Tiada itinerari tersimpan lagi."
+
+#: templates/signup.html:5
+msgid "New traveller"
+msgstr "Pengembara baharu"
+
+#: templates/signup.html:6
+msgid "Create Account"
+msgstr "Cipta Akaun"
+
+#: templates/signup.html:7
+msgid "Save generated itineraries under your own profile."
+msgstr "Simpan itinerari yang dijana di bawah profil anda sendiri."
+
+#: templates/signup.html:9
+msgid "Full Name"
+msgstr "Nama Penuh"
+
+#: templates/signup.html:15
+msgid "Confirm Password"
+msgstr "Sahkan Kata Laluan"
+
+#: templates/admin/dashboard.html:2
+msgid "Admin Dashboard"
+msgstr "Papan Pemuka Pentadbir"
+
+#: templates/admin/dashboard.html:6 templates/admin/login.html:5
+msgid "Administration"
+msgstr "Pentadbiran"
+
+#: templates/admin/dashboard.html:7
+msgid "Admin Homepage"
+msgstr "Laman Utama Pentadbir"
+
+#: templates/admin/dashboard.html:8
+msgid "Manage tourism data used by the itinerary generator."
+msgstr "Urus data pelancongan yang digunakan oleh penjana itinerari."
+
+#: templates/admin/dashboard.html:11 templates/admin/places.html:2
+msgid "Manage Places"
+msgstr "Urus Tempat"
+
+#: templates/admin/dashboard.html:16
+msgid "Active Places"
+msgstr "Tempat Aktif"
+
+#: templates/admin/dashboard.html:17
+msgid "Destinations"
+msgstr "Destinasi"
+
+#: templates/admin/dashboard.html:18
+msgid "Data Status"
+msgstr "Status Data"
+
+#: templates/admin/dashboard.html:18
+msgid "Live"
+msgstr "Aktif"
+
+#: templates/admin/dashboard.html:22
+msgid "Admin Tasks"
+msgstr "Tugas Pentadbir"
+
+#: templates/admin/dashboard.html:23
+msgid ""
+"Maintain destination records so user itinerary recommendations stay "
+"accurate."
+msgstr ""
+"Kekalkan rekod destinasi supaya cadangan itinerari pengguna kekal tepat."
+
+#: templates/admin/dashboard.html:26
+msgid "Review tourism places"
+msgstr "Semak tempat pelancongan"
+
+#: templates/admin/dashboard.html:27
+msgid "Add new destination data"
+msgstr "Tambah data destinasi baharu"
+
+#: templates/admin/dashboard.html:28
+msgid "Search or filter records"
+msgstr "Cari atau tapis rekod"
+
+#: templates/admin/login.html:2 templates/admin/login.html:6
+msgid "Admin Login"
+msgstr "Log Masuk Pentadbir"
+
+#: templates/admin/login.html:7
+msgid "Access tourism data management and recommendation records."
+msgstr "Akses pengurusan data pelancongan dan rekod cadangan."
+
+#: templates/admin/login.html:15
+msgid "Back to user login"
+msgstr "Kembali ke log masuk pengguna"
+
+#: templates/admin/place_form.html:6 templates/admin/places.html:6
+msgid "Tourism data"
+msgstr "Data pelancongan"
+
+#: templates/admin/place_form.html:8
+msgid "Required fields are used by the itinerary recommendation engine."
+msgstr "Medan wajib digunakan oleh enjin cadangan itinerari."
+
+#: templates/admin/place_form.html:12
+msgid "Place Name"
+msgstr "Nama Tempat"
+
+#: templates/admin/place_form.html:48
+msgid "Description"
+msgstr "Penerangan"
+
+#: templates/admin/place_form.html:56
+msgid "Estimated Visit Duration"
+msgstr "Anggaran Tempoh Lawatan"
+
+#: templates/admin/place_form.html:64
+msgid "Contact Info"
+msgstr "Maklumat Hubungan"
+
+#: templates/admin/place_form.html:68 templates/admin/places.html:36
+msgid "Status"
+msgstr "Status"
+
+#: templates/admin/place_form.html:70
+msgid "Active"
+msgstr "Aktif"
+
+#: templates/admin/place_form.html:71
+msgid "Inactive"
+msgstr "Tidak Aktif"
+
+#: templates/admin/place_form.html:76
+msgid "Cancel"
+msgstr "Batal"
+
+#: templates/admin/places.html:7
+msgid "Tourism Places"
+msgstr "Tempat Pelancongan"
+
+#: templates/admin/places.html:8
+msgid "Add, search, update, or disable tourism records."
+msgstr "Tambah, cari, kemas kini atau nyahaktifkan rekod pelancongan."
+
+#: templates/admin/places.html:10
+msgid "Add Place"
+msgstr "Tambah Tempat"
+
+#: templates/admin/places.html:15
+msgid "Search place or destination"
+msgstr "Cari tempat atau destinasi"
+
+#: templates/admin/places.html:19
+msgid "All categories"
+msgstr "Semua kategori"
+
+#: templates/admin/places.html:26
+msgid "Filter"
+msgstr "Tapis"
+
+#: templates/admin/places.html:33
+msgid "Place"
+msgstr "Tempat"
+
+#: templates/admin/places.html:37
+msgid "Actions"
+msgstr "Tindakan"
+
+#: templates/admin/places.html:48
+msgid "Edit"
+msgstr "Edit"
+
+#: templates/admin/places.html:49
+msgid "Delete this place?"
+msgstr "Padam tempat ini?"
+
+msgid "Flight Tickets"
+msgstr "Tiket Penerbangan"
+
+msgid "Estimated domestic flight fare"
+msgstr "Anggaran tambang penerbangan domestik"
+
+msgid "one way per person"
+msgstr "sehala setiap orang"
+
+msgid "Estimated Cost"
+msgstr "Anggaran Kos"
+
+msgid "Estimated Time"
+msgstr "Anggaran Masa"
+
+msgid "Not available"
+msgstr "Tidak tersedia"
+
+msgid "Open in Google Maps"
+msgstr "Buka dalam Google Maps"
+
+msgid "Trip Preferences"
+msgstr "Pilihan Perjalanan"
+
+msgid "Travel Style"
+msgstr "Gaya Perjalanan"
+
+msgid "Balanced"
+msgstr "Seimbang"
+
+msgid "Relaxed"
+msgstr "Santai"
+
+msgid "Budget"
+msgstr "Bajet"
+
+msgid "Any budget"
+msgstr "Sebarang bajet"
+
+msgid "Budget friendly"
+msgstr "Mesra bajet"
+
+msgid "Paid attractions first"
+msgstr "Tarikan berbayar dahulu"
+
+msgid "Interests"
+msgstr "Minat"
+
+msgid "Heritage"
+msgstr "Warisan"
+
+msgid "Nature"
+msgstr "Alam Semula Jadi"
+
+msgid "Food"
+msgstr "Makanan"
+
+msgid "City Walk"
+msgstr "Jelajah Bandar"
+
+msgid "Starting from"
+msgstr "Bermula dari"
+
+msgid "Trip budget"
+msgstr "Bajet perjalanan"
+
+msgid "Flight budget"
+msgstr "Bajet penerbangan"
+
+msgid "Not specified"
+msgstr "Tidak dinyatakan"
+
+msgid "Book your domestic flight"
+msgstr "Tempah penerbangan domestik anda"
+
+msgid "Visit official website"
+msgstr "Lawati laman web rasmi"
+
+msgid "Continue to itinerary"
+msgstr "Teruskan ke itinerari"
+
+msgid "Download PDF"
+msgstr "Muat turun PDF"
+
+msgid "Check the airline website for current availability and purchase."
+msgstr "Semak laman web syarikat penerbangan untuk ketersediaan semasa dan pembelian."
+
+msgid "Step 1"
+msgstr "Langkah 1"
+
+msgid "Generated plan"
+msgstr "Pelan yang dijana"
+
+msgid "day(s), generated"
+msgstr "hari, dijana"
+
+msgid "stop(s)"
+msgstr "hentian"
+
+msgid "Domestic flight"
+msgstr "Penerbangan domestik"
+
+msgid "Ticket"
+msgstr "Tiket"
+
+msgid "Open in Google Maps"
+msgstr "Buka dalam Google Maps"
+
+msgid "Regenerate until you are satisfied, then confirm your itinerary below."
+msgstr "Jana semula sehingga anda berpuas hati, kemudian sahkan itinerari anda di bawah."
+
+msgid "Confirm itinerary"
+msgstr "Sahkan itinerari"
+
+msgid "Itinerary confirmed"
+msgstr "Itinerari disahkan"
+
+msgid "Estimated total cost per person"
+msgstr "Anggaran jumlah kos setiap orang"
+
+msgid "No place assigned for this day."
+msgstr "Tiada tempat ditetapkan untuk hari ini."
+
+msgid "Modify query"
+msgstr "Ubah pertanyaan"
+
+msgid "Itinerary"
+msgstr "Itinerari"
+
+msgid "Shopping"
+msgstr "Membeli-belah"
+
+msgid "Museum"
+msgstr "Muzium"
+
+msgid "Regenerate"
+msgstr "Jana Semula"
+
+msgid "Malaysia Travel Planner"
+msgstr "Perancang Perjalanan Malaysia"
+
+msgid "Plan memorable journeys around Malaysia with simple, day-by-day travel recommendations."
+msgstr "Rancang perjalanan yang bermakna di Malaysia dengan cadangan perjalanan harian yang mudah."
+
+msgid "Rancang perjalanan yang bermakna di Malaysia dengan cadangan perjalanan harian yang mudah."
+msgstr "Rancang perjalanan yang bermakna di Malaysia dengan cadangan perjalanan harian yang mudah."
+
+msgid "Query"
+msgstr "Pertanyaan"
+
+msgid "Sign Up / Login"
+msgstr "Daftar / Log Masuk"
+
+msgid "Confirmed itinerary"
+msgstr "Itinerari disahkan"
+
+msgid "Ready for your trip"
+msgstr "Sedia untuk perjalanan anda"
+
+msgid "Your itinerary is confirmed"
+msgstr "Itinerari anda telah disahkan"
+
+msgid "Your final plan is ready. Save it, print it, or download a copy for your journey."
+msgstr "Pelan akhir anda sudah siap. Simpan, cetak atau muat turun salinan untuk perjalanan anda."
+
+msgid "Confirmed plan"
+msgstr "Pelan disahkan"
+
+msgid "Create another itinerary"
+msgstr "Cipta itinerari lain"
+
+msgid "Plan Your Malaysia Journey"
+msgstr "Rancang Perjalanan Anda di Malaysia"
+
+msgid "Malaysian tourism planner"
+msgstr "Perancang pelancongan Malaysia"
+
+msgid "Tell us where you want to go and how long you plan to stay."
+msgstr "Beritahu kami destinasi dan tempoh penginapan anda."
+
+msgid "Describe your trip"
+msgstr "Terangkan perjalanan anda"
+
+msgid "Example queries"
+msgstr "Contoh pertanyaan"
+
+msgid "Try an example"
+msgstr "Cuba contoh"
+
+msgid "Personalise Your Trip (Optional)"
+msgstr "Peribadikan Perjalanan Anda (Pilihan)"
+
+msgid "Choose what you would love to explore."
+msgstr "Pilih perkara yang ingin anda terokai."
+
+msgid "We will extract your destination and duration."
+msgstr "Kami akan mengenal pasti destinasi dan tempoh perjalanan anda."
+
+msgid "Generate My Itinerary"
+msgstr "Jana Itinerari Saya"
+
+msgid "Natural language query"
+msgstr "Pertanyaan bahasa semula jadi"
+
+msgid "Information extraction"
+msgstr "Pengekstrakan maklumat"
+
+msgid "Personalised itinerary"
+msgstr "Itinerari diperibadikan"
+
+msgid "Itinerary generation steps"
+msgstr "Langkah penjanaan itinerari"
+
+msgid "We found this in your query"
+msgstr "Kami menemui maklumat ini dalam pertanyaan anda"
+
+msgid "Travel Itinerary System"
+msgstr "Sistem Itinerari Perjalanan"
+
+msgid "Your final plan is ready. Print a copy for your journey."
+msgstr "Pelan akhir anda sudah sedia. Cetak salinan untuk perjalanan anda."
+
+msgid "Travel dates"
+msgstr "Tarikh perjalanan"
+
+msgid "Selected flight"
+msgstr "Penerbangan dipilih"
+
+msgid "Selected transport"
+msgstr "Pengangkutan dipilih"
+
+msgid "Choose your transport"
+msgstr "Pilih pengangkutan anda"
+
+msgid "Recommended local transport"
+msgstr "Pengangkutan tempatan yang disyorkan"
+
+msgid "From"
+msgstr "Dari"
+
+msgid "To"
+msgstr "Ke"
+
+msgid "Select"
+msgstr "Pilih"
+
+msgid "Book tickets"
+msgstr "Tempah tiket"
+
+msgid "Departure date"
+msgstr "Tarikh bertolak"
+
+msgid "Select departure date"
+msgstr "Pilih tarikh bertolak"
+
+msgid "Return date"
+msgstr "Tarikh kepulangan"
+
+msgid "Select return date"
+msgstr "Pilih tarikh kepulangan"
+
+msgid "Delete this saved itinerary?"
+msgstr "Padam itinerari tersimpan ini?"
+
+msgid "Back to travel planner"
+msgstr "Kembali ke perancang perjalanan"
+
+msgid "Please log in as administrator."
+msgstr "Sila log masuk sebagai pentadbir."
+
+msgid "Admin login successful."
+msgstr "Log masuk pentadbir berjaya."
+
+msgid "Invalid admin email or password."
+msgstr "E-mel atau kata laluan pentadbir tidak sah."
+
+msgid "Admin session ended."
+msgstr "Sesi pentadbir telah tamat."
+
+msgid "Tourism place added successfully."
+msgstr "Tempat pelancongan berjaya ditambah."
+
+msgid "Tourism place updated successfully."
+msgstr "Tempat pelancongan berjaya dikemas kini."
+
+msgid "Tourism place marked as inactive."
+msgstr "Tempat pelancongan ditandakan sebagai tidak aktif."
+
+msgid "Registration successful. Please log in."
+msgstr "Pendaftaran berjaya. Sila log masuk."
+
+msgid "Login successful."
+msgstr "Log masuk berjaya."
+
+msgid "You have been logged out."
+msgstr "Anda telah log keluar."
+
+msgid "You do not have permission to view this itinerary."
+msgstr "Anda tidak mempunyai kebenaran untuk melihat itinerari ini."
+
+msgid "Unable to generate a different itinerary."
+msgstr "Tidak dapat menjana itinerari yang berbeza."
+
+msgid "Full name is required."
+msgstr "Nama penuh diperlukan."
+
+msgid "A valid email address is required."
+msgstr "Alamat e-mel yang sah diperlukan."
+
+msgid "Password must be at least 8 characters."
+msgstr "Kata laluan mestilah sekurang-kurangnya 8 aksara."
+
+msgid "Password confirmation does not match."
+msgstr "Pengesahan kata laluan tidak sepadan."
+
+msgid "This email has already been registered."
+msgstr "E-mel ini telah didaftarkan."
+
+msgid "This account has been locked after five failed login attempts."
+msgstr "Akaun ini telah dikunci selepas lima percubaan log masuk yang gagal."
+
+msgid "Invalid email or password."
+msgstr "E-mel atau kata laluan tidak sah."
+
+msgid "Please use the admin login page to sign in as an administrator."
+msgstr "Sila gunakan halaman log masuk pentadbir untuk log masuk sebagai pentadbir."
+
+msgid "No tourism data found for this destination."
+msgstr "Tiada data pelancongan ditemui untuk destinasi ini."
+
+msgid "Please enter a travel query."
+msgstr "Sila masukkan pertanyaan perjalanan."
+
+msgid "Destination was not found in the tourism database."
+msgstr "Destinasi tidak ditemui dalam pangkalan data pelancongan."
+
+msgid "Trip duration is required, for example 3 hari or 2 days."
+msgstr "Tempoh perjalanan diperlukan, contohnya 3 hari atau 2 hari."
+
+msgid "Trip duration must be between 1 and 14 days."
+msgstr "Tempoh perjalanan mestilah antara 1 hingga 14 hari."
+
+msgid "Morning"
+msgstr "Pagi"
+
+msgid "Afternoon"
+msgstr "Petang"
+
+msgid "Evening"
+msgstr "Malam"
+
+msgid "Place Name is required."
+msgstr "Nama tempat diperlukan."
+
+msgid "Destination is required."
+msgstr "Destinasi diperlukan."
+
+msgid "Category is required."
+msgstr "Kategori diperlukan."
+
+msgid "Address is required."
+msgstr "Alamat diperlukan."
+
+msgid "Operating Hours is required."
+msgstr "Waktu operasi diperlukan."
+
+msgid "AI Travel Planner"
+msgstr "Perancang Perjalanan AI"
+
+msgid "LancaTrip travel planner"
+msgstr "Perancang perjalanan LancaTrip"
+
+msgid "Plan your journey with AI"
+msgstr "Rancang perjalanan anda dengan AI"
+
+msgid "Step 1 of 3"
+msgstr "Langkah 1 daripada 3"
+
+msgid "Thinking..."
+msgstr "Sedang berfikir..."
+
+msgid "Your message"
+msgstr "Mesej anda"
+
+msgid "For example: I want to visit Penang"
+msgstr "Contoh: Saya ingin melawat Pulau Pinang"
+
+msgid "Send"
+msgstr "Hantar"
+
+msgid "Confirm your travel requirements"
+msgstr "Sahkan keperluan perjalanan anda"
+
+msgid "Travel style"
+msgstr "Gaya perjalanan"
+
+msgid "Plan with AI"
+msgstr "Rancang dengan AI"
+
+msgid "Plan your journey"
+msgstr "Rancang perjalanan"
+
+msgid "Travel requirements"
+msgstr "Keperluan perjalanan"
+
+msgid "Select one or more styles"
+msgstr "Pilih satu atau lebih gaya"
+
+msgid "Continue"
+msgstr "Teruskan"
+
+msgid "Itinerary options"
+msgstr "Pilihan itinerari"
+
+msgid "Choose a plan based on the available transport and attraction data."
+msgstr "Pilih pelan berdasarkan data pengangkutan dan tarikan yang tersedia."
+
+msgid "Destinasi"
+msgstr "Destinasi"
+
+msgid "Tempoh"
+msgstr "Tempoh"
+
+msgid "hari"
+msgstr "hari"
+
+msgid "Gaya perjalanan"
+msgstr "Gaya perjalanan"
+
+msgid "Terokai"
+msgstr "Terokai"
+
+msgid "dengan pelancongan yang memenuhi minat anda dalam"
+msgstr "dengan pelancongan yang memenuhi minat anda dalam"
+
+msgid "Pelancongan utama"
+msgstr "Pelancongan utama"
+
+msgid "Hari"
+msgstr "Hari"
+
+msgid "Tiada tempat ditetapkan"
+msgstr "Tiada tempat ditetapkan"
+
+msgid "Pengangkutan"
+msgstr "Pengangkutan"
+
+msgid "Tiada maklumat"
+msgstr "Tiada maklumat"
+
+msgid "Tempat makanan"
+msgstr "Tempat makanan"
+
+msgid "Anggaran: perbelanjaan harian"
+msgstr "Anggaran: perbelanjaan harian"
+
+msgid "Yuran masuk"
+msgstr "Yuran masuk"
+
+msgid "Jumlah anggaran"
+msgstr "Jumlah anggaran"
+
+msgid "Termasuk pengangkutan dan yuran masuk, tidak termasuk penginapan"
+msgstr "Termasuk pengangkutan dan yuran masuk; penginapan belum dianggarkan"
+
+msgid "Lihat Itinerari"
+msgstr "Lihat Itinerari"
+
+msgid "Heritage & Cultural Exploration"
+msgstr "Pelancongan Warisan & Budaya"
+
+msgid "Nature & Relaxation"
+msgstr "Pelancongan Alam & Relaksasi"
+
+msgid "Culinary & Shopping"
+msgstr "Pelancongan Kuliner & Belanja"
+
+msgid "Family & Entertainment"
+msgstr "Pelancongan Keluarga & Hiburan"
+
+msgid "City & Discovery"
+msgstr "Pelancongan Bandar & Penerokaan"
+
+msgid "Main attractions"
+msgstr "Pelancongan utama"
+msgstr "Pilih rancangan berdasarkan data pengangkutan dan tarikan yang tersedia."
+
+msgid "Daily overview"
+msgstr "Ringkasan harian"
+
+msgid "Transport"
+msgstr "Pengangkutan"
+
+msgid "Activity fees"
+msgstr "Yuran aktiviti"
+
+msgid "Current calculated total"
+msgstr "Jumlah semasa yang dikira"
+
+msgid "Excludes food and accommodation."
+msgstr "Tidak termasuk makanan dan penginapan."
+
+msgid "View detailed itinerary"
+msgstr "Lihat itinerari terperinci"
+
+msgid "Not available: no reliable food cost data is stored yet."
+msgstr "Belum tersedia: tiada data kos makanan yang boleh dipercayai disimpan."

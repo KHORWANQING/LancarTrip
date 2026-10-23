@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Papan pemuka{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Perancang perjalanan</span>
+    <h1>Selamat datang, {{ current_user.full_name }}</h1>
+    <p>Jana itinerari harian yang jelas menggunakan pembantu perjalanan.</p>
+  </div>
+  <a class="btn btn-primary btn-lg" href="{{ url_for('user.ai_dialog') }}">Rancang perjalanan</a>
+</section>
+
+<div class="dashboard-grid">
+  <section class="content-panel">
+    <div class="section-heading">
+      <h2>Mula dengan cepat</h2>
+      <p>Gunakan pembantu perjalanan untuk menjana pelan anda.</p>
+    </div>
+    <div class="query-examples">
+      <div>Saya nak pergi ke Pulau Pinang 3 hari 2 malam</div>
+      <div>Saya nak pergi ke Langkawi selama 2 hari</div>
+      <div>Rancang perjalanan saya ke Melaka selama 1 hari</div>
+    </div>
+  </section>
+
+  <aside class="content-panel">
+    <div class="stat-card compact">
+      <div class="card-body">
+        <div class="stat-label">Itinerari disimpan</div>
+        <div class="display-6">{{ saved_count }}</div>
+      </div>
+    </div>
+    <a class="btn btn-outline-primary w-100 mt-3" href="{{ url_for('user.saved_itineraries') }}">Lihat pelan disimpan</a>
+  </aside>
+</div>
+{% endblock %}

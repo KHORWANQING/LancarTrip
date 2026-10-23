@@ -1,0 +1,95 @@
+place_id,place_name,destination,reason,candidate_latitude,candidate_longitude,source_url,verification_status,notes
+166,Johor Bahru Old Chinese Temple,Johor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+167,Sultan Abu Bakar State Mosque,Johor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+168,Sultan Abu Bakar Royal Palace Museum,Johor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+169,Danga Bay,Johor,map result exists but name/type/address match is not sufficiently specific,1.4811812,103.7184589,https://www.openstreetmap.org/way/876551072,needs_verification,OSM name=Teluk Danga; type=residential; score=0.50
+171,Desaru Fruit Farm,Johor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+172,Endau-Rompin National Park,Johor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+175,Sultan Iskandar Marine Park,Johor,map result exists but name/type/address match is not sufficiently specific,2.4338777,103.8429684,https://www.openstreetmap.org/way/957725732,needs_verification,OSM name=Taman Laut Sultan Iskandar; type=playground; score=0.64
+249,Medan Selera Johor,Johor,map result exists but name/type/address match is not sufficiently specific,1.4613244,103.7374644,https://www.openstreetmap.org/way/396938763,needs_verification,OSM name=Medan Selera Tepian Tebrau; type=restaurant; score=0.55
+267,IT Roo Cafe,Johor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+292,Kacang Pool Haji,Johor,map result exists but name/type/address match is not sufficiently specific,1.4905412,103.7514937,https://www.openstreetmap.org/node/10921839897,needs_verification,OSM name=Kacang Pool Haji; type=bus_stop; score=1.00
+293,Restoran ZZ Sup Tulang,Johor,branch/address is not sufficiently specific,1.5455806,103.7118129,https://www.openstreetmap.org/node/7417280583,needs_verification,OSM returns an exact-name restaurant but the database address is only Johor Bahru and multiple results exist; confirm the intended branch.
+294,Warong Saga,Johor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+401,Taman Negara Johor Endau-Rompin Peta,Johor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+402,Zoo Johor,Johor,map result exists but name/type/address match is not sufficiently specific,1.4575080,103.7520182,https://www.openstreetmap.org/node/9764633075,needs_verification,OSM name=Zoo Johor; type=bus_stop; score=1.00
+403,Air Terjun Kota Tinggi,Johor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+69,Petronas Twin Towers,Kuala Lumpur,map result exists but name/type/address match is not sufficiently specific,3.1579679,101.7112048,https://www.openstreetmap.org/way/279944536,needs_verification,OSM name=Menara Berkembar Petronas; type=office; score=0.36
+70,KL Tower,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+71,Batu Caves,Kuala Lumpur,map result exists but name/type/address match is not sufficiently specific,3.2377959,101.6813757,https://www.openstreetmap.org/way/1081572645,needs_verification,OSM name=KC05 Batu Caves; type=station; score=0.80
+72,Merdeka Square & Sultan Abdul Samad Building,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+73,Aquaria KLCC,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+74,KL Bird Park,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+75,Petaling Street & Kwai Chai Hong,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+76,National Museum of Malaysia,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+77,National Mosque of Malaysia,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+78,Perdana Botanical Garden,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+116,Kuala Lumpur City Centre Park,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+117,Saloma Link,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+118,Thean Hou Temple,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+119,Islamic Arts Museum Malaysia,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+121,National Planetarium,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+123,Kuala Lumpur Deer Park,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+124,Titiwangsa Lake Gardens,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+125,Royal Selangor Visitor Centre,Kuala Lumpur,map result exists but name/type/address match is not sufficiently specific,3.1959170,101.7246161,https://www.openstreetmap.org/relation/13001046,needs_verification,OSM name=Royal Selangor Visitor Centre; type=retail; score=1.00
+127,Muzium Telekom,Kuala Lumpur,map result exists but name/type/address match is not sufficiently specific,3.1484077,101.6988892,https://www.openstreetmap.org/node/3696262777,needs_verification,OSM name=Muzium Telekom; type=bus_stop; score=1.00
+128,Merdeka 118 Park and Viewpoint,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+321,Restoran Village Park,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+323,Lot 10 Hutong,Kuala Lumpur,map result exists but name/type/address match is not sufficiently specific,3.1469293,101.7118546,https://www.openstreetmap.org/node/2917405999,needs_verification,OSM name=Lot 10 Hutong Food Court; type=food_court; score=0.65
+324,Kampung Baru Night Market,Kuala Lumpur,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+1,Jonker Street,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+2,A Famosa,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+3,Melaka Sultanate Palace Museum,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+4,The Stadthuys,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+5,Melaka River Cruise,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+42,A Famosa Fort,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+43,St. Paul's Hill & Church,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+45,Maritime Museum of Melaka,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+47,Kampung Kling Mosque,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+48,Baba & Nyonya Heritage Museum,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+49,Melaka Straits Mosque,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+50,Menara Taming Sari,Melaka,map result exists but name/type/address match is not sufficiently specific,2.1909796,102.2472588,https://www.openstreetmap.org/way/105110213,needs_verification,OSM name=Menara Taming Sari; type=tower; score=1.00
+51,A'Famosa Resort,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+52,Melaka Zoo,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+53,Taman Mini Malaysia & ASEAN,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+54,Melaka Crocodile & Recreational Park,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+55,Melaka Wonderland,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+56,Submarine Museum,Melaka,map result exists but name/type/address match is not sufficiently specific,2.2109245,102.1972938,https://www.openstreetmap.org/way/1314692839,needs_verification,OSM name=Muzium Kapal Selam; type=museum; score=0.41
+57,Klebang Beach,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+58,Malaysia Prison Museum,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+59,Proclamation of Independence Memorial,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+60,Hang Tuah Centre,Melaka,map result exists but name/type/address match is not sufficiently specific,2.2692744,102.2862695,https://www.openstreetmap.org/node/8561094182,needs_verification,OSM name=Jabatan Insolvensi Malaysia; type=government; score=0.33
+62,The Shore Sky Tower,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+146,Encore Melaka,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+147,Melaka River Walk,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+252,Asam Pedas Selera Kampung,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+253,Ee Ji Ban Chicken Rice Ball,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+275,Jonker 88,Melaka,map result exists but name/type/address match is not sufficiently specific,2.1966709,102.2466399,https://www.openstreetmap.org/node/2645016487,needs_verification,OSM name=Jonker 88 Heritage; type=restaurant; score=0.57
+300,Kedai Kopi Chung Wah,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+301,McQuek's Satay Celup,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+302,D'Tiffin Malaysia,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+303,Cendol Jam Besar,Melaka,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+231,Putrajaya Botanical Garden,Putrajaya,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+258,Medan Selera Putrajaya,Putrajaya,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+325,Restoran Selera Putra,Putrajaya,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+426,Taman Saujana Hijau,Putrajaya,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+427,Jambatan Seri Wawasan,Putrajaya,map result exists but name/type/address match is not sufficiently specific,2.9281792,101.6838694,https://www.openstreetmap.org/way/888168053,needs_verification,OSM name=Jambatan Seri Wawasan; type=bridge; score=1.00
+428,Perdana Putra,Putrajaya,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+429,Tasik Putrajaya,Putrajaya,map result exists but name/type/address match is not sufficiently specific,2.9235703,101.6812092,https://www.openstreetmap.org/relation/8181948,needs_verification,OSM name=Tasik Putrajaya; type=lake; score=1.00
+430,Astaka Maghribi,Putrajaya,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+432,Taman Ekuin Putrajaya,Putrajaya,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+129,Sunway Lagoon,Selangor,map result exists but name/type/address match is not sufficiently specific,3.0706506,101.6107862,https://www.openstreetmap.org/way/428126746,needs_verification,OSM name=SB3 Sunway Lagoon; type=bus_station; score=0.87
+130,i-City Shah Alam,Selangor,map result exists but name/type/address match is not sufficiently specific,3.0650563,101.4838277,https://www.openstreetmap.org/node/2533112069,needs_verification,OSM name=Pos Malaysia; type=post_office; score=0.38
+131,National Botanic Gardens Shah Alam,Selangor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+133,Kuala Selangor Fireflies Park,Selangor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+264,Medan Selera Shah Alam,Selangor,"candidate map result is in Sungai Buloh, not clearly the intended Shah Alam venue",3.196427,101.569846,https://www.openstreetmap.org/node/12692719113,needs_verification,Do not use this result until the intended food court/entrance is confirmed.
+279,Restoran Ana Ikan Bakar Petai,Selangor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+280,Murni Discovery,Selangor,brand has multiple branches and database address is only Petaling Jaya,3.1045814,101.5996844,https://www.openstreetmap.org/node/5681743921,needs_verification,The result is a Kelana Jaya branch; confirm that it matches the intended database branch.
+347,Restoran Sate Kajang Haji Samuri,Selangor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+348,Kanna Curry House,Selangor,brand has multiple branches and database address is only Petaling Jaya,3.1197015,101.6298898,https://www.openstreetmap.org/node/3887881346,needs_verification,The result is a Section 17 branch; confirm that it matches the intended database branch.
+349,Fatty Sang,Selangor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+388,Pusat Sains Negara Cawangan Utara,Selangor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+389,FRIM Kepong,Selangor,map result exists but name/type/address match is not sufficiently specific,3.2308964,101.6350639,https://www.openstreetmap.org/way/449708181,needs_verification,OSM name=Sekolah Kebangsaan Kepong (FRIM); type=school; score=0.54
+390,Farm In The City,Selangor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+391,Selangor Fruit Valley,Selangor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.
+392,Taman Persahabatan China-Malaysia,Selangor,no unambiguous entity-level map result,,,,unresolved,No sufficiently specific result returned.

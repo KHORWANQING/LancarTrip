@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Manage Places') }}{% endblock %}
+{% block content %}
+<div class="page-toolbar">
+  <div>
+    <span class="eyebrow">{{ _('Tourism data') }}</span>
+    <h1>{{ _('Tourism Places') }}</h1>
+    <p>{{ _('Add, search, update, or disable tourism records.') }}</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin.add_place') }}">{{ _('Add Place') }}</a>
+</div>
+<section class="content-panel">
+  <form method="get" class="row g-2">
+    <div class="col-md-6">
+      <input class="form-control" name="search" value="{{ search }}" placeholder="{{ _('Search place or destination') }}">
+    </div>
+    <div class="col-md-4">
+      <select class="form-select" name="category">
+        <option value="">{{ _('All categories') }}</option>
+        {% for category in categories %}
+          <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-outline-primary w-100" type="submit">{{ _('Filter') }}</button>
+    </div>
+  </form>
+  <div class="table-responsive mt-3">
+    <table class="table table-hover align-middle admin-table">
+      <thead>
+        <tr>
+          <th>{{ _('Place') }}</th>
+          <th>{{ _('Destination') }}</th>
+          <th>{{ _('Category') }}</th>
+          <th>{{ _('Status') }}</th>
+          <th class="text-end">{{ _('Actions') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for place in places %}
+          <tr>
+            <td><strong>{{ place.place_name }}</strong></td>
+            <td>{{ place.destination }}</td>
+            <td><span class="category-badge">{{ place.category }}</span></td>
+            <td><span class="status-badge {{ place.status }}">{{ place.status }}</span></td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.edit_place', place_id=place.id) }}">{{ _('Edit') }}</a>
+              <form class="d-inline" method="post" action="{{ url_for('admin.delete_place', place_id=place.id) }}" onsubmit="return confirm('{{ _('Delete this place?') }}')">
+                <button class="btn btn-sm btn-outline-danger" type="submit">{{ _('Delete') }}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

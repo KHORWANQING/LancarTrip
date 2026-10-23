@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Pilihan itinerari{% endblock %}
+{% block body_class %}itinerary-options-page{% endblock %}
+{% block content %}
+<section class="journey-overview">
+  <div class="journey-header">
+    <div class="journey-destination">
+      <span class="destination-label">{{ _('Destinasi') }}</span>
+      <h1>{{ plans[0].itinerary.destination }}</h1>
+    </div>
+    <div class="journey-meta">
+      <div class="meta-item">
+        <span class="meta-label">{{ _('Tempoh') }}</span>
+        <span class="meta-value">{{ plans[0].itinerary.duration }} {{ _('hari') }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">{{ _('Gaya perjalanan') }}</span>
+        <span class="meta-value">{{ plans[0].styles|join(', ') if plans[0].styles else '-' }}</span>
+      </div>
+    </div>
+  </div>
+  <p class="journey-intro">
+    {{ _('Terokai') }} {{ plans[0].itinerary.destination }} {{ _('dengan pelancongan yang memenuhi minat anda dalam') }} {{ plans[0].itinerary.duration }} {{ _('hari') }}.
+  </p>
+</section>
+
+<section class="journey-options">
+  {% for plan in plans %}
+    <article class="journey-card {% if loop.first %}journey-card-featured{% endif %}">
+      <div class="journey-card-header">
+        <div class="journey-tier">
+          <span class="tier-badge">Cadangan {{ loop.index }}</span>
+        </div>
+      </div>
+      
+      <div class="journey-preview">
+        <h3>{{ _('Main attractions') }}</h3>
+        <div class="journey-days">
+          {% for day, details in plan.days.items() %}
+            <div class="day-item">
+              <span class="day-number">{{ _('Hari') }} {{ day }}</span>
+              <span class="day-places">
+                {% if details %}
+                  {% for detail in details[:3] %}
+                    {{ detail.place.place_name_ms if session.get('language') == 'ms' else detail.place.place_name }}{% if not loop.last %}, {% endif %}
+                  {% endfor %}
+                  {% if details|length > 3 %}...{% endif %}
+                {% else %}
+                  Tiada tempat ditetapkan
+                {% endif %}
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="journey-details">
+        <div class="detail-section">
+          <h4>{{ _('Pengangkutan') }}</h4>
+          {% if plan.metadata.transport %}
+            {% set t = plan.metadata.transport %}
+            <div class="detail-value transport-primary">
+              <span class="detail-icon">{{ t.icon or '🚌' }}</span>
+              <span class="transport-name">
+                {{ t.mode_ms if session.get('language') == 'ms' else t.mode }}
+              </span>
+              <span class="detail-cost">{{ t.estimated_cost }}</span>
+            </div>
+            {% if t.departure_station_ms or t.departure_station %}
+              <div class="transport-route summary-route">
+                📍
+                {{ t.departure_station_ms if session.get('language') == 'ms' else t.departure_station }}
+                &rarr;
+                {{ t.arrival_station_ms if session.get('language') == 'ms' else t.arrival_station }}
+              </div>
+            {% endif %}
+          {% else %}
+            <p class="detail-unavailable">{{ _('Tiada maklumat') }}</p>
+          {% endif %}
+        </div>
+
+        <div class="detail-section">
+          <h4>{{ _('Tempat makanan') }}</h4>
+          {% if plan.metadata.food_plan %}
+            <div class="detail-value">
+              <span class="detail-icon">🍽️</span>
+              <span>{{ _('Anggaran perbelanjaan harian') }}: <strong>{{ plan.metadata.food_budget_per_day }}</strong></span>
+            </div>
+            {% if plan.metadata.food_dietary_notice %}
+              <p class="detail-note">{{ plan.metadata.food_dietary_notice }}</p>
+            {% endif %}
+          {% else %}
+            <p class="detail-note">{{ plan.metadata.food_restriction_message or 'Maklumat tempat makanan belum tersedia untuk destinasi ini.' }}</p>
+          {% endif %}
+        </div>
+
+        <div class="detail-section">
+          <h4>Penginapan</h4>
+          {% if plan.metadata.accommodation %}
+            {% set hotel = plan.metadata.accommodation %}
+            <div class="detail-value">
+              <span class="detail-icon">🏨</span>
+              <span class="transport-name">{{ hotel.name }}</span>
+            </div>
+            <p class="detail-note summary-price">
+              {{ hotel.nights }} malam · {{ hotel.price_label }} · Jumlah: {{ hotel.total_label }}
+            </p>
+          {% else %}
+            <p class="detail-note">Maklumat penginapan belum tersedia.</p>
+          {% endif %}
+        </div>
+
+        {% if plan.metadata.attraction_cost > 0 %}
+        <div class="detail-section">
+          <h4>{{ _('Yuran masuk') }}</h4>
+          <div class="detail-value">
+            <span class="detail-icon">🎫</span>
+            <span>RM {{ "%.2f"|format(plan.metadata.attraction_cost) }}</span>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="journey-footer">
+        <div class="journey-total">
+          <span class="total-label">{{ _('Jumlah anggaran') }}</span>
+          <span class="total-value">RM {{ "%.2f"|format(plan.metadata.total_cost) }}</span>
+        </div>
+        <div class="total-note">
+          Termasuk pengangkutan, penginapan sementara dan tiket tarikan.
+        </div>
+        <a class="btn btn-primary journey-action" href="{{ url_for('user.itinerary', itinerary_id=plan.itinerary.id) }}">
+          {{ _('Lihat Itinerari') }}
+        </a>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

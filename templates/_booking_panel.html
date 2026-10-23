@@ -1,0 +1,43 @@
+<section class="booking-panel content-panel mt-4 no-print">
+  <div class="section-heading mb-3">
+    <span class="eyebrow">Tempahan</span>
+    <h2>Tempah keperluan perjalanan</h2>
+    <p class="text-muted mb-0">Pautan akan dibuka di laman penyedia. Sahkan harga akhir sebelum membuat bayaran.</p>
+  </div>
+  <div class="booking-grid">
+    <div class="booking-group">
+      <h3>Penginapan</h3>
+      {% if accommodation and accommodation.name %}
+        <p class="mb-1"><strong>{{ accommodation.name }}</strong></p>
+        <p class="small text-muted mb-2">{{ accommodation.price_label }} · Jumlah {{ accommodation.total_label }}</p>
+        <div class="d-flex flex-wrap gap-2">
+          {% if accommodation.agoda_url %}<a class="btn btn-sm btn-outline-primary" href="{{ accommodation.agoda_url }}" target="_blank" rel="noopener noreferrer">Agoda</a>{% endif %}
+          {% if accommodation.booking_url %}<a class="btn btn-sm btn-outline-primary" href="{{ accommodation.booking_url }}" target="_blank" rel="noopener noreferrer">Booking.com</a>{% endif %}
+          {% if accommodation.airbnb_url %}<a class="btn btn-sm btn-outline-primary" href="{{ accommodation.airbnb_url }}" target="_blank" rel="noopener noreferrer">Airbnb</a>{% endif %}
+        </div>
+      {% else %}
+        <p class="small text-muted mb-0">Tiada cadangan penginapan.</p>
+      {% endif %}
+    </div>
+    <div class="booking-group">
+      <h3>Pengangkutan</h3>
+      <p class="mb-1"><strong>{{ flight_details.get('selected_transport_mode_ms') or flight_details.get('selected_transport_mode') or 'Belum dipilih' }}</strong></p>
+      {% if flight_details.get('selected_transport_cost') %}<p class="small text-muted mb-2">{{ flight_details.get('selected_transport_cost') }}</p>{% endif %}
+      {% set transport_booking_url = flight_details.get('selected_transport_booking_url') or flight_details.get('selected_transport_url') %}
+      <div class="d-flex flex-wrap gap-2">
+        {% if travelpayouts_enabled and flight_details.get('selected_transport_kind') == 'flight' %}
+          <a class="btn btn-sm btn-primary" href="{{ url_for('user.flight_booking_redirect', itinerary_id=itinerary.id) }}">Tempah tiket</a>
+          {% if flight_details.get('selected_transport_confirmed') and flight_details.get('selected_transport_ticket_link') %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('user.flight_options', itinerary_id=itinerary.id) }}">Pilih semula</a>
+          {% endif %}
+        {% elif transport_booking_url and flight_details.get('selected_transport_kind') == 'flight' %}
+          <a class="btn btn-sm btn-primary" href="{{ transport_booking_url }}" target="_blank" rel="noopener noreferrer">Tempah tiket</a>
+        {% elif transport_booking_url and flight_details.get('selected_transport_kind') == 'ground' %}
+          <a class="btn btn-sm btn-primary" href="{{ transport_booking_url }}" target="_blank" rel="noopener noreferrer">Tempah tiket</a>
+        {% else %}
+          <a class="btn btn-sm btn-primary" href="{{ url_for('user.flight_options', itinerary_id=itinerary.id) }}">Tempah tiket</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

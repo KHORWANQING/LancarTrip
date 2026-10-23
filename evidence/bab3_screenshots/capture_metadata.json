@@ -1,0 +1,13 @@
+{
+  "options_url": "http://127.0.0.1:5000/itinerary-options?ids=426,427,428,429,430",
+  "itinerary_url": "http://127.0.0.1:5000/itinerary/426",
+  "flights_url": "http://127.0.0.1:5000/itinerary/426/flights",
+  "scenario": {
+    "destination": "Pulau Pinang",
+    "departure": "Kuala Lumpur",
+    "duration": "2 hari",
+    "departure_date": "2026-11-01",
+    "style": "Budaya",
+    "dietary": "Tiada alahan; halal tidak diwajibkan"
+  }
+}

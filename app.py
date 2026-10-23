@@ -1,0 +1,76 @@
+import os
+from dotenv import load_dotenv
+#hi wanqing
+load_dotenv()
+
+from flask import Flask, redirect, render_template, url_for, session
+from flask_login import LoginManager, current_user
+
+from config import Config, TestingConfig, assert_safe_test_database
+from models import db, ensure_schema_compatibility
+from models.user import User
+from routes.admin_routes import admin_bp
+from routes.user_routes import user_bp
+from services.auth_service import create_default_admin
+from services.i18n import init_babel, translate_ticket_fee
+
+
+login_manager = LoginManager()
+login_manager.login_view = "auth.login"
+
+
+def create_app(config_object=Config):
+    # pytest's conftest sets this process-local flag before importing app.py.
+    # It prevents a hand-written test that calls create_app() without a
+    # config object from silently opening the production SQLite database.
+    if os.environ.get("LANCATRIP_TEST_MODE") == "1" and config_object is Config:
+        config_object = TestingConfig
+    app = Flask(__name__)
+    app.config.from_object(config_object)
+    if os.environ.get("LANCATRIP_TEST_MODE") == "1" and not app.config.get("TESTING"):
+        raise RuntimeError(
+            "LANCATRIP_TEST_MODE requires a testing configuration; "
+            "production database access is blocked."
+        )
+    assert_safe_test_database(app.config)
+
+    db.init_app(app)
+    login_manager.init_app(app)
+    init_babel(app)
+    app.jinja_env.globals["translate_ticket_fee"] = translate_ticket_fee
+
+    app.register_blueprint(user_bp)
+    app.register_blueprint(admin_bp)
+
+    @app.before_request
+    def force_malay_interface():
+        # The application is Malay-only. Existing sessions that still contain
+        # the old English choice are normalised without touching user data.
+        session["language"] = "ms"
+
+    with app.app_context():
+        ensure_schema_compatibility()
+
+    @app.route("/")
+    def index():
+        return render_template("home.html")
+
+    @app.cli.command("init-db")
+    def init_db_command():
+        db.create_all()
+        create_default_admin()
+        from seed import seed_accommodations, seed_places
+
+        seed_places()
+        seed_accommodations()
+        print("Database initialized with default admin and sample tourism data.")
+
+    return app
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
+
+
+app = create_app()

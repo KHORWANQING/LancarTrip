@@ -1,0 +1,69 @@
+[
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": 50,
+    "place_name": "Menara Taming Sari",
+    "destination": "Melaka",
+    "address": "Jalan Merdeka, Bandar Hilir, 78000 Melaka",
+    "latitude": 2.1909796,
+    "longitude": 102.2472588,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/105110213"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": 56,
+    "place_name": "Submarine Museum",
+    "destination": "Melaka",
+    "address": "Jalan Persisiran Pantai, 75000 Melaka",
+    "latitude": 2.2109245,
+    "longitude": 102.1972938,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/1314692839"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": 125,
+    "place_name": "Royal Selangor Visitor Centre",
+    "destination": "Kuala Lumpur",
+    "address": "Setapak, Kuala Lumpur",
+    "latitude": 3.195917,
+    "longitude": 101.7246161,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/relation/13001046"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": 323,
+    "place_name": "Lot 10 Hutong",
+    "destination": "Kuala Lumpur",
+    "address": "Bukit Bintang, Kuala Lumpur",
+    "latitude": 3.1469293,
+    "longitude": 101.7118546,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/node/2917405999"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": 427,
+    "place_name": "Jambatan Seri Wawasan",
+    "destination": "Putrajaya",
+    "address": "Putrajaya",
+    "latitude": 2.9281792,
+    "longitude": 101.6838694,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/888168053"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": 429,
+    "place_name": "Tasik Putrajaya",
+    "destination": "Putrajaya",
+    "address": "Putrajaya",
+    "latitude": 2.9235703,
+    "longitude": 101.6812092,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/relation/8181948"
+  }
+]
+

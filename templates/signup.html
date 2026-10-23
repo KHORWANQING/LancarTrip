@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Sign Up') }}{% endblock %}
+{% block content %}
+<div class="form-shell auth-shell">
+  <span class="eyebrow">{{ _('New traveller') }}</span>
+  <h1>{{ _('Create Account') }}</h1>
+  <p class="text-muted">{{ _('Save generated itineraries under your own profile.') }}</p>
+  <form method="post">
+    <label class="form-label" for="full_name">{{ _('Full Name') }}</label>
+    <input class="form-control mb-3" id="full_name" name="full_name" required>
+    <label class="form-label" for="email">{{ _('Email') }}</label>
+    <input class="form-control mb-3" id="email" name="email" type="email" required>
+    <label class="form-label" for="password">{{ _('Password') }}</label>
+    <input class="form-control mb-3" id="password" name="password" type="password" minlength="8" required>
+    <label class="form-label" for="confirm_password">{{ _('Confirm Password') }}</label>
+    <input class="form-control mb-3" id="confirm_password" name="confirm_password" type="password" minlength="8" required>
+    <button class="btn btn-primary w-100" type="submit">{{ _('Sign Up') }}</button>
+  </form>
+</div>
+{% endblock %}

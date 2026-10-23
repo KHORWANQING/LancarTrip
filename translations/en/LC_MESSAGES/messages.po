@@ -1,0 +1,752 @@
+# English translations for Travel Itinerary System.
+# Copyright (C) 2026 Travel Itinerary System
+# This file is distributed under the same license as the Travel Itinerary
+# System project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Travel Itinerary System\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-31 11:46+0800\n"
+"PO-Revision-Date: 2026-06-20 12:00+0000\n"
+"Last-Translator: \n"
+"Language: en\n"
+"Language-Team: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: templates/base.html:15
+msgid "TI Itinerary System"
+msgstr "TI Itinerary System"
+
+#: templates/base.html:32 templates/dashboard.html:2
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: templates/base.html:33
+msgid "Generate"
+msgstr "Generate"
+
+#: templates/base.html:34
+msgid "Saved"
+msgstr "Saved"
+
+#: templates/admin/dashboard.html:12 templates/base.html:35
+msgid "Logout"
+msgstr "Logout"
+
+#: templates/admin/login.html:13 templates/base.html:37 templates/login.html:2
+#: templates/login.html:6 templates/login.html:13
+msgid "Login"
+msgstr "Login"
+
+#: templates/base.html:38 templates/signup.html:2 templates/signup.html:17
+msgid "Sign Up"
+msgstr "Sign Up"
+
+#: templates/base.html:39
+msgid "Admin"
+msgstr "Admin"
+
+#: templates/dashboard.html:6
+msgid "Travel planner"
+msgstr "Travel planner"
+
+#: templates/dashboard.html:7
+msgid "Welcome"
+msgstr "Welcome"
+
+#: templates/dashboard.html:8
+msgid ""
+"Generate a clear day-by-day itinerary from a simple Malay or English "
+"travel query."
+msgstr ""
+"Generate a clear day-by-day itinerary from a simple Malay or English "
+"travel query."
+
+#: templates/dashboard.html:10 templates/query.html:19
+msgid "Generate Itinerary"
+msgstr "Generate Itinerary"
+
+#: templates/dashboard.html:16
+msgid "Quick Start"
+msgstr "Quick Start"
+
+#: templates/dashboard.html:17
+msgid "Try one of these query formats when generating your plan."
+msgstr "Try one of these query formats when generating your plan."
+
+#: templates/dashboard.html:29 templates/saved_itineraries.html:7
+msgid "Saved Itineraries"
+msgstr "Saved Itineraries"
+
+#: templates/dashboard.html:33
+msgid "View Saved Plans"
+msgstr "View Saved Plans"
+
+#: templates/itinerary.html:2 templates/itinerary.html:7
+msgid "Itinerary"
+msgstr "Itinerary"
+
+#: templates/itinerary.html:6
+msgid "Generated plan"
+msgstr "Generated plan"
+
+#: templates/itinerary.html:8
+msgid "day(s), generated"
+msgstr "day(s), generated"
+
+#: templates/admin/place_form.html:75 templates/itinerary.html:13
+#: templates/itinerary.html:16
+msgid "Save"
+msgstr "Save"
+
+#: templates/itinerary.html:18
+msgid "Print"
+msgstr "Print"
+
+#: templates/itinerary.html:25
+msgid "Day"
+msgstr "Day"
+
+#: templates/itinerary.html:26
+msgid "stop(s)"
+msgstr "stop(s)"
+
+#: templates/itinerary.html:37
+msgid "Tourism place recommended for this destination."
+msgstr "Tourism place recommended for this destination."
+
+#: templates/itinerary.html:45
+msgid "No place assigned for this day."
+msgstr "No place assigned for this day."
+
+#: templates/itinerary.html:50
+msgid "Modify query"
+msgstr "Modify query"
+
+#: templates/login.html:5
+msgid "User access"
+msgstr ""
+
+#: templates/login.html:7
+msgid "Sign in to generate, save, and print your travel itineraries."
+msgstr ""
+
+#: templates/admin/login.html:9 templates/login.html:9 templates/signup.html:11
+msgid "Email"
+msgstr ""
+
+#: templates/admin/login.html:11 templates/login.html:11
+#: templates/signup.html:13
+msgid "Password"
+msgstr ""
+
+#: templates/login.html:15
+msgid "New user?"
+msgstr ""
+
+#: templates/login.html:15
+#, fuzzy
+msgid "Create an account"
+msgstr "create an account"
+
+#: templates/place_details.html:9
+msgid "Detailed tourism information for this place."
+msgstr "Detailed tourism information for this place."
+
+#: templates/admin/place_form.html:24 templates/admin/places.html:35
+#: templates/place_details.html:12
+msgid "Category"
+msgstr "Category"
+
+#: templates/admin/place_form.html:32 templates/place_details.html:13
+msgid "Operating Hours"
+msgstr "Operating Hours"
+
+#: templates/place_details.html:14
+msgid "Visit Duration"
+msgstr "Visit Duration"
+
+#: templates/admin/place_form.html:60 templates/place_details.html:15
+msgid "Entrance Fee"
+msgstr "Entrance Fee"
+
+#: templates/admin/place_form.html:40 templates/place_details.html:16
+msgid "Address"
+msgstr "Address"
+
+#: templates/place_details.html:17
+msgid "Contact"
+msgstr "Contact"
+
+#: templates/place_details.html:19
+msgid "Back"
+msgstr "Back"
+
+#: templates/query.html:2
+msgid "Travel Query"
+msgstr "Travel Query"
+
+#: templates/query.html:6
+msgid "Generate itinerary"
+msgstr "Generate itinerary"
+
+#: templates/query.html:7
+msgid "Submit Travel Query"
+msgstr "Submit Travel Query"
+
+#: templates/query.html:8
+msgid "Enter the destination and duration in one sentence."
+msgstr "Enter the destination and duration in one sentence."
+
+#: templates/query.html:11
+msgid "Tip:"
+msgstr "Tip:"
+
+#: templates/query.html:11
+msgid ""
+"You can generate and view itineraries without logging in. To save your "
+"itineraries,"
+msgstr ""
+"You can generate and view itineraries without logging in. To save your "
+"itineraries,"
+
+#: templates/query.html:11
+msgid "log in"
+msgstr "log in"
+
+#: templates/query.html:11
+msgid "or"
+msgstr "or"
+
+#: templates/query.html:11
+msgid "create an account"
+msgstr "create an account"
+
+#: templates/query.html:16
+msgid "Travel query"
+msgstr "Travel query"
+
+#: templates/query.html:20
+msgid "Supported examples: Pulau Pinang, Langkawi, Melaka"
+msgstr "Supported examples: Pulau Pinang, Langkawi, Melaka"
+
+#: templates/query.html:25
+msgid "Structured Output"
+msgstr "Structured Output"
+
+#: templates/admin/place_form.html:20 templates/admin/places.html:34
+#: templates/query.html:27
+msgid "Destination"
+msgstr "Destination"
+
+#: templates/query.html:28
+msgid "Duration"
+msgstr "Duration"
+
+#: templates/query.html:28 templates/saved_itineraries.html:17
+msgid "day(s)"
+msgstr "day(s)"
+
+#: templates/query.html:29
+msgid "Intent"
+msgstr "Intent"
+
+#: templates/saved_itineraries.html:6
+msgid "Your plans"
+msgstr "Your plans"
+
+#: templates/saved_itineraries.html:8
+msgid "Return to itineraries you saved from previous travel queries."
+msgstr "Return to itineraries you saved from previous travel queries."
+
+#: templates/admin/places.html:50 templates/saved_itineraries.html:22
+msgid "Delete"
+msgstr "Delete"
+
+#: templates/saved_itineraries.html:28
+msgid "No saved itineraries yet."
+msgstr "No saved itineraries yet."
+
+#: templates/signup.html:5
+#, fuzzy
+msgid "New traveller"
+msgstr "Travel planner"
+
+#: templates/signup.html:6
+#, fuzzy
+msgid "Create Account"
+msgstr "create an account"
+
+#: templates/signup.html:7
+msgid "Save generated itineraries under your own profile."
+msgstr ""
+
+#: templates/signup.html:9
+msgid "Full Name"
+msgstr ""
+
+#: templates/signup.html:15
+msgid "Confirm Password"
+msgstr ""
+
+#: templates/admin/dashboard.html:2
+#, fuzzy
+msgid "Admin Dashboard"
+msgstr "Dashboard"
+
+#: templates/admin/dashboard.html:6 templates/admin/login.html:5
+#, fuzzy
+msgid "Administration"
+msgstr "Visit Duration"
+
+#: templates/admin/dashboard.html:7
+msgid "Admin Homepage"
+msgstr ""
+
+#: templates/admin/dashboard.html:8
+msgid "Manage tourism data used by the itinerary generator."
+msgstr ""
+
+#: templates/admin/dashboard.html:11 templates/admin/places.html:2
+msgid "Manage Places"
+msgstr ""
+
+#: templates/admin/dashboard.html:16
+msgid "Active Places"
+msgstr ""
+
+#: templates/admin/dashboard.html:17
+#, fuzzy
+msgid "Destinations"
+msgstr "Destination"
+
+#: templates/admin/dashboard.html:18
+msgid "Data Status"
+msgstr ""
+
+#: templates/admin/dashboard.html:18
+msgid "Live"
+msgstr ""
+
+#: templates/admin/dashboard.html:22
+#, fuzzy
+msgid "Admin Tasks"
+msgstr "Admin"
+
+#: templates/admin/dashboard.html:23
+msgid ""
+"Maintain destination records so user itinerary recommendations stay "
+"accurate."
+msgstr ""
+
+#: templates/admin/dashboard.html:26
+msgid "Review tourism places"
+msgstr ""
+
+#: templates/admin/dashboard.html:27
+#, fuzzy
+msgid "Add new destination data"
+msgstr "Destination"
+
+#: templates/admin/dashboard.html:28
+msgid "Search or filter records"
+msgstr ""
+
+#: templates/admin/login.html:2 templates/admin/login.html:6
+#, fuzzy
+msgid "Admin Login"
+msgstr "Login"
+
+#: templates/admin/login.html:7
+msgid "Access tourism data management and recommendation records."
+msgstr ""
+
+#: templates/admin/login.html:15
+msgid "Back to user login"
+msgstr ""
+
+#: templates/admin/place_form.html:6 templates/admin/places.html:6
+msgid "Tourism data"
+msgstr ""
+
+#: templates/admin/place_form.html:8
+msgid "Required fields are used by the itinerary recommendation engine."
+msgstr ""
+
+#: templates/admin/place_form.html:12
+msgid "Place Name"
+msgstr ""
+
+#: templates/admin/place_form.html:48
+#, fuzzy
+msgid "Description"
+msgstr "Destination"
+
+#: templates/admin/place_form.html:56
+#, fuzzy
+msgid "Estimated Visit Duration"
+msgstr "Visit Duration"
+
+#: templates/admin/place_form.html:64
+#, fuzzy
+msgid "Contact Info"
+msgstr "Contact"
+
+#: templates/admin/place_form.html:68 templates/admin/places.html:36
+msgid "Status"
+msgstr ""
+
+#: templates/admin/place_form.html:70
+#, fuzzy
+msgid "Active"
+msgstr "Save"
+
+#: templates/admin/place_form.html:71
+msgid "Inactive"
+msgstr ""
+
+#: templates/admin/place_form.html:76
+msgid "Cancel"
+msgstr ""
+
+#: templates/admin/places.html:7
+#, fuzzy
+msgid "Tourism Places"
+msgstr "Your plans"
+
+#: templates/admin/places.html:8
+msgid "Add, search, update, or disable tourism records."
+msgstr ""
+
+#: templates/admin/places.html:10
+msgid "Add Place"
+msgstr ""
+
+#: templates/admin/places.html:15
+msgid "Search place or destination"
+msgstr ""
+
+#: templates/admin/places.html:19
+#, fuzzy
+msgid "All categories"
+msgstr "Category"
+
+#: templates/admin/places.html:26
+msgid "Filter"
+msgstr ""
+
+#: templates/admin/places.html:33
+msgid "Place"
+msgstr ""
+
+#: templates/admin/places.html:37
+#, fuzzy
+msgid "Actions"
+msgstr "Duration"
+
+#: templates/admin/places.html:48
+msgid "Edit"
+msgstr ""
+
+#: templates/admin/places.html:49
+msgid "Delete this place?"
+msgstr ""
+
+msgid "Flight Tickets"
+msgstr "Flight Tickets"
+
+msgid "Estimated domestic flight fare"
+msgstr "Estimated domestic flight fare"
+
+msgid "one way per person"
+msgstr "one way per person"
+
+msgid "Estimated Cost"
+msgstr "Estimated Cost"
+
+msgid "Estimated Time"
+msgstr "Estimated Time"
+
+msgid "Not available"
+msgstr "Not available"
+
+msgid "Open in Google Maps"
+msgstr "Open in Google Maps"
+
+msgid "Trip Preferences"
+msgstr "Trip Preferences"
+
+msgid "Travel Style"
+msgstr "Travel Style"
+
+msgid "Balanced"
+msgstr "Balanced"
+
+msgid "Relaxed"
+msgstr "Relaxed"
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Any budget"
+msgstr "Any budget"
+
+msgid "Budget friendly"
+msgstr "Budget friendly"
+
+msgid "Paid attractions first"
+msgstr "Paid attractions first"
+
+msgid "Interests"
+msgstr "Interests"
+
+msgid "Heritage"
+msgstr "Heritage"
+
+msgid "Nature"
+msgstr "Nature"
+
+msgid "Food"
+msgstr "Food"
+
+msgid "City Walk"
+msgstr "City Walk"
+
+msgid "Starting from"
+msgstr "Starting from"
+
+msgid "Trip budget"
+msgstr "Trip budget"
+
+msgid "Flight budget"
+msgstr "Flight budget"
+
+msgid "Not specified"
+msgstr "Not specified"
+
+msgid "Book your domestic flight"
+msgstr "Book your domestic flight"
+
+msgid "Visit official website"
+msgstr "Visit official website"
+
+msgid "Continue to itinerary"
+msgstr "Continue to itinerary"
+
+msgid "Download PDF"
+msgstr "Download PDF"
+
+msgid "Check the airline website for current availability and purchase."
+msgstr "Check the airline website for current availability and purchase."
+
+msgid "Step 1"
+msgstr "Step 1"
+
+msgid "Regenerate until you are satisfied, then confirm your itinerary below."
+msgstr "Regenerate until you are satisfied, then confirm your itinerary below."
+
+msgid "Confirm itinerary"
+msgstr "Confirm itinerary"
+
+msgid "Itinerary confirmed"
+msgstr "Itinerary confirmed"
+
+msgid "Estimated total cost per person"
+msgstr "Estimated total cost per person"
+
+msgid "AI Travel Planner"
+msgstr "AI Travel Planner"
+
+msgid "LancaTrip travel planner"
+msgstr "LancaTrip travel planner"
+
+msgid "Plan your journey with AI"
+msgstr "Plan your journey with AI"
+
+msgid "Step 1 of 3"
+msgstr "Step 1 of 3"
+
+msgid "Thinking..."
+msgstr "Thinking..."
+
+msgid "Your message"
+msgstr "Your message"
+
+msgid "For example: I want to visit Penang"
+msgstr "For example: I want to visit Penang"
+
+msgid "Send"
+msgstr "Send"
+
+msgid "Confirm your travel requirements"
+msgstr "Confirm your travel requirements"
+
+msgid "Travel style"
+msgstr "Travel style"
+
+msgid "Plan with AI"
+msgstr "Plan with AI"
+
+msgid "No place assigned for this day."
+msgstr "No place assigned for this day."
+
+msgid "Modify query"
+msgstr "Modify query"
+
+msgid "Shopping"
+msgstr "Shopping"
+
+msgid "Museum"
+msgstr "Museum"
+
+msgid "Regenerate"
+msgstr "Regenerate"
+
+msgid "Malaysia Travel Planner"
+msgstr "Malaysia Travel Planner"
+
+msgid "Plan memorable journeys around Malaysia with simple, day-by-day travel recommendations."
+msgstr "Plan memorable journeys around Malaysia with simple, day-by-day travel recommendations."
+
+msgid "Rancang perjalanan yang bermakna di Malaysia dengan cadangan perjalanan harian yang mudah."
+msgstr "Plan meaningful journeys around Malaysia with simple, day-by-day travel recommendations."
+
+msgid "Query"
+msgstr "Query"
+
+msgid "Sign Up / Login"
+msgstr "Sign Up / Login"
+
+msgid "Confirmed itinerary"
+msgstr "Confirmed itinerary"
+
+msgid "Ready for your trip"
+msgstr "Ready for your trip"
+
+msgid "Your itinerary is confirmed"
+msgstr "Your itinerary is confirmed"
+
+msgid "Your final plan is ready. Save it, print it, or download a copy for your journey."
+msgstr "Your final plan is ready. Save it, print it, or download a copy for your journey."
+
+msgid "Confirmed plan"
+msgstr "Confirmed plan"
+
+msgid "Create another itinerary"
+msgstr "Create another itinerary"
+
+msgid "Plan Your Malaysia Journey"
+msgstr "Plan Your Malaysia Journey"
+
+msgid "Malaysian tourism planner"
+msgstr "Malaysian tourism planner"
+
+msgid "Tell us where you want to go and how long you plan to stay."
+msgstr "Tell us where you want to go and how long you plan to stay."
+
+msgid "Describe your trip"
+msgstr "Describe your trip"
+
+msgid "Example queries"
+msgstr "Example queries"
+
+msgid "Try an example"
+msgstr "Try an example"
+
+msgid "Personalise Your Trip (Optional)"
+msgstr "Personalise Your Trip (Optional)"
+
+msgid "Choose what you would love to explore."
+msgstr "Choose what you would love to explore."
+
+msgid "We will extract your destination and duration."
+msgstr "We will extract your destination and duration."
+
+msgid "Generate My Itinerary"
+msgstr "Generate My Itinerary"
+
+msgid "Natural language query"
+msgstr "Natural language query"
+
+msgid "Information extraction"
+msgstr "Information extraction"
+
+msgid "Personalised itinerary"
+msgstr "Personalised itinerary"
+
+msgid "Itinerary generation steps"
+msgstr "Itinerary generation steps"
+
+msgid "We found this in your query"
+msgstr "We found this in your query"
+
+msgid "Heritage & Cultural Exploration"
+msgstr "Heritage & Cultural Exploration"
+
+msgid "Nature & Relaxation"
+msgstr "Nature & Relaxation"
+
+msgid "Culinary & Shopping"
+msgstr "Culinary & Shopping"
+
+msgid "Family & Entertainment"
+msgstr "Family & Entertainment"
+
+msgid "City & Discovery"
+msgstr "City & Discovery"
+
+msgid "Main attractions"
+msgstr "Main attractions"
+
+msgid "Destinasi"
+msgstr "Destination"
+
+msgid "Tempoh"
+msgstr "Duration"
+
+msgid "hari"
+msgstr "days"
+
+msgid "Gaya perjalanan"
+msgstr "Travel style"
+
+msgid "Terokai"
+msgstr "Explore"
+
+msgid "dengan pelancongan yang memenuhi minat anda dalam"
+msgstr "with attractions that match your interests in"
+
+msgid "Hari"
+msgstr "Day"
+
+msgid "Tiada tempat ditetapkan"
+msgstr "No places assigned"
+
+msgid "Pengangkutan"
+msgstr "Transport"
+
+msgid "Tiada maklumat"
+msgstr "No information"
+
+msgid "Tempat makanan"
+msgstr "Food"
+
+msgid "Anggaran: perbelanjaan harian"
+msgstr "Estimate: daily expenses"
+
+msgid "Yuran masuk"
+msgstr "Entrance fees"
+
+msgid "Jumlah anggaran"
+msgstr "Estimated total"
+
+msgid "Termasuk pengangkutan dan yuran masuk, tidak termasuk penginapan"
+msgstr "Includes transport and entrance fees; accommodation is not budgeted"
+
+msgid "Lihat Itinerari"
+msgstr "View Itinerary"

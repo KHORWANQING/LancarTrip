@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Rancang perjalanan{% endblock %}
+{% block body_class %}itinerary-options-page ai-dialog-page{% endblock %}
+{% block content %}
+<section class="ai-dialog-shell"
+         data-language="ms"
+         data-message-url="{{ url_for('user.ai_dialog_message') }}"
+         data-generate-url="{{ url_for('user.ai_dialog_generate') }}">
+  <div class="page-hero ai-dialog-header">
+    <div class="hero-copy">
+      <span class="eyebrow">Keperluan perjalanan</span>
+      <h1>Rancang perjalanan</h1>
+    </div>
+  </div>
+  <div class="ai-dialog-card">
+    <div class="ai-dialog-messages" id="dialog-messages" aria-live="polite"></div>
+    <div class="ai-dialog-loading" id="dialog-loading" hidden>Sedang memproses...</div>
+    <form class="ai-dialog-form" id="dialog-form">
+      <label class="visually-hidden" for="dialog-input">Mesej anda</label>
+      <input id="dialog-input" class="form-control" autocomplete="off" required
+             placeholder="Contoh: Saya mahu pergi ke Pulau Pinang">
+      <button class="btn btn-primary" type="submit" id="dialog-send">Hantar</button>
+    </form>
+    <div class="ai-dialog-summary" id="dialog-summary" hidden>
+      <h2>Sahkan keperluan perjalanan anda</h2>
+      <dl>
+        <div><dt>Destinasi</dt><dd id="summary-destination"></dd></div>
+        <div><dt>Tempoh</dt><dd id="summary-duration"></dd></div>
+        <div><dt>Tarikh bertolak</dt><dd id="summary-departure-date"></dd></div>
+        <div><dt>Tarikh pulang dijangka</dt><dd id="summary-return-date"></dd></div>
+        <div><dt>Gaya perjalanan</dt><dd id="summary-style"></dd></div>
+        <div><dt>Dari</dt><dd id="summary-departure"></dd></div>
+        <div><dt>Keperluan makanan</dt><dd id="summary-dietary"></dd></div>
+      </dl>
+      <button class="btn btn-primary" id="dialog-confirm" type="button">Teruskan ke itinerari</button>
+    </div>
+  </div>
+</section>
+<script src="{{ url_for('static', filename='js/ai_dialog.js', v='10') }}"></script>
+{% endblock %}

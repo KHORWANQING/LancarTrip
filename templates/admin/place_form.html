@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}{{ _(title) }}{% endblock %}
+{% block content %}
+<section class="content-panel wide-panel">
+<div class="section-heading">
+  <span class="eyebrow">{{ _('Tourism data') }}</span>
+  <h1>{{ _(title) }}</h1>
+  <p>{{ _('Required fields are used by the itinerary recommendation engine.') }}</p>
+</div>
+<form method="post" class="row g-3">
+  <div class="col-md-6">
+    {% if session.get('language') == 'ms' %}
+      <label class="form-label" for="place_name_ms">{{ _('Place Name') }}</label>
+      <input class="form-control" id="place_name_ms" name="place_name_ms" value="{{ place.place_name_ms or '' }}" required>
+      <input type="hidden" name="place_name" value="{{ place.place_name or '' }}">
+    {% else %}
+      <label class="form-label" for="place_name">{{ _('Place Name') }}</label>
+      <input class="form-control" id="place_name" name="place_name" value="{{ place.place_name or '' }}" required>
+      <input type="hidden" name="place_name_ms" value="{{ place.place_name_ms or '' }}">
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="destination">{{ _('Destination') }}</label>
+    <input class="form-control" id="destination" name="destination" value="{{ place.destination or '' }}" required>
+  </div>
+  <div class="col-md-6">
+    {% if session.get('language') == 'ms' %}
+      <label class="form-label" for="category_ms">{{ _('Category') }}</label>
+      <input class="form-control" id="category_ms" name="category_ms" value="{{ place.category_ms or '' }}" required>
+      <input type="hidden" name="category" value="{{ place.category or '' }}">
+    {% else %}
+      <label class="form-label" for="category">{{ _('Category') }}</label>
+      <input class="form-control" id="category" name="category" value="{{ place.category or '' }}" required>
+      <input type="hidden" name="category_ms" value="{{ place.category_ms or '' }}">
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    {% if session.get('language') == 'ms' %}
+      <label class="form-label" for="operating_hours_ms">{{ _('Operating Hours') }}</label>
+      <input class="form-control" id="operating_hours_ms" name="operating_hours_ms" value="{{ place.operating_hours_ms or '' }}" required>
+      <input type="hidden" name="operating_hours" value="{{ place.operating_hours or '' }}">
+    {% else %}
+      <label class="form-label" for="operating_hours">{{ _('Operating Hours') }}</label>
+      <input class="form-control" id="operating_hours" name="operating_hours" value="{{ place.operating_hours or '' }}" required>
+      <input type="hidden" name="operating_hours_ms" value="{{ place.operating_hours_ms or '' }}">
+    {% endif %}
+  </div>
+  <div class="col-12">
+    {% if session.get('language') == 'ms' %}
+      <label class="form-label" for="address_ms">{{ _('Address') }}</label>
+      <input class="form-control" id="address_ms" name="address_ms" value="{{ place.address_ms or '' }}" required>
+      <input type="hidden" name="address" value="{{ place.address or '' }}">
+    {% else %}
+      <label class="form-label" for="address">{{ _('Address') }}</label>
+      <input class="form-control" id="address" name="address" value="{{ place.address or '' }}" required>
+      <input type="hidden" name="address_ms" value="{{ place.address_ms or '' }}">
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="latitude">{{ _('Latitude') }}</label>
+    <input class="form-control" id="latitude" name="latitude" type="number" step="any" min="-90" max="90" value="{{ place.latitude if place.latitude is not none else '' }}">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label" for="longitude">{{ _('Longitude') }}</label>
+    <input class="form-control" id="longitude" name="longitude" type="number" step="any" min="-180" max="180" value="{{ place.longitude if place.longitude is not none else '' }}">
+  </div>
+  <div class="col-12">
+    {% if session.get('language') == 'ms' %}
+      <label class="form-label" for="description_ms">{{ _('Description') }}</label>
+      <textarea class="form-control" id="description_ms" name="description_ms" rows="3">{{ place.description_ms or '' }}</textarea>
+      <input type="hidden" name="description" value="{{ place.description or '' }}">
+    {% else %}
+      <label class="form-label" for="description">{{ _('Description') }}</label>
+      <textarea class="form-control" id="description" name="description" rows="3">{{ place.description or '' }}</textarea>
+      <input type="hidden" name="description_ms" value="{{ place.description_ms or '' }}">
+    {% endif %}
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="estimated_visit_duration">{{ _('Estimated Time') }}</label>
+    <input class="form-control" id="estimated_visit_duration" name="estimated_visit_duration" value="{{ place.estimated_visit_duration or '' }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="entrance_fee">{{ _('Estimated Cost') }}</label>
+    <input class="form-control" id="entrance_fee" name="entrance_fee" value="{{ place.entrance_fee or '' }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="contact_info">{{ _('Contact Info') }}</label>
+    <input class="form-control" id="contact_info" name="contact_info" value="{{ place.contact_info or '' }}">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="dietary_status">{{ _('Dietary status') }}</label>
+    <select class="form-select" id="dietary_status" name="dietary_status">
+      <option value="" {% if not place.dietary_status %}selected{% endif %}>{{ _('Not specified') }}</option>
+      <option value="Halal" {% if place.dietary_status == 'Halal' %}selected{% endif %}>Halal</option>
+      <option value="Non-halal" {% if place.dietary_status == 'Non-halal' %}selected{% endif %}>Non-halal</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label" for="status">{{ _('Status') }}</label>
+    <select class="form-select" id="status" name="status">
+      <option value="active" {% if place.status != 'inactive' %}selected{% endif %}>{{ _('Active') }}</option>
+      <option value="inactive" {% if place.status == 'inactive' %}selected{% endif %}>{{ _('Inactive') }}</option>
+    </select>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">{{ _('Save') }}</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('admin.places') }}">{{ _('Cancel') }}</a>
+  </div>
+</form>
+</section>
+{% endblock %}
