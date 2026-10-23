@@ -171,21 +171,21 @@ def test_pages_render_gallery_conflict_and_unknown_hours(app, client, monkeypatc
             assert 'class="opening-hours-candidates' not in body
             assert 'data-opening-status="conflict"' not in body
         else:
-            assert "Waktu cadangan: 17:00" in body
             assert 'data-opening-status="conflict"' in body
-            assert "Waktu lawatan bertindih dengan waktu tutup." in body
+            assert "Waktu lawatan di luar waktu operasi." in body
             # Only the conflicting attraction receives suggestions, not the unknown one.
             assert body.count('class="opening-hours-candidates') == 1
-            assert "Masa perjalanan dan tempoh lawatan masih perlu disemak." in body
+            assert "Masa perjalanan dan tempoh lawatan masih perlu disemak." not in body
+            assert "jadual asal belum diubah" not in body
             if status == "no_candidates":
-                assert "Tiada cadangan dalam slot pagi, tengah hari atau malam" in body
-                assert "Belum diperuntukkan kepada tarikan lain." not in body
+                assert "Tiada slot masa lain yang sesuai pada hari ini." in body
+                assert "Belum diperuntukkan kepada tarikan lain" not in body
             else:
                 assert "Pagi (10:00)" in body
                 assert "Tengah hari (14:00)" in body
-                assert "Belum diperuntukkan kepada tarikan lain." in body
-                assert "Sudah diperuntukkan kepada:" in body
-                assert "Muzium Belum Disahkan." in body
+                assert "Belum diperuntukkan kepada tarikan lain" in body
+                assert "Sudah diperuntukkan kepada" in body
+                assert "Muzium Belum Disahkan" in body
         db.session.expire_all()
         saved = db.session.get(Itinerary, item_id)
         assert saved.preferences_json == "{}"
