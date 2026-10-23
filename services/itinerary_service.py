@@ -1150,6 +1150,63 @@ def is_food_place(place):
     return category in {"food", "makanan"} or "restaurant" in category
 
 
+def check_attraction_opening_hours(operating_hours, scheduled_minutes):
+    """Check an arrival time against an unambiguous daily opening interval.
+
+    This is a check of stored hours, not live opening confirmation. Weekday
+    rules, approximate hours, split sessions and overnight ranges remain
+    unknown. Closing time is exclusive; visit duration is not evaluated.
+    """
+    unknown = {
+        "status": "unknown",
+        "message": "Waktu operasi belum disahkan. Sila semak dengan pengendali.",
+    }
+    if not isinstance(scheduled_minutes, int) or not 0 <= scheduled_minutes < 1440:
+        return unknown
+    text = " ".join(str(operating_hours or "").strip().casefold().split())
+    if text in {"open 24 hours", "24 hours", "24 jam", "buka 24 jam",
+                "open 24 hours / 24 jam"}:
+        opening, closing = 0, 1440
+    else:
+        # Full matches deliberately reject qualifiers such as "Approx.",
+        # "Mon-Fri", "except holidays" and a second opening interval.
+        match = re.fullmatch(
+            r"(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm)\s*[-–—]\s*"
+            r"(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm)", text
+        )
+        if match:
+            h1, m1, period1, h2, m2, period2 = match.groups()
+            opening = (int(h1) % 12 + (12 if period1 == "pm" else 0)) * 60 + int(m1 or 0)
+            closing = (int(h2) % 12 + (12 if period2 == "pm" else 0)) * 60 + int(m2 or 0)
+        else:
+            match = re.fullmatch(
+                r"([01]?\d|2[0-3]):([0-5]\d)\s*[-–—]\s*"
+                r"([01]?\d|2[0-3]):([0-5]\d)", text
+            )
+            if not match:
+                return unknown
+            h1, m1, h2, m2 = map(int, match.groups())
+            opening, closing = h1 * 60 + m1, h2 * 60 + m2
+        if closing <= opening:
+            return unknown
+
+    if scheduled_minutes < opening:
+        return {
+            "status": "conflict",
+            "message": "Waktu lawatan lebih awal daripada waktu buka.",
+        }
+    if scheduled_minutes >= closing:
+        return {
+            "status": "conflict",
+            "message": "Waktu lawatan bertindih dengan waktu tutup.",
+        }
+    return {
+        "status": "within_hours",
+        "message": "Waktu cadangan berada dalam waktu operasi yang direkodkan; "
+                   "tempoh lawatan belum disemak.",
+    }
+
+
 def itinerary_schedule_by_day(itinerary, food_plan_by_day=None):
     """Merge sightseeing and meal stops into one chronological day timeline."""
     food_plan_by_day = food_plan_by_day or {}
@@ -1160,11 +1217,19 @@ def itinerary_schedule_by_day(itinerary, food_plan_by_day=None):
         if is_food_place(detail.place):
             continue
         suggested_time = detail.suggested_time or "Morning"
+        check_minutes = place_time_order.get(detail.suggested_time)
         schedule[detail.day_number].append({
             "kind": "place",
             "sort_time": place_time_order.get(suggested_time, 10 * 60),
             "time": place_time_labels.get(suggested_time, "Pagi"),
             "detail": detail,
+            "opening_hours_check": check_attraction_opening_hours(
+                getattr(detail.place, "operating_hours", None), check_minutes
+            ),
+            "scheduled_clock": (
+                f"{check_minutes // 60:02d}:{check_minutes % 60:02d}"
+                if check_minutes is not None else ""
+            ),
         })
     for day, meal_day in food_plan_by_day.items():
         for meal in meal_day.get("meals", []):

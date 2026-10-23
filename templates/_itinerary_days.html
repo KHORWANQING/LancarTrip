@@ -47,6 +47,12 @@
                 {% set operating_hours = detail.place.operating_hours_ms or detail.place.operating_hours %}
                 {% set operating_hours = operating_hours|replace('Approx.', 'Anggaran')|replace('Approx', 'Anggaran')|replace('Open 24 hours', 'Buka 24 jam')|replace('Open daily', 'Buka setiap hari')|replace('open daily', 'Buka setiap hari')|replace('shops vary', 'waktu kedai berbeza')|replace('Check official calendar', 'Semak kalendar rasmi')|replace('Check official listing', 'Semak senarai rasmi')|replace('AM', 'PG')|replace('PM', 'PTG') %}
                 <span>{{ operating_hours }}</span>
+                {% if entry.opening_hours_check %}
+                  <span class="opening-hours-check{% if entry.opening_hours_check.status == 'conflict' %} text-danger{% else %} text-muted{% endif %}"
+                        data-opening-status="{{ entry.opening_hours_check.status }}">
+                    {% if entry.scheduled_clock %}Waktu cadangan: {{ entry.scheduled_clock }} · {% endif %}{{ entry.opening_hours_check.message }}
+                  </span>
+                {% endif %}
                 {% set ticket_fee = translate_ticket_fee(detail.place.entrance_fee_ms or detail.place.entrance_fee, session.get('language')) %}
                 {% set ticket_fee = ticket_fee|replace('Free / Percuma', 'Percuma')|replace('Free', 'Percuma')|replace('free', 'Percuma')|replace('Check official operator website', 'Semak laman web rasmi pengendali') %}
                 {% if ticket_fee and ticket_fee|lower not in ['free', 'no', 'none', 'gratis'] %}<span>Tiket: {{ ticket_fee }}</span>{% endif %}
