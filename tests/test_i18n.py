@@ -66,6 +66,50 @@ def test_bahasa_melayu_itinerary_localizes_ticket_description(client, app):
     assert b"Tiket: Free" not in response.data
 
 
+def test_itinerary_uses_unknown_ticket_for_card_and_budget_summary(client, app, monkeypatch):
+    from models import db
+    from models.itinerary import Itinerary, ItineraryDetail
+    from models.place import TourismPlace
+
+    monkeypatch.setattr(
+        "routes.user_routes.get_live_flight_price",
+        lambda *args, **kwargs: {"price": 0, "price_type": "estimated"},
+    )
+    with app.app_context():
+        place = TourismPlace(
+            place_name="3D Test Museum",
+            destination="Pulau Pinang",
+            category="Museum",
+            address="Penang",
+            operating_hours="9:00 AM–5:00 PM",
+            entrance_fee="RM 18",
+            entrance_fee_ms="Berubah; semak pengendali rasmi",
+            status="active",
+        )
+        itinerary = Itinerary(destination="Pulau Pinang", duration=1)
+        db.session.add_all([place, itinerary])
+        db.session.flush()
+        db.session.add(
+            ItineraryDetail(
+                itinerary_id=itinerary.id,
+                day_number=1,
+                sequence_number=1,
+                place_id=place.id,
+                suggested_time="Morning",
+            )
+        )
+        db.session.commit()
+        itinerary_id = itinerary.id
+
+    set_language(client, "ms")
+    response = client.get(f"/itinerary/{itinerary_id}")
+
+    assert response.status_code == 200
+    assert b"Tiket: Berubah; semak pengendali rasmi" in response.data
+    assert b"Tiket tarikan disahkan: RM 0.00" in response.data
+    assert b"Tidak termasuk 1 tiket yang belum disahkan." in response.data
+
+
 def test_bahasa_melayu_dynamic_validation_message_is_translated(client):
     set_language(client, "ms")
 

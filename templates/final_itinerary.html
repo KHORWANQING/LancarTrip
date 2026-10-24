@@ -28,7 +28,8 @@
   <div class="small mt-2">
     <strong>Perincian kos</strong><br>
     {% if cost_breakdown.transport_cost > 0 %}Penerbangan: RM {{ "%.2f"|format(cost_breakdown.transport_cost) }}<br>{% endif %}
-    Tiket tarikan: RM {{ "%.2f"|format(cost_breakdown.attraction_cost) }}<br>
+    Tiket tarikan disahkan: RM {{ "%.2f"|format(cost_breakdown.attraction_cost) }}<br>
+    {% if cost_breakdown.unknown_attraction_count %}Tidak termasuk {{ cost_breakdown.unknown_attraction_count }} tiket yang belum disahkan.<br>{% endif %}
     Penginapan: {{ cost_breakdown.accommodation_status }}
   </div>
 </div>

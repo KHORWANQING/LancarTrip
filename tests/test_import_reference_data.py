@@ -190,3 +190,69 @@ def test_sqlite_failure_rolls_back_the_whole_batch(tmp_path):
     assert conn.execute("select count(*) from accommodations").fetchone()[0] == 0
     conn.close()
 
+
+
+def _new_place(**extra):
+    return _record(
+        operation="INSERT_NEW_PLACE", place_name="New park", place_name_ms="Taman Baharu",
+        category="Nature", category_ms="Alam Semula Jadi", address="Another road",
+        address_ms="Another road", operating_hours="09:00-17:00",
+        operating_hours_ms="09:00-17:00", description="Park", description_ms="Taman",
+        **extra,
+    )
+
+
+def test_insert_without_coordinates_is_idempotent_and_preserves_unknown_diet(tmp_path):
+    db_path, batch = tmp_path / "test.db", tmp_path / "batch.json"
+    _db(db_path)
+    record = _new_place(latitude=None, longitude=None)
+    _write_json(batch, [record])
+    result = run_import(batch, db_path, apply=True)
+    assert not result["errors"]
+    with sqlite3.connect(db_path) as conn:
+        assert conn.execute("SELECT latitude, longitude, dietary_status FROM tourism_places WHERE place_name='New park'").fetchone() == (None, None, None)
+        assert conn.execute("SELECT COUNT(*) FROM restaurant_dietary_evidence").fetchone()[0] == 0
+    repeated = run_import(batch, db_path)
+    assert repeated["plans"][0][1]["kind"] == "skip"
+
+
+@pytest.mark.parametrize("lat,lng", [(6.1, None), (None, 100.3), (float('nan'), 100.3), (0, 0)])
+def test_partial_or_invalid_insert_coordinates_still_block_batch(tmp_path, lat, lng):
+    db_path, batch = tmp_path / "test.db", tmp_path / "batch.json"
+    _db(db_path)
+    _write_json(batch, [_new_place(latitude=lat, longitude=lng)])
+    result = run_import(batch, db_path, apply=True)
+    assert result["mode"] == "blocked"
+    with sqlite3.connect(db_path) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM tourism_places").fetchone()[0] == 1
+
+
+def test_coordinate_update_still_requires_coordinates(tmp_path):
+    db_path, batch = tmp_path / "test.db", tmp_path / "batch.json"
+    _db(db_path)
+    _write_json(batch, [_record(latitude=None, longitude=None)])
+    assert run_import(batch, db_path, apply=True)["mode"] == "blocked"
+
+
+def test_verified_expansion_imports_on_copy_without_duplicates_or_diet_claims(tmp_path):
+    from pathlib import Path
+    from tools.import_reference_data import load_records
+
+    batch = Path(__file__).resolve().parents[1] / "data/import_batches/malaysia_verified_expansion_2026-10-24.json"
+    records = load_records(batch)
+    db_path = tmp_path / "test.db"
+    _db(db_path)
+    with sqlite3.connect(db_path) as conn:
+        for destination in sorted({r["destination"] for r in records}):
+            conn.execute("INSERT INTO tourism_places (place_name,destination,category,address,operating_hours) VALUES (?,?,?,?,?)",
+                         ("Fixture " + destination, destination, "Museum", "Fixture " + destination, "Open"))
+        conn.execute("INSERT INTO tourism_places (place_name,destination,category,address,operating_hours) VALUES ('Food fixture','Kedah','Food','Fixture food','Open')")
+    result = run_import(batch, db_path, apply=True)
+    assert not result["errors"]
+    assert result["counts_after"]["tourism_places"] - result["counts_before"]["tourism_places"] == len(records)
+    assert all(p["kind"] == "skip" for _, p in run_import(batch, db_path)["plans"])
+    assert result["counts_after"]["restaurant_dietary_evidence"] == 0
+    with sqlite3.connect(db_path) as conn:
+        for record in records:
+            row = conn.execute("SELECT operating_hours_ms, entrance_fee_ms, dietary_status FROM tourism_places WHERE place_name=?", (record["place_name"],)).fetchone()
+            assert row == (record["operating_hours_ms"], record["entrance_fee_ms"], None)

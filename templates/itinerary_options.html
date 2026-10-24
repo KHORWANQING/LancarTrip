@@ -110,12 +110,15 @@
           {% endif %}
         </div>
 
-        {% if plan.metadata.attraction_cost > 0 %}
+        {% if plan.metadata.attraction_cost > 0 or plan.metadata.unknown_attraction_count %}
         <div class="detail-section">
           <h4>{{ _('Yuran masuk') }}</h4>
           <div class="detail-value">
             <span class="detail-icon">🎫</span>
             <span>RM {{ "%.2f"|format(plan.metadata.attraction_cost) }}</span>
+            {% if plan.metadata.unknown_attraction_count %}
+              <span class="detail-note">Tidak termasuk {{ plan.metadata.unknown_attraction_count }} tiket yang belum disahkan.</span>
+            {% endif %}
           </div>
         </div>
         {% endif %}
@@ -127,7 +130,7 @@
           <span class="total-value">RM {{ "%.2f"|format(plan.metadata.total_cost) }}</span>
         </div>
         <div class="total-note">
-          Termasuk pengangkutan, penginapan sementara dan tiket tarikan.
+          Termasuk pengangkutan, penginapan sementara dan tiket tarikan yang telah disahkan.
         </div>
         <a class="btn btn-primary journey-action" href="{{ url_for('user.itinerary', itinerary_id=plan.itinerary.id) }}">
           {{ _('Lihat Itinerari') }}

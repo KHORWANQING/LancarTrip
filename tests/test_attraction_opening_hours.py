@@ -25,6 +25,8 @@ from services.itinerary_service import (
     ("12:00 AM - 12:00 PM", 12 * 60, "conflict"),
     ("Open 24 hours / 24 jam", 17 * 60, "within_hours"),
     ("Buka 24 jam", 0, "within_hours"),
+    ("7:00 MLM–11:00 MLM", 17 * 60, "conflict"),
+    ("7:00 MLM–11:00 MLM", 19 * 60, "within_hours"),
     ("Open daily", 14 * 60, "unknown"),
     ("Check official operator website", 14 * 60, "unknown"),
     ("Approx. 9:00 AM–5:00 PM", 14 * 60, "unknown"),
@@ -166,26 +168,12 @@ def test_pages_render_gallery_conflict_and_unknown_hours(app, client, monkeypatc
         response = client.get(f"/itinerary/{item_id}{suffix}")
         assert response.status_code == 200
         body = response.get_data(as_text=True)
-        if status == "unknown":
-            assert "Waktu cadangan: 17:00" not in body
-            assert 'class="opening-hours-candidates' not in body
-            assert 'data-opening-status="conflict"' not in body
-        else:
-            assert 'data-opening-status="conflict"' in body
-            assert "Waktu lawatan di luar waktu operasi." in body
-            # Only the conflicting attraction receives suggestions, not the unknown one.
-            assert body.count('class="opening-hours-candidates') == 1
-            assert "Masa perjalanan dan tempoh lawatan masih perlu disemak." not in body
-            assert "jadual asal belum diubah" not in body
-            if status == "no_candidates":
-                assert "Tiada slot masa lain yang sesuai pada hari ini." in body
-                assert "Belum diperuntukkan kepada tarikan lain" not in body
-            else:
-                assert "Pagi (10:00)" in body
-                assert "Tengah hari (14:00)" in body
-                assert "Belum diperuntukkan kepada tarikan lain" in body
-                assert "Sudah diperuntukkan kepada" in body
-                assert "Muzium Belum Disahkan" in body
+        assert "14:00–15:30" in body
+        assert "17:00–18:30" in body
+        assert 'class="opening-hours-candidates' not in body
+        assert 'data-schedule-status=' not in body
+        assert "Tempoh lawatan melepasi waktu tutup" not in body
+        assert "Waktu operasi untuk tarikh ini perlu disahkan" not in body
         db.session.expire_all()
         saved = db.session.get(Itinerary, item_id)
         assert saved.preferences_json == "{}"

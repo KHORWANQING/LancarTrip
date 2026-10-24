@@ -13,6 +13,7 @@ from routes.admin_routes import admin_bp
 from routes.user_routes import user_bp
 from services.auth_service import create_default_admin
 from services.i18n import init_babel, translate_ticket_fee
+from services.itinerary_service import ticket_fee_summary
 
 
 login_manager = LoginManager()
@@ -38,6 +39,7 @@ def create_app(config_object=Config):
     login_manager.init_app(app)
     init_babel(app)
     app.jinja_env.globals["translate_ticket_fee"] = translate_ticket_fee
+    app.jinja_env.globals["ticket_fee_summary"] = ticket_fee_summary
 
     app.register_blueprint(user_bp)
     app.register_blueprint(admin_bp)

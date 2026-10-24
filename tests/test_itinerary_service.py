@@ -18,6 +18,7 @@ from services.itinerary_service import (
     arrange_places,
     itinerary_by_day,
     recommend_transport_options,
+    ticket_fee_summary,
 )
 from models import db
 from models.itinerary import Itinerary
@@ -25,8 +26,9 @@ from models.place import TourismPlace
 
 
 class _Place:
-    def __init__(self, entrance_fee=None):
+    def __init__(self, entrance_fee=None, entrance_fee_ms=None):
         self.entrance_fee = entrance_fee
+        self.entrance_fee_ms = entrance_fee_ms
 
 
 class _Detail:
@@ -61,6 +63,40 @@ def test_calculate_itinerary_total_cost_handles_free_attractions():
     )
 
     assert result["total_cost"] == Decimal("235.57")
+
+
+def test_ticket_fee_summary_uses_malaysia_adult_price_and_unknown_conflicts():
+    local_and_foreign = _Place(
+        "RM 17 adult foreign / RM 12 adult MyKad",
+        "RM12 dewasa MyKad / RM17 dewasa asing",
+    )
+    assert ticket_fee_summary(local_and_foreign) == {
+        "status": "paid",
+        "amount": Decimal("12"),
+        "display": "RM12 dewasa MyKad / RM17 dewasa asing",
+        "is_included_in_total": True,
+    }
+
+    conflicting = _Place("RM 18", "Berubah; semak pengendali rasmi")
+    assert ticket_fee_summary(conflicting)["status"] == "unknown"
+    assert ticket_fee_summary(conflicting)["is_included_in_total"] is False
+
+    foreign_only = _Place("RM 17 adult foreign", None)
+    assert ticket_fee_summary(foreign_only)["status"] == "unknown"
+
+    free = _Place("Free entry; purchases extra", "Kemasukan percuma; pembelian dibayar berasingan")
+    assert ticket_fee_summary(free)["status"] == "free"
+
+
+def test_unknown_ticket_is_excluded_and_reported_separately():
+    item = _Itinerary("RM 12")
+    item.details[0].place.entrance_fee_ms = "Berubah; semak pengendali rasmi"
+
+    result = calculate_itinerary_total_cost(item)
+
+    assert result["attraction_cost"] == Decimal("0")
+    assert result["unknown_attraction_count"] == 1
+    assert result["total_cost"] == Decimal("0")
 
 
 def test_calculate_itinerary_total_cost_without_flight():

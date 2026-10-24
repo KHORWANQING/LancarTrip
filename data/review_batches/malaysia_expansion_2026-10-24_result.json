@@ -1,0 +1,192 @@
+{
+  "verified_at": "2026-10-24",
+  "batch": "data/import_batches/malaysia_verified_expansion_2026-10-24.json",
+  "backup": "/home/wanqing/developments/itinerary_system/database/travel.db.backup-import-20261024-211229",
+  "counts_before": {
+    "tourism_places": 461,
+    "accommodations": 63,
+    "restaurant_dietary_evidence": 0
+  },
+  "counts_after": {
+    "tourism_places": 486,
+    "accommodations": 63,
+    "restaurant_dietary_evidence": 0
+  },
+  "inserted_count": 25,
+  "attractions": 17,
+  "restaurants": 8,
+  "by_destination": {
+    "Johor": 1,
+    "Kedah": 2,
+    "Kelantan": 2,
+    "Kuala Lumpur": 2,
+    "Langkawi": 2,
+    "Melaka": 1,
+    "Negeri Sembilan": 1,
+    "Pahang": 2,
+    "Perak": 2,
+    "Perlis": 3,
+    "Putrajaya": 1,
+    "Sabah": 1,
+    "Sarawak": 2,
+    "Selangor": 2,
+    "Terengganu": 1
+  },
+  "with_coordinates": 1,
+  "existing_places_unchanged": true,
+  "other_table_counts_unchanged": true,
+  "integrity_check": "ok",
+  "repeat_dry_run_skipped": 25,
+  "inserted": [
+    {
+      "id": 462,
+      "name": "Muzium Kota Kuala Kedah",
+      "destination": "Kedah",
+      "category": "Museum"
+    },
+    {
+      "id": 463,
+      "name": "Muzium Matang",
+      "destination": "Perak",
+      "category": "Museum"
+    },
+    {
+      "id": 464,
+      "name": "Muzium Adat",
+      "destination": "Negeri Sembilan",
+      "category": "Museum"
+    },
+    {
+      "id": 465,
+      "name": "Muzium Kota Johor Lama",
+      "destination": "Johor",
+      "category": "Museum"
+    },
+    {
+      "id": 466,
+      "name": "Muzium Automobil Nasional",
+      "destination": "Selangor",
+      "category": "Museum"
+    },
+    {
+      "id": 467,
+      "name": "Muzium Seni Bina Malaysia",
+      "destination": "Melaka",
+      "category": "Museum"
+    },
+    {
+      "id": 468,
+      "name": "Muzium Perak",
+      "destination": "Perak",
+      "category": "Museum"
+    },
+    {
+      "id": 469,
+      "name": "Muzium Sungai Lembing",
+      "destination": "Pahang",
+      "category": "Museum"
+    },
+    {
+      "id": 470,
+      "name": "Terengganu State Museum",
+      "destination": "Terengganu",
+      "category": "Museum"
+    },
+    {
+      "id": 471,
+      "name": "Muzium Islam Kelantan",
+      "destination": "Kelantan",
+      "category": "Museum"
+    },
+    {
+      "id": 472,
+      "name": "Muzium Wau Kelantan",
+      "destination": "Kelantan",
+      "category": "Museum"
+    },
+    {
+      "id": 473,
+      "name": "Chinese History Museum Kuching",
+      "destination": "Sarawak",
+      "category": "Museum"
+    },
+    {
+      "id": 474,
+      "name": "Miri Petroleum Museum",
+      "destination": "Sarawak",
+      "category": "Museum"
+    },
+    {
+      "id": 475,
+      "name": "Bornean Sun Bear Conservation Centre",
+      "destination": "Sabah",
+      "category": "Nature"
+    },
+    {
+      "id": 476,
+      "name": "Bank Negara Malaysia Museum and Art Gallery",
+      "destination": "Kuala Lumpur",
+      "category": "Museum"
+    },
+    {
+      "id": 477,
+      "name": "Perlis Snake and Reptile Farm",
+      "destination": "Perlis",
+      "category": "Nature"
+    },
+    {
+      "id": 478,
+      "name": "Crocodile Adventureland Langkawi",
+      "destination": "Langkawi",
+      "category": "Nature"
+    },
+    {
+      "id": 479,
+      "name": "Hannah Cookies Exclusive Kangar Jaya",
+      "destination": "Perlis",
+      "category": "Food"
+    },
+    {
+      "id": 480,
+      "name": "Hannah Cookies Cafe Batu Dua",
+      "destination": "Perlis",
+      "category": "Food"
+    },
+    {
+      "id": 481,
+      "name": "Hannah Cookies Changlun",
+      "destination": "Kedah",
+      "category": "Food"
+    },
+    {
+      "id": 482,
+      "name": "Serai Empire",
+      "destination": "Selangor",
+      "category": "Food"
+    },
+    {
+      "id": 483,
+      "name": "Serai Pavilion",
+      "destination": "Kuala Lumpur",
+      "category": "Food"
+    },
+    {
+      "id": 484,
+      "name": "Planter's at The Danna Langkawi",
+      "destination": "Langkawi",
+      "category": "Food"
+    },
+    {
+      "id": 485,
+      "name": "Citra Rasa Dorsett Putrajaya",
+      "destination": "Putrajaya",
+      "category": "Food"
+    },
+    {
+      "id": 486,
+      "name": "The Dining Room Zenith Kuantan",
+      "destination": "Pahang",
+      "category": "Food"
+    }
+  ]
+}

@@ -127,6 +127,7 @@ CREATE TABLE tourism_places (
     description TEXT,
     estimated_visit_duration TEXT,
     entrance_fee TEXT,
+    price_range TEXT,
     contact_info TEXT,
     status TEXT DEFAULT 'active'
 );

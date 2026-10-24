@@ -4,6 +4,7 @@ import math
 import os
 from datetime import datetime
 from io import BytesIO
+from xml.sax.saxutils import escape
 import uuid
 
 logger = logging.getLogger(__name__)
@@ -31,13 +32,13 @@ from services.itinerary_service import (
     food_plan_for_destination,
     dietary_restriction_message,
     dietary_plan_notice,
-    itinerary_schedule_by_day,
     is_food_place,
     has_airport,
     get_airport_code,
     recommend_transport_options,
     get_accommodation_recommendations,
 )
+from services.schedule_service import build_timed_schedule, schedule_map_points
 from services.ai_dialog_service import (
     AIDialogError,
     continue_dialog,
@@ -729,18 +730,10 @@ def itinerary(itinerary_id):
             food_plan, flight_details.get("dietary_preferences")
         )
     )
-    map_points = [
-        {
-            "day": detail.day_number,
-            "sequence": detail.sequence_number,
-            "name": detail.place.place_name_ms if session.get("language") == "ms" and detail.place.place_name_ms else detail.place.place_name,
-            "address": detail.place.address_ms if session.get("language") == "ms" and detail.place.address_ms else detail.place.address,
-            "latitude": detail.place.latitude,
-            "longitude": detail.place.longitude,
-        }
-        for detail in item.details
-        if not is_food_place(detail.place)
-    ]
+    schedule = build_timed_schedule(
+        item, {meal_day["day"]: meal_day for meal_day in food_plan}
+    )
+    map_points = schedule_map_points(schedule, session.get("language", "ms"))
     live_price = get_live_flight_price(
         flight_details.get("departure", "Kuala Lumpur"),
         item.destination,
@@ -752,9 +745,7 @@ def itinerary(itinerary_id):
         "itinerary.html",
         itinerary=item,
         days=itinerary_by_day(item),
-        schedule_by_day=itinerary_schedule_by_day(
-            item, {meal_day["day"]: meal_day for meal_day in food_plan}
-        ),
+        schedule_by_day=schedule,
         flight_fare=live_price["price"],
         flight_price_type=live_price.get("price_type", "estimated"),
         flight_details=flight_details,
@@ -803,7 +794,7 @@ def final_itinerary(itinerary_id):
         "final_itinerary.html",
         itinerary=item,
         days=itinerary_by_day(item),
-        schedule_by_day=itinerary_schedule_by_day(
+        schedule_by_day=build_timed_schedule(
             item, {meal_day["day"]: meal_day for meal_day in food_plan}
         ),
         flight_fare=live_price["price"],
@@ -836,12 +827,29 @@ def download_itinerary(itinerary_id):
         Paragraph(f"Flight budget: {flight_details.get('flight_budget') or 'Not selected'}", styles["Normal"]),
         Spacer(1, 8 * mm),
     ]
-    for day, details in itinerary_by_day(item).items():
-        content.append(Paragraph(f"Day {day}", styles["Heading2"]))
-        for detail in details:
-            fee = detail.place.entrance_fee or ""
-            ticket = f" | Ticket: {fee}" if fee and fee.lower() not in {"free", "no", "none", "gratis"} else ""
-            content.append(Paragraph(f"{detail.suggested_time}: {detail.place.place_name}{ticket}", styles["BodyText"]))
+    food_plan, _, _ = food_plan_for_destination(
+        item.destination, item.duration, flight_details.get("dietary_preferences")
+    )
+    schedule = build_timed_schedule(item, {meal_day["day"]: meal_day for meal_day in food_plan})
+    content.append(Paragraph(
+        "Masa perjalanan ialah anggaran memandu, bukan trafik langsung. "
+        "Perjalanan dari/ke hotel dan lapangan terbang belum dimasukkan.", styles["BodyText"]))
+    for day, entries in schedule.items():
+        travel_date = entries[0]["travel_date"] if entries else None
+        content.append(Paragraph(f"Day {day}" + (f" | {travel_date}" if travel_date else ""), styles["Heading2"]))
+        for entry in entries:
+            name = entry["detail"].place.place_name if entry["kind"] == "place" else entry["meal"]["name"]
+            fee = entry["detail"].place.entrance_fee if entry["kind"] == "place" else ""
+            ticket = f" | Ticket: {fee}" if fee else ""
+            content.append(Paragraph(escape(f"{entry['time']}: {name}{ticket}"), styles["BodyText"]))
+            if entry["travel_minutes"]:
+                content.append(Paragraph(
+                    f"Perjalanan anggaran: {entry['travel_minutes']} min + rehat {entry['rest_minutes']} min",
+                    styles["BodyText"]))
+            if entry["waiting_minutes"]:
+                content.append(Paragraph(f"Menunggu premis buka: {entry['waiting_minutes']} min", styles["BodyText"]))
+            for warning in entry["schedule_warnings"]:
+                content.append(Paragraph(escape(warning), styles["BodyText"]))
         content.append(Spacer(1, 4 * mm))
     content.append(Paragraph(
         f"Estimated total cost per person: RM {cost_breakdown['total_cost']:.2f}",

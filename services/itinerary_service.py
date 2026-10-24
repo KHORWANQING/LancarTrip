@@ -9,7 +9,7 @@ from decimal import Decimal, InvalidOperation
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from flask import has_app_context
-from services.i18n import ui_text as _
+from services.i18n import translate_ticket_fee, ui_text as _
 
 from models import db
 from models.itinerary import Itinerary, ItineraryDetail
@@ -869,6 +869,104 @@ def _money_amount(value):
     return amount if amount.is_finite() and amount >= 0 else Decimal("0")
 
 
+def _ticket_field_summary(value):
+    """Classify one ticket field using the Malaysia adult ticket amount."""
+    text = " ".join(str(value or "").strip().casefold().split())
+    if not text:
+        return None
+
+    if re.search(r"\b(?:free|percuma|gratis)\b|free entry|kemasukan percuma", text):
+        return {"status": "free", "amount": Decimal("0")}
+
+    # Keep MyKad/MM2H together so the slash is not mistaken for a field
+    # separator when extracting a local-adult amount.
+    normalized = re.sub(r"mykad\s*/\s*mm2h", "mykad mm2h", text)
+    segments = re.split(r"\s*(?:/|;|\|)\s*", normalized)
+    local_markers = ("mykad", "mm2h", "malaysia", "malaysian", "tempatan", "local")
+    foreign_markers = ("asing", "foreign", "bukan warganegara", "standard")
+    amount_pattern = r"(?:rm|myr)\s*(\d+(?:\.\d+)?)"
+
+    for segment in segments:
+        if any(marker in segment for marker in local_markers):
+            amount = re.search(amount_pattern, segment)
+            if amount and not any(marker in segment for marker in foreign_markers):
+                return {"status": "paid", "amount": Decimal(amount.group(1))}
+
+    has_local_or_foreign = any(
+        marker in normalized for marker in (*local_markers, *foreign_markers)
+    )
+    amounts = re.findall(amount_pattern, normalized)
+    # A single unqualified amount is treated as the stated adult ticket. A
+    # range, per-boat price, or foreign-only amount is not a confirmed adult
+    # ticket for the fixed Malaysian budget.
+    if (
+        len(amounts) == 1
+        and not has_local_or_foreign
+        and not re.search(r"\b(?:per|setiap)\s+(?:boat|person|orang|vehicle|kereta)\b", normalized)
+    ):
+        return {"status": "paid", "amount": Decimal(amounts[0])}
+
+    return {"status": "unknown", "amount": Decimal("0")}
+
+
+def ticket_fee_summary(place):
+    """Return one consistent Malaysia-adult ticket decision for a place.
+
+    A non-empty English/Malay disagreement is deliberately treated as unknown
+    so a stale numeric field cannot silently enter the budget.
+    """
+    english = getattr(place, "entrance_fee", None)
+    malay = getattr(place, "entrance_fee_ms", None)
+    values = [("en", english), ("ms", malay)]
+    present = [(language, value) for language, value in values if str(value or "").strip()]
+    parsed = [(language, value, _ticket_field_summary(value)) for language, value in present]
+
+    if not parsed:
+        status = "unknown"
+    elif len(parsed) == 1:
+        status = parsed[0][2]["status"]
+    else:
+        decisions = [entry[2] for entry in parsed]
+        statuses = {decision["status"] for decision in decisions}
+        if statuses == {"free"}:
+            status = "free"
+        elif statuses == {"paid"} and len({decision["amount"] for decision in decisions}) == 1:
+            status = "paid"
+        else:
+            status = "unknown"
+
+    display_value = malay or english
+    display = translate_ticket_fee(display_value, "ms") if display_value else "Semak kadar tiket semasa"
+    amount = Decimal("0")
+    if status == "paid":
+        amount = next(
+            decision["amount"]
+            for _, _, decision in parsed
+            if decision["status"] == "paid"
+        )
+    return {
+        "status": status,
+        "amount": amount,
+        "display": display,
+        "is_included_in_total": status == "paid",
+    }
+
+
+def _attraction_ticket_totals(details):
+    """Return confirmed Malaysia-adult ticket total and unknown count."""
+    total = Decimal("0")
+    unknown_count = 0
+    for detail in details:
+        if is_food_place(detail.place):
+            continue
+        ticket = ticket_fee_summary(detail.place)
+        if ticket["status"] == "paid":
+            total += ticket["amount"]
+        elif ticket["status"] == "unknown":
+            unknown_count += 1
+    return total, unknown_count
+
+
 def calculate_itinerary_total_cost(itinerary, flight_details=None):
     """Calculate supported transport and attraction costs.
 
@@ -887,9 +985,8 @@ def calculate_itinerary_total_cost(itinerary, flight_details=None):
     else:
         transport_value = flight_details.get("selected_transport_cost")
     transport_cost = _money_amount(transport_value)
-    attraction_cost = sum(
-        (_money_amount(detail.place.entrance_fee) for detail in itinerary.details if not is_food_place(detail.place)),
-        Decimal("0"),
+    attraction_cost, unknown_attraction_count = _attraction_ticket_totals(
+        itinerary.details
     )
     stored_accommodation_cost = flight_details.get("selected_accommodation_cost")
     accommodation_cost = (
@@ -904,6 +1001,7 @@ def calculate_itinerary_total_cost(itinerary, flight_details=None):
     return {
         "transport_cost": transport_cost,
         "attraction_cost": attraction_cost,
+        "unknown_attraction_count": unknown_attraction_count,
         "accommodation_cost": accommodation_cost,
         "accommodation_status": accommodation_status,
         "total_cost": transport_cost + attraction_cost + accommodation_cost,
@@ -941,8 +1039,7 @@ def get_active_places(destination, preferences=None, style_focus=None):
         place for place in places
         if not any(keyword in (place.category or "").lower() for keyword in ("food", "restaurant"))
     ]
-    if sightseeing_places:
-        places = sightseeing_places
+    places = sightseeing_places
     preferences = preferences or {}
 
     # Merge the legacy kategori/interests selection with the newer gaya
@@ -1708,6 +1805,8 @@ def food_plan_for_destination(destination, duration, dietary_preferences=None, r
                 "name": place.place_name,
                 "name_ms": place.place_name_ms or place.place_name,
                 "address": place.address,
+                "latitude": place.latitude,
+                "longitude": place.longitude,
                 "dietary_status": place.dietary_status or "Status halal belum disahkan",
                 "dietary_match_status": dietary_status_by_place.get(
                     place.id, "unverified"
@@ -2472,13 +2571,8 @@ def itinerary_option_metadata(
             if amounts:
                 transport_cost = Decimal(amounts[0])
 
-    attraction_cost = sum(
-        (
-            _money_amount(detail.place.entrance_fee)
-            for detail in getattr(itinerary, "details", [])
-            if not is_food_place(detail.place)
-        ),
-        Decimal("0"),
+    attraction_cost, unknown_attraction_count = _attraction_ticket_totals(
+        getattr(itinerary, "details", [])
     )
     accommodation = (
         accommodation_choices[plan_index % len(accommodation_choices)]
@@ -2520,6 +2614,7 @@ def itinerary_option_metadata(
         "all_transports": choices,
         "transport_cost": transport_cost,
         "attraction_cost": attraction_cost,
+        "unknown_attraction_count": unknown_attraction_count,
         "accommodation_cost": accommodation_cost,
         "accommodation_status": "Anggaran sementara; termasuk pengangkutan, tidak termasuk tiket tarikan.",
         "total_cost": transport_cost + attraction_cost + accommodation_cost,

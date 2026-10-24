@@ -26,7 +26,7 @@ PLACE_COLUMNS = {
     "address", "address_ms", "latitude", "longitude", "dietary_status",
     "operating_hours", "operating_hours_ms", "description", "description_ms",
     "estimated_visit_duration", "entrance_fee", "entrance_fee_ms", "contact_info",
-    "status",
+    "price_range", "status",
 }
 ACCOMMODATION_COLUMNS = {
     "name", "name_ms", "destination", "address", "address_ms",
@@ -83,6 +83,17 @@ def _check_coordinate(record):
     if not 0.8 <= latitude <= 7.5 or not 99.0 <= longitude <= 120.0:
         raise ImportValidationError("coordinate is outside the supported Malaysia range")
     return latitude, longitude
+
+
+def _optional_place_coordinate(record):
+    """New venues may have no coordinates; partial/invalid pairs remain errors."""
+    latitude = _text(record.get("latitude"))
+    longitude = _text(record.get("longitude"))
+    if not latitude and not longitude:
+        return None, None
+    if not latitude or not longitude:
+        raise ImportValidationError("latitude and longitude must both be supplied or both omitted")
+    return _check_coordinate(record)
 
 
 def load_records(path):
@@ -177,7 +188,6 @@ def _plan_insert_place(conn, record, destinations):
     required = {
         "place_name", "place_name_ms", "category", "category_ms", "address", "address_ms",
         "operating_hours", "operating_hours_ms", "description", "description_ms",
-        "latitude", "longitude",
     }
     missing = [field for field in required if not _text(record.get(field))]
     if missing:
@@ -189,7 +199,7 @@ def _plan_insert_place(conn, record, destinations):
     }
     if _text(record.get("category")) not in categories:
         raise ImportValidationError("category is not an existing standard value")
-    latitude, longitude = _check_coordinate(record)
+    latitude, longitude = _optional_place_coordinate(record)
     duplicate = _place_duplicate(conn, record)
     if duplicate is not None:
         return {"kind": "skip", "reason": "duplicate place", "id": duplicate}
@@ -281,6 +291,7 @@ def _place_insert_values(record, latitude, longitude):
         "estimated_visit_duration": _text(record.get("estimated_visit_duration")) or None,
         "entrance_fee": _text(record.get("entrance_fee")) or None,
         "entrance_fee_ms": _text(record.get("entrance_fee_ms")) or None,
+        "price_range": _text(record.get("price_range")) or None,
         "contact_info": _text(record.get("contact_info")) or None, "status": "active",
     }
 

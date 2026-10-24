@@ -4,7 +4,7 @@
 {% for day, entries in schedule_by_day.items() %}
   <section class="day-panel">
     <div class="day-heading">
-      <span>Hari {{ day }}</span>
+      <span>Hari {{ day }}{% if entries and entries[0].travel_date %} · {{ entries[0].travel_date }}{% endif %}</span>
       <small>· {{ entries|length }} hentian</small>
     </div>
     <div class="timeline">
@@ -44,37 +44,14 @@
               <p>{{ (detail.place.description_ms if session.get('language') == 'ms' and detail.place.description_ms else detail.place.description) or 'Tempat pelancongan yang disyorkan untuk destinasi ini.' }}</p>
               <div class="place-meta">
                 <span>{{ detail.place.address_ms if session.get('language') == 'ms' and detail.place.address_ms else detail.place.address }}</span>
+                {% if detail.place.price_range %}<span>{{ detail.place.price_range }}</span>{% endif %}
                 {% set operating_hours = entry.operating_hours %}
                 {% set operating_hours = operating_hours|replace('Approx.', 'Anggaran')|replace('Approx', 'Anggaran')|replace('Open 24 hours', 'Buka 24 jam')|replace('Open daily', 'Buka setiap hari')|replace('open daily', 'Buka setiap hari')|replace('shops vary', 'waktu kedai berbeza')|replace('Check official calendar', 'Semak kalendar rasmi')|replace('Check official listing', 'Semak senarai rasmi')|replace('AM', 'PG')|replace('PM', 'PTG') %}
                 <span>{{ operating_hours }}</span>
-                {% set ticket_fee = translate_ticket_fee(detail.place.entrance_fee_ms or detail.place.entrance_fee, session.get('language')) %}
-                {% set ticket_fee = ticket_fee|replace('Free / Percuma', 'Percuma')|replace('Free', 'Percuma')|replace('free', 'Percuma')|replace('Check official operator website', 'Semak laman web rasmi pengendali') %}
-                {% if ticket_fee and ticket_fee|lower not in ['free', 'no', 'none', 'gratis'] %}<span>Tiket: {{ ticket_fee }}</span>{% endif %}
+                {% set ticket_fee = ticket_fee_summary(detail.place) %}
+                <span>Tiket: {{ ticket_fee.display }}</span>
                 <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={{ (detail.place.place_name ~ ', ' ~ detail.place.address)|urlencode }}">Buka di Google Maps</a>
               </div>
-              {% if entry.opening_hours_check and entry.opening_hours_check.status == 'conflict' %}
-                <div class="opening-hours-candidates small mt-2"
-                     data-opening-status="{{ entry.opening_hours_check.status }}">
-                  <strong>Waktu lawatan di luar waktu operasi.</strong>
-                  {% if entry.opening_candidates %}
-                    <ul class="mb-2">
-                      {% for candidate in entry.opening_candidates %}
-                        <li>
-                          {{ candidate.label }} ({{ candidate.clock }}) ·
-                          {% if candidate.occupied %}
-                            Sudah diperuntukkan kepada
-                            {% for occupant in candidate.occupants %}{{ occupant.name_ms if session.get('language') == 'ms' and occupant.name_ms else occupant.name }}{% if not loop.last %}, {% endif %}{% endfor %}
-                          {% else %}
-                            Belum diperuntukkan kepada tarikan lain
-                          {% endif %}
-                        </li>
-                      {% endfor %}
-                    </ul>
-                  {% else %}
-                    <p class="mb-2">Tiada slot masa lain yang sesuai pada hari ini.</p>
-                  {% endif %}
-                </div>
-              {% endif %}
             </div>
           </article>
         {% endif %}

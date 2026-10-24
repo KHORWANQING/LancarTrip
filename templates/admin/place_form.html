@@ -84,6 +84,10 @@
     <input class="form-control" id="entrance_fee" name="entrance_fee" value="{{ place.entrance_fee or '' }}">
   </div>
   <div class="col-md-4">
+    <label class="form-label" for="price_range">Julat harga Google (contoh: RM 20–40)</label>
+    <input class="form-control" id="price_range" name="price_range" value="{{ place.price_range or '' }}">
+  </div>
+  <div class="col-md-4">
     <label class="form-label" for="contact_info">{{ _('Contact Info') }}</label>
     <input class="form-control" id="contact_info" name="contact_info" value="{{ place.contact_info or '' }}">
   </div>

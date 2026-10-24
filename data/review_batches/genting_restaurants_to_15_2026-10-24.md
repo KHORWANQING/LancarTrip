@@ -1,0 +1,19 @@
+# Genting Highlands restaurant expansion — 2026-10-24
+
+Added 11 food venues, bringing Genting Highlands to 15 active Food/Makanan records. Venue, address and current operating hours were checked against operator materials or current Google Maps-derived listings. Google-style price ranges are copied only when available in Google Maps-derived restaurant listings/reviews; otherwise the field remains NULL. The listed price bands describe typical spend per person, not a fixed menu price.
+
+| Venue | Address | Operating hours | Google-style price range | Sources |
+|---|---|---|---|---|
+| Grand Imperial Restaurant @ Genting Highlands | T2-03-05, Level 1, First World Plaza | Daily 09:00–23:00 | Not available | [Operator](https://www.grandimperial.com.my/outlets/grand-imperial-restaurant-genting-highlands/) |
+| Oversea Restaurant at SkyAvenue | Lot FW-T2-01, First World Plaza | Daily 10:30–22:00 | RM 20–40 | [Google Maps-derived listing](https://visitgenting.com/shop/oversea-restaurant-skyavenue-genting-highlands), [Resorts World Genting directory](https://www.rwgenting.com/en/things-to-do/shopping/first-world-complex.html) |
+| Santai YAMCH'A at SkyAvenue | Lot T2C-B03, Level 4, SkyAvenue | Mon–Fri 09:30–22:00; Sat–Sun 09:00–22:00 | Not available | [Google Maps-derived listing](https://visitgenting.com/shop/santai-yamcha-sky-avenue-genting-highlands), [Pahang BeSS listing](https://jknpahang.moh.gov.my/images/pdf/BeSS.pdf) |
+| East Court Restaurant at SkyAvenue | Lower Ground Floor, Genting Hotel | Daily 10:00–22:30 | RM 20–40 | [Google Maps-derived listing](https://visitgenting.com/shop/east-court-restaurant), [directory](https://ebooklibrary.kltheguide.com.my/assets/pdf/ebook/kltg/KLTG_40_EBOOK_2022.pdf) |
+| Grandmama's at SkyAvenue | Lot SA-T2-06, Level 1, SkyAvenue | Daily 08:00–00:00 | RM 20–40 | [Google Maps-derived listing](https://visitgenting.com/shop/grandmamas-skyavenue-genting-highlands), [Resorts World Genting directory](https://www.rwgenting.com/en/things-to-do/shopping/skyavenue-complex.html) |
+| Youmiqi Palace | Lot H/G 6.00, Ground Floor, Highlands Hotel | Daily 09:00–15:00 and 17:30–22:30 | RM 40–80 | [Google Maps-derived listing](https://visitgenting.com/shop/youmiqi-palace), [operator](https://www.youmiqi.com.my/) |
+| Lao Di Fang | Level 2, Highlands Hotel | Daily 08:00–23:00 | RM 20–40 | [Operator](https://www.rwgenting.com/en/things-to-do/dining/lao-di-fang.html), [Google Maps listing](https://www.google.com.my/travel/hotels/entity/ChkIjdLooabVj_BBGg0vZy8xMWMyMDluOTVxEAE) |
+| Beena's Genting Grand | Genting Grand Hotel | Daily 08:00–00:00 | RM 1–20 | [Google Maps-derived listing](https://visitgenting.com/shop/beenas-genting-grand), [Google review listing](https://restaurantguru.com/Beenas-Genting-Grand-Genting-Highlands) |
+| The Eatery at Highlands Hotel | Highlands Hotel | Open 24 hours daily | RM 20–40 | [Venue listing](https://visitgenting.com/shop/the-eatery) |
+| JR Curry House at SkyAvenue | Lot SA-T2C-B19, Genting Hotel, SkyAvenue | Open 24 hours daily | Not available | [Venue listing](https://www.visitgenting.com/shop/jr-curry-house), [Resorts World Genting dining list](https://www.rwgenting.com/content/rw-genting/web/en/wifi-landing-page-offers/monthly-promotions/dining-shopping.html) |
+| Steam Era Genting Seafood Restaurant | Lot FW-T2-02, First World Plaza | Daily 07:00–01:00 | RM 25–200 | [Operator social hub](https://linktr.ee/steameragenting), [Google review/listing data](https://restaurantguru.com/Steam-Era-Genting-Seafood-Restaurant-%E8%92%B8%E6%97%B6%E4%BB%A3-%E4%BA%91%E9%A1%B6-Genting-Highlands), [Resorts World Genting directory](https://www.rwgenting.com/en/things-to-do/shopping/first-world-complex.html) |
+
+The importer dry run reported 11 inserts and no validation errors. The records have no coordinates and no dietary claims/evidence. SQLite backup created before apply; repeat import is expected to skip these existing venues.

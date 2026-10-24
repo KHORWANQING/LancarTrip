@@ -23,13 +23,13 @@ def _place(name, destination, category, address, description):
     }
 
 
-def _place_ms(name, destination, category, name_ms, category_ms, address, description_ms):
+def _place_ms(name, destination, category, name_ms, category_ms, address, description_ms, address_ms=None):
     """Create a curated attraction with Malay user-facing fields."""
     item = _place(name, destination, category, address, description_ms)
     item.update({
         "place_name_ms": name_ms,
         "category_ms": category_ms,
-        "address_ms": address,
+        "address_ms": address_ms or address,
         "description_ms": description_ms,
     })
     return item
@@ -186,9 +186,9 @@ ADDITIONAL_PLACES = [
     _place("Kampung Kraftangan", "Kelantan", "Shopping", "Kota Bharu, Kelantan", "Craft village with demonstrations and shops for Kelantanese batik, silver, and woodwork."),
     _place("Kuala Perlis Jetty and Waterfront", "Perlis", "Heritage", "Kuala Perlis, Perlis", "Small waterfront town and ferry gateway to Langkawi with seafood and local views."),
     _place("Gua Kelam", "Perlis", "Nature", "Kaki Bukit, Perlis", "Limestone cave and boardwalk attraction within a forest reserve."),
-    _place("Putrajaya Wetlands", "Putrajaya", "Nature", "Putrajaya", "Constructed wetland park with bird habitats, walking routes, and nature activities."),
-    _place("Putra Mosque", "Putrajaya", "Heritage", "Persiaran Perdana, Putrajaya", "Pink-granite mosque beside Putrajaya Lake and a major city landmark."),
-    _place("Putrajaya Botanical Garden", "Putrajaya", "Nature", "Precinct 1, Putrajaya", "Large themed botanical garden with Malaysian plant collections and lake views."),
+    _place("Putrajaya Wetlands", "Kuala Lumpur", "Nature", "Taman Wetland Putrajaya, Presint 13, 62300 Putrajaya", "Constructed wetland park with bird habitats, walking routes, and nature activities."),
+    _place("Putra Mosque", "Kuala Lumpur", "Heritage", "Dataran Putra, Persiaran Perdana, Presint 1, Putrajaya", "Pink-granite mosque beside Putrajaya Lake and a major city landmark."),
+    _place("Putrajaya Botanical Garden", "Kuala Lumpur", "Nature", "Taman Botani Putrajaya, Presint 1, Putrajaya", "Large themed botanical garden with Malaysian plant collections and lake views."),
 
     # National coverage expansion. Names and locations are checked against
     # Tourism Malaysia destination guides; changing prices remain unfilled.
@@ -286,13 +286,13 @@ ADDITIONAL_PLACES = [
     _place_ms("Kompleks Sejarah Pasir Salak", "Perak", "Heritage", "Kompleks Sejarah Pasir Salak", "Warisan & Sejarah", "Pasir Salak, Perak", "Kompleks sejarah yang menerangkan perjuangan dan tokoh tempatan Perak."),
     _place_ms("Jambatan Victoria", "Perak", "Heritage", "Jambatan Victoria", "Warisan & Kejuruteraan", "Kuala Kangsar, Perak", "Jambatan kereta api bersejarah yang merentasi Sungai Perak."),
 
-    _place_ms("Taman Saujana Hijau", "Putrajaya", "Nature", "Taman Saujana Hijau", "Taman & Rekreasi", "Presint 11, Putrajaya", "Taman bukit bertema dengan laluan berjalan kaki dan pemandangan Putrajaya."),
-    _place_ms("Jambatan Seri Wawasan", "Putrajaya", "Heritage", "Jambatan Seri Wawasan", "Mercu Tanda", "Putrajaya", "Jambatan ikonik berbentuk layar dengan pemandangan tasik dan bandar."),
-    _place_ms("Perdana Putra", "Putrajaya", "Heritage", "Perdana Putra", "Mercu Tanda & Pentadbiran", "Persiaran Perdana, Putrajaya", "Kompleks pejabat kerajaan di atas bukit yang menjadi mercu tanda Putrajaya."),
-    _place_ms("Tasik Putrajaya", "Putrajaya", "Nature", "Tasik Putrajaya", "Alam Semula Jadi & Rekreasi", "Putrajaya", "Tasik bandar untuk aktiviti bot, pemandangan jambatan dan rekreasi tepi air."),
-    _place_ms("Astaka Maghribi", "Putrajaya", "Heritage", "Astaka Maghribi", "Warisan & Seni Bina", "Taman Persahabatan, Putrajaya", "Bangunan hiasan yang menampilkan seni bina Maghribi dan taman landskap."),
-    _place_ms("Marina Putrajaya", "Putrajaya", "Nature", "Marina Putrajaya", "Rekreasi Air", "Presint 5, Putrajaya", "Kawasan tepi tasik dengan aktiviti air dan pemandangan bandar."),
-    _place_ms("Taman Ekuin Putrajaya", "Putrajaya", "Nature", "Taman Ekuin Putrajaya", "Taman & Rekreasi", "Presint 5, Putrajaya", "Taman rekreasi dengan ruang hijau, laluan santai dan aktiviti keluarga."),
+    _place_ms("Taman Saujana Hijau", "Kuala Lumpur", "Nature", "Taman Saujana Hijau", "Taman & Rekreasi", "Taman Saujana Hijau, Precinct 11, Putrajaya", "Taman bukit bertema dengan laluan berjalan kaki dan pemandangan Putrajaya.", "Taman Saujana Hijau, Presint 11, Putrajaya"),
+    _place_ms("Jambatan Seri Wawasan", "Kuala Lumpur", "Heritage", "Jambatan Seri Wawasan", "Mercu Tanda", "Jambatan Seri Wawasan, between Precinct 2 and Precinct 8, Putrajaya", "Jambatan ikonik berbentuk layar dengan pemandangan tasik dan bandar.", "Jambatan Seri Wawasan, antara Presint 2 dan Presint 8, Putrajaya"),
+    _place_ms("Perdana Putra", "Kuala Lumpur", "Heritage", "Perdana Putra", "Mercu Tanda & Pentadbiran", "Perdana Putra, Persiaran Perdana, Precinct 1, Putrajaya", "Kompleks pejabat kerajaan di atas bukit yang menjadi mercu tanda Putrajaya.", "Perdana Putra, Persiaran Perdana, Presint 1, Putrajaya"),
+    _place_ms("Tasik Putrajaya", "Kuala Lumpur", "Nature", "Tasik Putrajaya", "Alam Semula Jadi & Rekreasi", "Putrajaya Lake (access via Dataran Putra), Precinct 1, Putrajaya", "Tasik bandar untuk aktiviti bot, pemandangan jambatan dan rekreasi tepi air.", "Tasik Putrajaya (akses Dataran Putra), Presint 1, Putrajaya"),
+    _place_ms("Astaka Maghribi", "Kuala Lumpur", "Heritage", "Astaka Maghribi", "Warisan & Seni Bina", "Astaka Morocco, Taman Botani Putrajaya, Precinct 1, Putrajaya", "Bangunan hiasan yang menampilkan seni bina Maghribi dan taman landskap.", "Astaka Morocco, Taman Botani Putrajaya, Presint 1, Putrajaya"),
+    _place_ms("Marina Putrajaya", "Kuala Lumpur", "Nature", "Marina Putrajaya", "Rekreasi Air", "Marina Putrajaya, Precinct 5, Putrajaya", "Kawasan tepi tasik dengan aktiviti air dan pemandangan bandar.", "Marina Putrajaya, Presint 5, Putrajaya"),
+    _place_ms("Taman Ekuin Putrajaya", "Kuala Lumpur", "Nature", "Taman Ekuin Putrajaya", "Taman & Rekreasi", "Taman Ekuestrian Putrajaya, Precinct 5, Putrajaya", "Taman rekreasi dengan ruang hijau, laluan santai dan aktiviti keluarga.", "Taman Ekuestrian Putrajaya, Presint 5, Putrajaya"),
 
     _place_ms("Ripley's Believe It or Not! Genting", "Genting Highlands", "Museum", "Ripley's Believe It or Not! Genting", "Muzium & Hiburan", "SkyAvenue, Genting Highlands, Pahang", "Tarikan interaktif yang mempamerkan koleksi pelik, unik dan menghiburkan."),
     _place_ms("Genting Strawberry Leisure Farm", "Genting Highlands", "Nature", "Ladang Strawberi Genting", "Agropelancongan", "Gohtong Jaya, Genting Highlands, Pahang", "Ladang tanah tinggi dengan strawberi, bunga dan aktiviti keluarga."),

@@ -22,6 +22,7 @@ class TourismPlace(db.Model):
     estimated_visit_duration = db.Column(db.String(80))
     entrance_fee = db.Column(db.String(80))
     entrance_fee_ms = db.Column(db.String(80))
+    price_range = db.Column(db.String(40))
     contact_info = db.Column(db.String(160))
     status = db.Column(db.String(20), default="active", nullable=False)
 

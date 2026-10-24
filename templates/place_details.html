@@ -16,7 +16,9 @@
       {% set visit_duration = visit_duration|replace('Approximately', 'Anggaran')|replace('approximately', 'Anggaran')|replace('Approax', 'Anggaran')|replace('approax', 'Anggaran')|replace('Approx.', 'Anggaran')|replace('Approx', 'Anggaran')|replace('hours', 'jam')|replace('hour', 'jam')|replace('minutes', 'minit')|replace('minute', 'minit') %}
     {% endif %}
     <div><span>Anggaran masa</span><strong>{{ visit_duration or 'Tidak tersedia' }}</strong></div>
-    <div><span>Anggaran kos</span><strong>{{ translate_ticket_fee(place.entrance_fee, 'ms') or 'Tidak tersedia' }}</strong></div>
+    {% set ticket_fee = ticket_fee_summary(place) %}
+    <div><span>Maklumat tiket</span><strong>{{ ticket_fee.display }}</strong></div>
+    {% if place.price_range %}<div><span>Julat harga</span><strong>{{ place.price_range }}</strong></div>{% endif %}
     <div class="wide"><span>Alamat</span><strong>{{ place.address_ms or place.address }}</strong></div>
     <div class="wide"><span>Hubungan</span><strong>{{ place.contact_info or "-" }}</strong></div>
   </div>

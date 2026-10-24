@@ -63,6 +63,7 @@ def save_place(place, data):
     place.estimated_visit_duration = data.get("estimated_visit_duration", "").strip()
     place.entrance_fee = data.get("entrance_fee", "").strip()
     place.entrance_fee_ms = data.get("entrance_fee_ms", "").strip()
+    place.price_range = data.get("price_range", "").strip() or None
     place.contact_info = data.get("contact_info", "").strip()
     place.dietary_status = data.get("dietary_status", "").strip() or None
     place.status = data.get("status", "active")

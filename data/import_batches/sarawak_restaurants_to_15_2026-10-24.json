@@ -1,0 +1,38 @@
+{
+  "verified_at": "2026-10-24",
+  "records": [
+    {
+      "operation": "INSERT_NEW_PLACE",
+      "verification_status": "verified",
+      "verified_at": "2026-10-24",
+      "verification_scope": "Specific outlet address and current weekly operating hours checked from a recent Google Maps-derived listing; displayed per-person price range recorded, dietary status left unset.",
+      "admission_status": "not_applicable",
+      "price_verification_status": "google_range_if_available",
+      "hours_exceptions": [],
+      "destination": "Sarawak",
+      "category": "Food",
+      "category_ms": "Makanan",
+      "latitude": null,
+      "longitude": null,
+      "dietary_status": null,
+      "entrance_fee": null,
+      "entrance_fee_ms": null,
+      "estimated_visit_duration": null,
+      "contact_info": "+60 16-851 8514",
+      "status": "active",
+      "place_name": "Eric Mu'allaf Chinese Food Restaurant",
+      "place_name_ms": "Eric Mu'allaf Chinese Food Restaurant",
+      "address": "Sublot 18 of Lots 11936, Section 65, Matang Parade Phase 2, Kuching, Sarawak",
+      "address_ms": "Sublot 18 of Lots 11936, Section 65, Matang Parade Phase 2, Kuching, Sarawak",
+      "operating_hours": "Daily 11:00-21:45",
+      "operating_hours_ms": "Setiap hari 11:00-21:45",
+      "price_range": "RM 20–40",
+      "source_url": "https://restaurantguru.com/amp/Eric-Muallaf-Chinese-Food-Restaurant-Kuching",
+      "source_urls": [
+        "https://restaurantguru.com/amp/Eric-Muallaf-Chinese-Food-Restaurant-Kuching"
+      ],
+      "description": "Restoran Cina di Matang Parade, Kuching.",
+      "description_ms": "Restoran Cina di Matang Parade, Kuching."
+    }
+  ]
+}
