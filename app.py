@@ -72,6 +72,13 @@ def create_app(config_object=Config):
         seed_accommodations()
         print("Database initialized with default admin and sample tourism data.")
 
+    @app.cli.command("init-schema")
+    def init_schema_command():
+        """Create the database schema and initial admin without importing bulk data."""
+        db.create_all()
+        create_default_admin()
+        print("Database schema and administrator initialized.")
+
     return app
 
 
