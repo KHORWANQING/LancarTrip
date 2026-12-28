@@ -14,12 +14,7 @@ flask --app app run
 
 Open `http://127.0.0.1:5000`.
 
-## Default Accounts
 
-- Admin email: `admin@example.com`
-- Admin password: `admin12345`
-
-Create normal user accounts through `/signup`.
 
 ## Flight live pricing setup
 
