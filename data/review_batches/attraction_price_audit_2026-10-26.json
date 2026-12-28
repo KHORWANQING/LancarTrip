@@ -1,0 +1,121 @@
+{
+  "audited_at": "2026-10-26",
+  "scope": "Active sightseeing places evaluated using services.itinerary_service.ticket_fee_summary; database opened read-only. Published prices not re-verified in this audit.",
+  "active_attractions": 498,
+  "app_status_counts": {
+    "free": 189,
+    "unknown": 270,
+    "paid": 39
+  },
+  "issue_counts": {
+    "amount_present_not_counted": 69,
+    "free_text_field_disagreement": 9,
+    "no_amount_or_explicit_free": 192,
+    "conditional_free_misread_as_general_free": 47
+  },
+  "destination_counts": {
+    "Melaka": {
+      "free": 8,
+      "unknown": 22
+    },
+    "Pulau Pinang": {
+      "paid": 3,
+      "free": 14,
+      "unknown": 27
+    },
+    "Langkawi": {
+      "unknown": 14,
+      "paid": 4,
+      "free": 6
+    },
+    "Kuala Lumpur": {
+      "paid": 5,
+      "free": 5,
+      "unknown": 24
+    },
+    "Sabah": {
+      "paid": 6,
+      "free": 8,
+      "unknown": 16
+    },
+    "Sarawak": {
+      "unknown": 13,
+      "paid": 2,
+      "free": 15
+    },
+    "Genting Highlands": {
+      "unknown": 10,
+      "free": 3,
+      "paid": 2
+    },
+    "Cameron Highlands": {
+      "free": 15,
+      "paid": 1,
+      "unknown": 12
+    },
+    "Ipoh": {
+      "free": 7,
+      "unknown": 13,
+      "paid": 1
+    },
+    "Selangor": {
+      "unknown": 15,
+      "free": 12,
+      "paid": 3
+    },
+    "Perak": {
+      "unknown": 13,
+      "free": 15,
+      "paid": 2
+    },
+    "Johor": {
+      "unknown": 23,
+      "free": 6,
+      "paid": 1
+    },
+    "Pahang": {
+      "unknown": 16,
+      "free": 14
+    },
+    "Kedah": {
+      "paid": 1,
+      "unknown": 8,
+      "free": 21
+    },
+    "Negeri Sembilan": {
+      "unknown": 12,
+      "free": 13,
+      "paid": 4
+    },
+    "Terengganu": {
+      "unknown": 15,
+      "free": 8,
+      "paid": 1
+    },
+    "Kelantan": {
+      "unknown": 13,
+      "paid": 2,
+      "free": 4
+    },
+    "Perlis": {
+      "free": 15,
+      "paid": 1,
+      "unknown": 4
+    }
+  },
+  "conditional_free_exclusions": [
+    {
+      "id": 7,
+      "reason": "Main temple grounds free; optional attractions extra"
+    },
+    {
+      "id": 689,
+      "reason": "Museum 1.0 free; Museum 2.0 optional"
+    },
+    {
+      "id": 788,
+      "reason": "Admission free; animal feed optional"
+    }
+  ],
+  "details_csv": "data/review_batches/attraction_price_audit_2026-10-26.csv"
+}

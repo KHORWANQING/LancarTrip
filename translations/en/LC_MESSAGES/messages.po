@@ -562,8 +562,8 @@ msgstr "Estimated total cost per person"
 msgid "AI Travel Planner"
 msgstr "AI Travel Planner"
 
-msgid "LancaTrip travel planner"
-msgstr "LancaTrip travel planner"
+msgid "LancarTrip travel planner"
+msgstr "LancarTrip travel planner"
 
 msgid "Plan your journey with AI"
 msgstr "Plan your journey with AI"

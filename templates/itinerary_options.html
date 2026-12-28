@@ -129,9 +129,6 @@
           <span class="total-label">{{ _('Jumlah anggaran') }}</span>
           <span class="total-value">RM {{ "%.2f"|format(plan.metadata.total_cost) }}</span>
         </div>
-        <div class="total-note">
-          Termasuk pengangkutan, penginapan sementara dan tiket tarikan yang telah disahkan.
-        </div>
         <a class="btn btn-primary journey-action" href="{{ url_for('user.itinerary', itinerary_id=plan.itinerary.id) }}">
           {{ _('Lihat Itinerari') }}
         </a>

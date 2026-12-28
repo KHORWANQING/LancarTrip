@@ -849,8 +849,8 @@ msgstr "Waktu operasi diperlukan."
 msgid "AI Travel Planner"
 msgstr "Perancang Perjalanan AI"
 
-msgid "LancaTrip travel planner"
-msgstr "Perancang perjalanan LancaTrip"
+msgid "LancarTrip travel planner"
+msgstr "Perancang perjalanan LancarTrip"
 
 msgid "Plan your journey with AI"
 msgstr "Rancang perjalanan anda dengan AI"

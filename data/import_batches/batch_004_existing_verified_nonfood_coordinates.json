@@ -1,0 +1,57 @@
+[
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "427",
+    "place_name": "Jambatan Seri Wawasan",
+    "destination": "Kuala Lumpur",
+    "address": "Seri Wawasan Bridge, between Precinct 2 and Precinct 8, Putrajaya",
+    "latitude": 2.9281792,
+    "longitude": 101.6838694,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/888168053"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "429",
+    "place_name": "Tasik Putrajaya",
+    "destination": "Kuala Lumpur",
+    "address": "Putrajaya Lake (access via Dataran Putra), Precinct 1, Putrajaya",
+    "latitude": 2.9235703,
+    "longitude": 101.6812092,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/relation/8181948"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "231",
+    "place_name": "Putrajaya Botanical Garden",
+    "destination": "Kuala Lumpur",
+    "address": "Taman Botani Putrajaya, Presint 1, Putrajaya",
+    "latitude": 2.9458879684782606,
+    "longitude": 101.69488628369564,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/467062756"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "426",
+    "place_name": "Taman Saujana Hijau",
+    "destination": "Kuala Lumpur",
+    "address": "Taman Saujana Hijau, Precinct 11, Putrajaya",
+    "latitude": 2.962243108,
+    "longitude": 101.67479256666667,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/471345764"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "145",
+    "place_name": "Penang Botanic Gardens Waterfall",
+    "destination": "Pulau Pinang",
+    "address": "Jalan Kebun Bunga, George Town, Pulau Pinang",
+    "latitude": 5.44038,
+    "longitude": 100.28248,
+    "verification_status": "verified",
+    "source_url": "https://www.penang-traveltips.com/botanical-gardens-waterfall.htm"
+  }
+]

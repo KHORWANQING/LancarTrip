@@ -1,0 +1,318 @@
+﻿id,destination,name,issue,app_status,en,ms
+101,Cameron Highlands,The Sheep Sanctuary,amount_present_not_counted,unknown,RM15 (Adult) / RM10 (Child),RM15 (Dewasa) / RM10 (Kanak-kanak)
+102,Cameron Highlands,Cameron Lavender Garden,amount_present_not_counted,unknown,RM20 (Adult) / RM10 (Child),RM20 (Dewasa) / RM10 (Kanak-kanak)
+104,Cameron Highlands,Cactus Valley,amount_present_not_counted,unknown,RM5 (Adult) / RM2 (Child),RM5 (Dewasa) / RM2 (Kanak-kanak)
+149,Cameron Highlands,MARDI Agro Technology Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+150,Cameron Highlands,Cameron Highlands Butterfly Garden,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+152,Cameron Highlands,Raju's Hill Strawberry Farm,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+153,Cameron Highlands,Robinson Falls,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+154,Cameron Highlands,Lata Iskandar Waterfall,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+155,Cameron Highlands,Mount Brinchang Viewpoint,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+757,Cameron Highlands,Rose Valley,amount_present_not_counted,unknown,Adult RM5; child RM3,Dewasa RM5; kanak-kanak RM3
+759,Cameron Highlands,O&R Garden,amount_present_not_counted,unknown,Adult RM16; child RM6,Dewasa RM16; kanak-kanak RM6
+764,Cameron Highlands,Taman Eko Rimba Sungai Pauh,conditional_free_misread_as_general_free,free,Malaysian adult 13-59 RM3; child below 12/senior 60+ RM1.50; OKU free,Warganegara dewasa 13-59 RM3; kanak-kanak bawah 12/warga emas 60+ RM1.50; OKU percuma
+786,Cameron Highlands,Cameron Valley Tea Plantation,conditional_free_misread_as_general_free,free,Walking pass: adult RM4; children 12 and below and seniors 60+ free; buggy/ATV separate,Pas berjalan: dewasa RM4; kanak-kanak 12 tahun ke bawah dan warga emas 60 tahun ke atas percuma; buggy/ATV berasingan
+787,Cameron Highlands,Cameron Highlands Flora Park,amount_present_not_counted,unknown,Published online admission: adult RM50; child (4-11 years / above 100 cm) RM10,Tiket masuk dalam talian: dewasa RM50; kanak-kanak (4-11 tahun / melebihi 100 cm) RM10
+93,Genting Highlands,Genting SkyWorlds Theme Park,amount_present_not_counted,unknown,RM130 - RM180,RM130 - RM180
+94,Genting Highlands,Skytropolis Indoor Theme Park,amount_present_not_counted,unknown,RM65 - RM75,RM65 - RM75
+95,Genting Highlands,Awana SkyWay Cable Car,amount_present_not_counted,unknown,RM10 (Standard) / RM35 (Glass Floor),RM10 (Standard) / RM35 (Lantai Kaca)
+433,Genting Highlands,Ripley's Believe It or Not! Genting,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+434,Genting Highlands,Genting Strawberry Leisure Farm,amount_present_not_counted,unknown,RM20 (adult admission; strawberry picking separate),RM20 (tiket masuk dewasa; memetik strawberi berasingan)
+435,Genting Highlands,Happy Bee Farm,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+436,Genting Highlands,Genting Bowl,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+437,Genting Highlands,Muzium Seni Digital Genting,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+438,Genting Highlands,Taman Rekreasi Gohtong Jaya,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+782,Genting Highlands,Genting Nature Adventures - Awana Trail,amount_present_not_counted,unknown,Self-guided trail: general public RM35/person (age 7+); Resorts World Awana hotel guests RM20/person,Denai tanpa pemandu: orang awam RM35/seorang (umur 7 tahun ke atas); tetamu hotel Resorts World Awana RM20/seorang
+108,Ipoh,Concubine Lane,free_text_field_disagreement,unknown,Free,Berubah; semak pengendali rasmi
+110,Ipoh,Kek Lok Tong Cave Temple,free_text_field_disagreement,unknown,Free,Berubah; semak pengendali rasmi
+111,Ipoh,Perak Cave Temple,free_text_field_disagreement,unknown,Free,Berubah; semak pengendali rasmi
+156,Ipoh,Sam Poh Tong Temple,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+159,Ipoh,Kellie's Castle,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+160,Ipoh,Lost World of Tambun,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+439,Ipoh,Stesen Kereta Api Ipoh,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+440,Ipoh,Menara Jam Memorial Birch Ipoh,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+441,Ipoh,Muzium Darul Ridzuan Ipoh,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+442,Ipoh,Taman Rekreasi Gunung Lang Ipoh,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+443,Ipoh,Masjid Negeri Perak,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+445,Ipoh,Laluan Sungai Kinta Ipoh,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+775,Ipoh,Taman Eko Rimba Kledang Saiong,conditional_free_misread_as_general_free,free,Malaysian adult 18-59 RM2; child 6-17 RM1; under 6/senior 60+/OKU free,Warganegara dewasa 18-59 RM2; kanak-kanak 6-17 RM1; bawah 6/warga emas 60+/OKU percuma
+790,Ipoh,Tasik Cermin,amount_present_not_counted,unknown,Malaysian admission RM7; boat tours charged separately,Tiket masuk warganegara RM7; lawatan bot dikenakan bayaran berasingan
+165,Johor,Legoland Malaysia Resort,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+166,Johor,Johor Bahru Old Chinese Temple,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+167,Johor,Sultan Abu Bakar State Mosque,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+168,Johor,Sultan Abu Bakar Royal Palace Museum,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+169,Johor,Danga Bay,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+170,Johor,Desaru Beach,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+171,Johor,Desaru Fruit Farm,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+172,Johor,Endau-Rompin National Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+173,Johor,Pulau Kukup National Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+174,Johor,Tanjung Piai National Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+175,Johor,Sultan Iskandar Marine Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+176,Johor,Rawa Island,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+401,Johor,Taman Negara Johor Endau-Rompin Peta,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+402,Johor,Zoo Johor,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+403,Johor,Air Terjun Kota Tinggi,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+404,Johor,Muzium Nelayan Tanjung Balau,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+405,Johor,Desaru Coast Adventure Waterpark,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+406,Johor,Muzium Tokoh Johor,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+407,Johor,Taman Negara Johor Tanjung Piai,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+408,Johor,Pulau Besar Mersing,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+642,Johor,UK Farm Agro Resort,amount_present_not_counted,unknown,Mini bus farm tour: adult from RM35; child from RM25,Lawatan ladang bas mini: dewasa dari RM35; kanak-kanak dari RM25
+644,Johor,D'Impiana Agro Farm,amount_present_not_counted,unknown,Adult from RM15; child from RM10,Dewasa dari RM15; kanak-kanak dari RM10
+678,Johor,Kompleks Warisan Sultan Abu Bakar,conditional_free_misread_as_general_free,free,Malaysian general admission: adult RM10; child 2-17/senior 60+ RM5; under 2 and OKU free,Lawatan warganegara: dewasa RM10; kanak-kanak 2-17 tahun/warga emas 60+ RM5; bawah 2 tahun dan OKU percuma
+679,Johor,Johor Bahru Chinese Heritage Museum,amount_present_not_counted,unknown,Adult RM10; child/student/senior RM5,Dewasa RM10; kanak-kanak/pelajar/warga emas RM5
+680,Johor,Taman Botani Diraja Johor,conditional_free_misread_as_general_free,free,Malaysian adult/senior RM2; age 5 and below/OKU free; online tickets only,Warganegara dewasa/warga emas RM2; 5 tahun ke bawah/OKU percuma; tiket dalam talian sahaja
+681,Johor,Gunung Ledang Taman Hutan Lagenda,conditional_free_misread_as_general_free,free,Malaysian park entry: adult RM5; student/senior RM3; child/OKU free. Hiking activities extra,Masuk taman warganegara: dewasa RM5; pelajar/warga emas RM3; kanak-kanak/OKU percuma. Aktiviti mendaki berbayar berasingan
+353,Kedah,Masjid Zahir,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+355,Kedah,Balai Besar Alor Setar,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+356,Kedah,Pekan Rabu,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+358,Kedah,Rumah Kelahiran Tun Dr Mahathir,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+359,Kedah,Wat Nikrodharam,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+360,Kedah,Tanjung Chali,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+388,Kedah,Pusat Sains Negara Cawangan Utara,conditional_free_misread_as_general_free,free,Main gallery: adult 13-55 RM2; child 7-12 RM1; under 7/senior 56+/OKU free; themed exhibition extra,Galeri utama: dewasa 13-55 RM2; kanak-kanak 7-12 RM1; bawah 7/warga emas 56+/OKU percuma; pameran bertema berasingan
+622,Kedah,Muzium Padi Kedah,amount_present_not_counted,unknown,Adult RM5; child 7-12 RM2,Dewasa RM5; kanak-kanak 7-12 tahun RM2
+632,Kedah,Ruza Agrotech,amount_present_not_counted,unknown,Package A/D from RM10; B from RM15; C from RM25,Pakej A/D dari RM10; B dari RM15; C dari RM25
+224,Kelantan,Pantai Cahaya Bulan,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+225,Kelantan,Kota Bharu State Museum,amount_present_not_counted,unknown,Malaysian: adult RM2; child RM1,Warganegara: dewasa RM2; kanak-kanak RM1
+226,Kelantan,Kampung Kraftangan,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+369,Kelantan,Muzium Perang Bank Kerapu,amount_present_not_counted,unknown,Malaysian: adult RM2; child RM1,Warganegara: dewasa RM2; kanak-kanak RM1
+370,Kelantan,Istana Jahar,amount_present_not_counted,unknown,Malaysian: adult RM2; child RM1,Warganegara: dewasa RM2; kanak-kanak RM1
+371,Kelantan,Istana Batu,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+372,Kelantan,Masjid Muhammadi,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+373,Kelantan,Muzium Kraftangan Kelantan,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+374,Kelantan,Pantai Irama,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+375,Kelantan,Taman Negara Gunung Stong,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+376,Kelantan,Pasar Siti Khadijah,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+774,Kelantan,Jelatok Agroedu Farm,amount_present_not_counted,unknown,Farm visit package: adult RM25; child RM10,Pakej lawatan ladang: dewasa RM25; kanak-kanak RM10
+789,Kelantan,Balai Seni Lukis Kelantan,amount_present_not_counted,unknown,Malaysian adult RM2; child RM1,Warganegara dewasa RM2; kanak-kanak RM1
+116,Kuala Lumpur,Kuala Lumpur City Centre Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+117,Kuala Lumpur,Saloma Link,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+118,Kuala Lumpur,Thean Hou Temple,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+119,Kuala Lumpur,Islamic Arts Museum Malaysia,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+120,Kuala Lumpur,Royal Malaysia Police Museum,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+121,Kuala Lumpur,National Planetarium,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+122,Kuala Lumpur,Kuala Lumpur Butterfly Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+123,Kuala Lumpur,Kuala Lumpur Deer Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+124,Kuala Lumpur,Titiwangsa Lake Gardens,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+125,Kuala Lumpur,Royal Selangor Visitor Centre,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+126,Kuala Lumpur,National Textile Museum,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+127,Kuala Lumpur,Muzium Telekom,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+128,Kuala Lumpur,Merdeka 118 Park and Viewpoint,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+229,Kuala Lumpur,Putrajaya Wetlands,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+230,Kuala Lumpur,Putra Mosque,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+231,Kuala Lumpur,Putrajaya Botanical Garden,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+392,Kuala Lumpur,Taman Persahabatan China-Malaysia,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+426,Kuala Lumpur,Taman Saujana Hijau,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+427,Kuala Lumpur,Jambatan Seri Wawasan,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+428,Kuala Lumpur,Perdana Putra,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+429,Kuala Lumpur,Tasik Putrajaya,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+430,Kuala Lumpur,Astaka Maghribi,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+431,Kuala Lumpur,Marina Putrajaya,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+432,Kuala Lumpur,Taman Ekuin Putrajaya,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+39,Langkawi,Langkawi Sky Bridge,no_amount_or_explicit_free,unknown,,
+40,Langkawi,Dataran Lang,no_amount_or_explicit_free,unknown,,
+41,Langkawi,Pantai Cenang,no_amount_or_explicit_free,unknown,,
+64,Langkawi,Kilim Geoforest Park,amount_present_not_counted,unknown,RM250 - RM450 per boat,RM250 - RM450 setiap bot
+68,Langkawi,Tanjung Rhu Beach,free_text_field_disagreement,unknown,Free,Berubah; semak pengendali rasmi
+185,Langkawi,Kota Mahsuri,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+186,Langkawi,Galeria Perdana,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+187,Langkawi,Langkawi Wildlife Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+188,Langkawi,Laman Padi Langkawi,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+189,Langkawi,Telaga Tujuh Waterfalls,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+190,Langkawi,Langkawi Craft Complex,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+478,Langkawi,Crocodile Adventureland Langkawi,no_amount_or_explicit_free,unknown,Paid admission; choose category/package in official ticket shop,Tiket berbayar; harga mengikut kategori dan pakej di kedai tiket rasmi
+631,Langkawi,Taman Agroteknologi MARDI Langkawi,amount_present_not_counted,unknown,Malaysian adult RM15; child 4-12 RM8,Warganegara dewasa RM15; kanak-kanak 4-12 tahun RM8
+674,Langkawi,Dream Forest Langkawi,conditional_free_misread_as_general_free,free,MyKad: adult 16-59 RM68; child 3-15 RM48; senior 60+ RM38; age 2 and below free,MyKad: dewasa 16-59 tahun RM68; kanak-kanak 3-15 tahun RM48; warga emas 60+ RM38; 2 tahun ke bawah percuma
+783,Langkawi,Coconut Kingdom Langkawi,amount_present_not_counted,unknown,Adult from RM10; child from RM6,Dewasa dari RM10; kanak-kanak dari RM6
+3,Melaka,Melaka Sultanate Palace Museum,amount_present_not_counted,unknown,Ticket required; rates may change / Tiket diperlukan; kadar boleh berubah,RM 10 / RM 10
+4,Melaka,The Stadthuys,free_text_field_disagreement,unknown,Museum areas may have ticketed admission / Kawasan muzium mungkin bertiket,Free / Percuma
+5,Melaka,Melaka River Cruise,no_amount_or_explicit_free,unknown,Ticket required; package rates vary / Tiket diperlukan; kadar pakej berbeza,Berubah; semak pengendali rasmi
+45,Melaka,Maritime Museum of Melaka,amount_present_not_counted,unknown,RM 10 / RM 10,Berubah; semak pengendali rasmi
+46,Melaka,Cheng Hoon Teng Temple,free_text_field_disagreement,unknown,Free / Percuma,Berubah; semak pengendali rasmi
+47,Melaka,Kampung Kling Mosque,free_text_field_disagreement,unknown,Free / Percuma,Berubah; semak pengendali rasmi
+48,Melaka,Baba & Nyonya Heritage Museum,amount_present_not_counted,unknown,RM 12 / RM 12,Berubah; semak pengendali rasmi
+49,Melaka,Melaka Straits Mosque,free_text_field_disagreement,unknown,Free / Percuma,Berubah; semak pengendali rasmi
+50,Melaka,Menara Taming Sari,amount_present_not_counted,unknown,RM 35 / RM 35,RM 35 / RM 35
+51,Melaka,A'Famosa Resort,no_amount_or_explicit_free,unknown,Varies / Berbeza,Varies / Berbeza
+52,Melaka,Melaka Zoo,amount_present_not_counted,unknown,RM 25 / RM 25,RM 25 / RM 25
+53,Melaka,Taman Mini Malaysia & ASEAN,amount_present_not_counted,unknown,RM 20 / RM 20,RM 20 / RM 20
+54,Melaka,Melaka Crocodile & Recreational Park,amount_present_not_counted,unknown,RM 20 / RM 20,RM 20 / RM 20
+55,Melaka,Melaka Wonderland,amount_present_not_counted,unknown,RM 40 / RM 40,RM 40 / RM 40
+56,Melaka,Submarine Museum,amount_present_not_counted,unknown,RM 10 / RM 10,RM 10 / RM 10
+57,Melaka,Klebang Beach,free_text_field_disagreement,unknown,Free / Percuma,Berubah; semak pengendali rasmi
+58,Melaka,Malaysia Prison Museum,amount_present_not_counted,unknown,RM 10 / RM 10,RM 10 / RM 10
+60,Melaka,Hang Tuah Centre,amount_present_not_counted,unknown,RM 10 / RM 10,Berubah; semak pengendali rasmi
+61,Melaka,Melaka Butterfly & Reptile Sanctuary,amount_present_not_counted,unknown,RM 20 / RM 20,RM 20 / RM 20
+62,Melaka,The Shore Sky Tower,amount_present_not_counted,unknown,RM 35 / RM 35,RM 35 / RM 35
+146,Melaka,Encore Melaka,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+147,Melaka,Melaka River Walk,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+467,Melaka,Muzium Seni Bina Malaysia,conditional_free_misread_as_general_free,free,"Malaysian adult RM2; senior/OKU RM1; Malaysian child <=12 free; foreign adult RM5, child 6-12 RM2, under 6 free","Dewasa Malaysia RM2; warga emas/OKU RM1; kanak Malaysia <=12 percuma; dewasa asing RM5, umur 6-12 RM2, bawah 6 percuma"
+216,Negeri Sembilan,Port Dickson Beach,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+217,Negeri Sembilan,Muzium Diraja Seri Menanti,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+218,Negeri Sembilan,Kota Lukut Museum and Fort,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+377,Negeri Sembilan,Muzium Negeri Sembilan,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+378,Negeri Sembilan,Taman Tasik Seremban,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+379,Negeri Sembilan,Muzium Tentera Darat,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+380,Negeri Sembilan,Pusat Eko-Pelajaran Sungai Menyala,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+381,Negeri Sembilan,Taman Negeri Kenaboi,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+382,Negeri Sembilan,Kuil Sri Balathandayuthapani,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+383,Negeri Sembilan,Pantai Teluk Kemang,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+384,Negeri Sembilan,Alive 3D Art Gallery,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+648,Negeri Sembilan,Ladang Alam Warisan,amount_present_not_counted,unknown,Adult RM3; child RM2; activities charged separately,Dewasa RM3; kanak-kanak RM2; aktiviti berbayar berasingan
+770,Negeri Sembilan,PD Maze,conditional_free_misread_as_general_free,free,MyKad adult 13-59 RM18; child 6-12/senior 60+/OKU RM13; age 5 and below free,MyKad dewasa 13-59 RM18; kanak-kanak 6-12/warga emas 60+/OKU RM13; umur 5 tahun ke bawah percuma
+773,Negeri Sembilan,Galeri Diraja Tuanku Ja'afar,conditional_free_misread_as_general_free,free,Adult RM13; child/student/senior/OKU RM6; under 6 free,Dewasa RM13; kanak-kanak/pelajar/warga emas/OKU RM6; bawah 6 percuma
+177,Pahang,Taman Negara National Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+178,Pahang,Taman Negara Canopy Walkway,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+179,Pahang,Kuala Gandah Elephant Conservation Centre,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+180,Pahang,Fraser's Hill,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+181,Pahang,Bukit Tinggi Berjaya Hills,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+182,Pahang,Janda Baik,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+183,Pahang,Cherating Beach,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+184,Pahang,Sungai Pandan Waterfall,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+409,Pahang,Teluk Cempedak,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+410,Pahang,Masjid Negeri Pahang,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+411,Pahang,Muzium Sultan Abu Bakar,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+412,Pahang,Pusat Pemuliharaan Penyu Cherating,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+414,Pahang,Pantai Balok,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+416,Pahang,Taman Esplanad Kuantan,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+469,Pahang,Muzium Sungai Lembing,conditional_free_misread_as_general_free,free,"Malaysian adult RM2; senior/OKU RM1; Malaysian child <=12 free; foreign adult RM5, child 6-12 RM2, under 6 free","Dewasa Malaysia RM2; warga emas/OKU RM1; kanak Malaysia <=12 percuma; dewasa asing RM5, umur 6-12 RM2, bawah 6 percuma"
+645,Pahang,Taman Agroteknologi MARDI Cherating,amount_present_not_counted,unknown,Malaysian adult from RM5; child from RM2; guided package from RM15,Warganegara dewasa dari RM5; kanak-kanak dari RM2; pakej berpandu dari RM15
+734,Pahang,Taman Eko Rimba Lentang,conditional_free_misread_as_general_free,free,Malaysian adult 13-59 RM3; child below 12/senior 60+ RM1.50; OKU free; hiking permits extra,Warganegara dewasa 13-59 RM3; kanak-kanak bawah 12/warga emas 60+ RM1.50; OKU percuma; permit mendaki berasingan
+735,Pahang,Taman Eko Rimba Gunung Senyum,conditional_free_misread_as_general_free,free,Malaysian adult 13-59 RM3; child below 12/senior 60+ RM1.50; OKU free; hiking permits extra,Warganegara dewasa 13-59 RM3; kanak-kanak bawah 12/warga emas 60+ RM1.50; OKU percuma; permit mendaki berasingan
+763,Pahang,Taman Eko Rimba Chamang,conditional_free_misread_as_general_free,free,Malaysian adult 13-59 RM3; child below 12/senior 60+ RM1.50; OKU free,Warganegara dewasa 13-59 RM3; kanak-kanak bawah 12/warga emas 60+ RM1.50; OKU percuma
+765,Pahang,The Bentong Farm,conditional_free_misread_as_general_free,free,MyKad day pass: adult 12+ RM48; child 11 and below/senior 60+ RM38; below 90cm free,Pas harian MyKad: dewasa 12+ RM48; kanak-kanak 11 tahun ke bawah/warga emas 60+ RM38; bawah 90cm percuma
+766,Pahang,Taman Negeri Rompin,conditional_free_misread_as_general_free,free,Malaysian adult 13-59 RM30; child 3-12 RM10; senior 60+ RM15; OKU free,Warganegara dewasa 13-59 RM30; kanak-kanak 3-12 RM10; warga emas 60+ RM15; OKU percuma
+778,Pahang,Kuantan 188,amount_present_not_counted,unknown,"Malaysian observation deck: Mon-Thu adult RM13, child/senior/OKU RM10; Fri-Sun/public and school holidays adult RM23, child/senior/OKU RM18; skydeck and combo tickets separate","Warganegara, anjung tinjau: Isnin-Khamis dewasa RM13, kanak-kanak/warga emas/OKU RM10; Jumaat-Ahad/cuti umum dan sekolah dewasa RM23, kanak-kanak/warga emas/OKU RM18; tiket skydeck dan kombo berasingan"
+161,Perak,Royal Belum State Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+162,Perak,Taiping Lake Gardens,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+163,Perak,Taiping Zoo and Night Safari,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+164,Perak,Matang Mangrove Forest Reserve,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+417,Perak,Birch Memorial Clock Tower,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+418,Perak,Muzium Darul Ridzuan,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+419,Perak,Muzium Geologi Ipoh,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+420,Perak,Taman Rekreasi Gunung Lang,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+421,Perak,Kinta Riverwalk,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+422,Perak,Galeri Sultan Azlan Shah,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+423,Perak,Masjid Ubudiah,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+424,Perak,Kompleks Sejarah Pasir Salak,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+425,Perak,Jambatan Victoria,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+468,Perak,Muzium Perak,conditional_free_misread_as_general_free,free,"Malaysian adult RM2; senior/OKU RM1; Malaysian child <=12 free; foreign adult RM5, child 6-12 RM2, under 6 free","Dewasa Malaysia RM2; warga emas/OKU RM1; kanak Malaysia <=12 percuma; dewasa asing RM5, umur 6-12 RM2, bawah 6 percuma"
+682,Perak,Tanjung Tualang Tin Dredge No. 5,conditional_free_misread_as_general_free,free,Age 4 and above RM38; age 0-3 free; online tickets only,4 tahun ke atas RM38; 0-3 tahun percuma; tiket dalam talian sahaja
+683,Perak,Galeri Rumah Lat,conditional_free_misread_as_general_free,free,Malaysian: adult 18-59 RM5; age 7-17/student RM2; age 6 and below/senior 60+/OKU free,Warganegara: dewasa 18-59 RM5; 7-17 tahun/pelajar RM2; 6 tahun ke bawah/warga emas 60+/OKU percuma
+706,Perak,Taman Eko Rimba Kuala Woh,conditional_free_misread_as_general_free,free,Malaysian adult 18-59 RM2; child 6-17 RM1; under 6/senior 60+/OKU free,Warganegara dewasa 18-59 RM2; kanak-kanak 6-17 RM1; bawah 6/warga emas 60+/OKU percuma
+228,Perlis,Gua Kelam,conditional_free_misread_as_general_free,free,"Malaysian: adult RM2; child under 12 RM1; OKU free. Optional cave exploration, gallery, VR and mirror house charged separately.","Warganegara: dewasa RM2; kanak-kanak bawah 12 RM1; OKU percuma. Aktiviti eksplorasi gua, galeri, VR dan rumah cermin dikenakan bayaran berasingan."
+362,Perlis,Taman Negeri Perlis,conditional_free_misread_as_general_free,free,Malaysian: adult RM2; child 6-17 RM1; under 6/OKU free. Camping and accommodation charged separately.,Warganegara: dewasa RM2; kanak-kanak 6-17 RM1; bawah 6 tahun/OKU percuma. Perkhemahan dan penginapan dikenakan bayaran berasingan.
+367,Perlis,Galeri Diraja Arau,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+477,Perlis,Perlis Snake and Reptile Farm,no_amount_or_explicit_free,unknown,Paid admission; current category rates not published in accessible operator text,Tiket berbayar; kadar kategori semasa perlu disahkan di kaunter
+629,Perlis,Taman Buah-Buahan Eksotik Negeri Perlis,conditional_free_misread_as_general_free,free,Malaysian adult RM2; child/senior 60+ RM1; under 6/OKU free,Warganegara dewasa RM2; kanak-kanak/warga emas 60+ RM1; bawah 6/OKU percuma
+630,Perlis,Santuari Ikan Air Tawar Timah Tasoh,amount_present_not_counted,unknown,Adult RM5; child RM3,Dewasa RM5; kanak-kanak RM3
+696,Perlis,Taman Eko-Rimba Bukit Ayer,conditional_free_misread_as_general_free,free,"Malaysian: adult RM2; child under 18 RM1; OKU free. Optional pool: adult RM5, child RM3","Warganegara: dewasa RM2; kanak-kanak bawah 18 RM1; OKU percuma. Kolam pilihan: dewasa RM5, kanak-kanak RM3"
+698,Perlis,Rimba Herba Perlis,conditional_free_misread_as_general_free,free,Malaysian: adult RM2; child RM1; OKU free,Warganegara: dewasa RM2; kanak-kanak RM1; OKU percuma
+760,Perlis,Stesen Penyelidikan FRIM Mata Ayer,amount_present_not_counted,unknown,Adult RM5; child/student RM3,Dewasa RM5; kanak-kanak/pelajar RM3
+8,Pulau Pinang,The Habitat Penang Hill,amount_present_not_counted,unknown,Ticket required; check official website,RM54 (harga bermula)
+11,Pulau Pinang,Entopia by Penang Butterfly Farm,amount_present_not_counted,unknown,Ticket required; check official website,RM65 dewasa MyKad / RM75 dewasa biasa
+12,Pulau Pinang,ESCAPE Penang,amount_present_not_counted,unknown,Ticket required; price varies,RM118 dewasa / RM98 kanak-kanak (Base Camp); kombo dari RM175
+13,Pulau Pinang,Tropical Spice Garden,amount_present_not_counted,unknown,Ticket required; check official website,RM31 dewasa / RM18 kanak-kanak (Audio Tour); lawatan berpandu RM48/RM25
+20,Pulau Pinang,Pinang Peranakan Mansion,amount_present_not_counted,unknown,Ticket required; check official website,RM30 dewasa / RM18 kanak-kanak; bawah 6 tahun percuma
+21,Pulau Pinang,Cheong Fatt Tze – The Blue Mansion,amount_present_not_counted,unknown,Guided-tour ticket required,RM25 dewasa / RM12.50 kanak-kanak (lawatan berpandu)
+25,Pulau Pinang,Penang State Museum @ Farquhar Street,no_amount_or_explicit_free,unknown,Check current admission rate,Semak kadar kemasukan semasa
+26,Pulau Pinang,Penang State Art Gallery,no_amount_or_explicit_free,unknown,Check official website,Check official website
+27,Pulau Pinang,The TOP Penang,amount_present_not_counted,unknown,Ticket required; package-dependent,RM78 dewasa / RM58 kanak-kanak (Window of The TOP)
+28,Pulau Pinang,Tech Dome Penang,amount_present_not_counted,unknown,Ticket required; check official website,RM28 dewasa MyKad / RM56 dewasa tanpa MyKad; kanak-kanak dari RM16
+29,Pulau Pinang,Upside Down Museum,amount_present_not_counted,unknown,Ticket required,RM21 dewasa tempatan / RM29 dewasa asing; kanak-kanak RM12/RM21
+30,Pulau Pinang,Wonderfood Museum,amount_present_not_counted,unknown,Ticket required,RM20 dewasa tempatan / RM30 dewasa asing; kanak-kanak RM15/RM20
+34,Pulau Pinang,Penang War Museum,amount_present_not_counted,unknown,Ticket required; check official website,RM15 dewasa Malaysia / RM30 dewasa asing; kanak-kanak RM8/RM15
+35,Pulau Pinang,Suffolk House,no_amount_or_explicit_free,unknown,Tour/visit conditions vary,Tour/visit conditions vary
+38,Pulau Pinang,Penang State Museum,no_amount_or_explicit_free,unknown,,
+134,Pulau Pinang,Street of Harmony,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+135,Pulau Pinang,Kapitan Keling Mosque,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+136,Pulau Pinang,St. George's Church Penang,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+137,Pulau Pinang,Goddess of Mercy Temple,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+138,Pulau Pinang,Dhammikarama Burmese Temple,amount_present_not_counted,unknown,RM 0 (Free entry; donations welcome),Berubah; semak pengendali rasmi
+139,Pulau Pinang,Wat Chayamangkalaram,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+140,Pulau Pinang,Penang Peranakan Mansion,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+141,Pulau Pinang,Penang 3D Trick Art Museum,amount_present_not_counted,unknown,RM 18,Berubah; semak pengendali rasmi
+142,Pulau Pinang,Penang Floating Mosque,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+143,Pulau Pinang,Monkey Beach,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+144,Pulau Pinang,Kerachut Beach and Turtle Conservation Centre,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+145,Pulau Pinang,Penang Botanic Gardens Waterfall,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+192,Sabah,Mount Kinabalu,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+193,Sabah,Sipadan Island,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+194,Sabah,Mabul Island,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+195,Sabah,Danum Valley Conservation Area,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+196,Sabah,Kinabatangan Wildlife Sanctuary,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+197,Sabah,Maliau Basin Conservation Area,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+198,Sabah,Sabah State Museum,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+199,Sabah,Signal Hill Observatory Platform,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+200,Sabah,Tanjung Aru Perdana Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+201,Sabah,Mari Mari Cultural Village,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+202,Sabah,Klias Wetlands,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+203,Sabah,Manukan Island,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+204,Sabah,Sapi Island,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+205,Sabah,Poring Hot Springs,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+206,Sabah,Rafflesia Information Centre,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+475,Sabah,Bornean Sun Bear Conservation Centre,conditional_free_misread_as_general_free,free,"Malaysian adult RM10, age 2-17 RM5; foreign adult RM50, age 2-17 RM25; under 2 free","Dewasa Malaysia RM10, umur 2-17 RM5; dewasa asing RM50, umur 2-17 RM25; bawah 2 percuma"
+651,Sabah,Alpaca Club Kundasang,amount_present_not_counted,unknown,Adult from RM15; child from RM10; infant from RM2,Dewasa dari RM15; kanak-kanak dari RM10; bayi dari RM2
+652,Sabah,Karanahan View,conditional_free_misread_as_general_free,free,Malaysian adult from RM6; child under 12 from RM4; under 2/OKU free,Warganegara dewasa dari RM6; kanak-kanak bawah 12 dari RM4; bawah 2/OKU percuma
+667,Sabah,Sabah Agriculture Park,conditional_free_misread_as_general_free,free,Malaysian: adult RM10; student/senior/retiree RM7; child under 13 RM5; accompanied child under 6 and OKU free,Warganegara: dewasa RM10; pelajar/warga emas/pesara RM7; bawah 13 tahun RM5; bawah 6 tahun bersama dewasa dan OKU percuma
+668,Sabah,Rumah Terbalik Sabah,conditional_free_misread_as_general_free,free,House + 2 train rides: adult RM18; child 4-12 RM10; under 3 free. With 3D museum: adult RM28; child RM15,Rumah + 2 perjalanan kereta api: dewasa RM18; kanak-kanak 4-12 tahun RM10; bawah 3 tahun percuma. Kombo muzium 3D: dewasa RM28; kanak-kanak RM15
+669,Sabah,Lok Kawi Wildlife Park,conditional_free_misread_as_general_free,free,Malaysian: adult 18-59 RM10; child 3-17 RM5; seniors and OKU free,Warganegara: dewasa 18-59 tahun RM10; kanak-kanak 3-17 tahun RM5; warga emas dan OKU percuma
+670,Sabah,UMS Aquarium and Marine Museum,conditional_free_misread_as_general_free,free,Malaysian: adult RM10; child/student/senior RM5; OKU cardholders free; optional camera pass RM5,Warganegara: dewasa RM10; kanak-kanak/pelajar/warga emas RM5; pemegang kad OKU percuma; pas kamera pilihan RM5
+86,Sarawak,Sarawak Cultural Village,amount_present_not_counted,unknown,RM65 (MyKad) / RM95 (Standard),Berubah; semak pengendali rasmi
+87,Sarawak,Bako National Park,amount_present_not_counted,unknown,RM10 (MyKad) / RM20 (Standard),Berubah; semak pengendali rasmi
+89,Sarawak,Semenggoh Wildlife Centre,amount_present_not_counted,unknown,RM5 (MyKad) / RM10 (Standard),Berubah; semak pengendali rasmi
+207,Sarawak,Kuching Waterfront,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+208,Sarawak,Fort Margherita and Brooke Gallery,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+209,Sarawak,Sarawak Islamic Museum,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+210,Sarawak,Gunung Mulu National Park Pinnacles,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+211,Sarawak,Niah National Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+212,Sarawak,Lambir Hills National Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+213,Sarawak,Kubah National Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+214,Sarawak,Kuching Cat Museum,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+215,Sarawak,Damai Beach,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+627,Sarawak,The Ranee Museum,conditional_free_misread_as_general_free,free,Malaysian RM10; concession RM5; under 7 free,Warganegara RM10; konsesi RM5; bawah 7 tahun percuma
+653,Sarawak,KLB Garden,amount_present_not_counted,unknown,Individual ticket from RM26; family 2 adults + 2 kids from RM80,Tiket individu dari RM26; keluarga 2 dewasa + 2 kanak-kanak dari RM80
+663,Sarawak,Jong's Crocodile Farm and Zoo,conditional_free_misread_as_general_free,free,MyKad/MyKid: adult RM30; child 3-11 RM15; under 3 and OKU cardholders free,MyKad/MyKid: dewasa RM30; kanak-kanak 3-11 tahun RM15; bawah 3 tahun dan pemegang kad OKU percuma
+666,Sarawak,Gunung Gading National Park,conditional_free_misread_as_general_free,free,Malaysian: adult RM10; senior/disabled RM5; child over 6 and under 18 RM3; age 6 and below free,Warganegara: dewasa RM10; warga emas/OKU RM5; kanak-kanak lebih 6 hingga bawah 18 tahun RM3; 6 tahun ke bawah percuma
+129,Selangor,Sunway Lagoon,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+130,Selangor,i-City Shah Alam,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+131,Selangor,National Botanic Gardens Shah Alam,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+132,Selangor,Kuala Selangor Nature Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+133,Selangor,Kuala Selangor Fireflies Park,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+385,Selangor,Masjid Sultan Salahuddin Abdul Aziz Shah,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+386,Selangor,Muzium Sultan Alam Shah,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+387,Selangor,Bukit Melawati,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+389,Selangor,FRIM Kepong,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+390,Selangor,Farm In The City,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+391,Selangor,Selangor Fruit Valley,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+688,Selangor,G2G Animal Garden,conditional_free_misread_as_general_free,free,MyKad: adult RM32; child/senior RM27; below 90cm free,MyKad: dewasa RM32; kanak-kanak/warga emas RM27; bawah 90cm percuma
+691,Selangor,Zoo Negara Malaysia,conditional_free_misread_as_general_free,free,Malaysian: adult RM55; child 3-12 RM28; senior 60+ RM33; under 36 months/OKU cardholders free,Warganegara: dewasa RM55; kanak-kanak 3-12 tahun RM28; warga emas 60+ RM33; bawah 36 bulan/pemegang kad OKU percuma
+692,Selangor,Perkampungan Budaya Mah Meri,amount_present_not_counted,unknown,Malaysian: adult RM20; child/senior RM15,Warganegara: dewasa RM20; kanak-kanak/warga emas RM15
+694,Selangor,Bangi Wonderland,conditional_free_misread_as_general_free,free,MyKad holders from RM48; below 90cm free,Pemegang MyKad dari RM48; bawah 90cm percuma
+704,Selangor,Muzium Permainan Tradisional Kuala Selangor,conditional_free_misread_as_general_free,free,Malaysian adult RM3; children 12 and below free,Warganegara dewasa RM3; kanak-kanak 12 tahun ke bawah percuma
+742,Selangor,KidZania Kuala Lumpur,conditional_free_misread_as_general_free,free,Online: age 6-17 from RM84; adult 18-59 from RM48.30; age 3-5 from RM40.60; age 0-2 free; 5% entertainment tax except toddlers,Dalam talian: umur 6-17 dari RM84; dewasa 18-59 dari RM48.30; umur 3-5 dari RM40.60; umur 0-2 percuma; cukai hiburan 5% kecuali tiket 3-5 tahun
+743,Selangor,Skyline Luge Kuala Lumpur,amount_present_not_counted,unknown,Skyride + 2 Luge rides RM60; 3 rides RM70; 5 rides RM90; tandem packages RM90/RM100/RM120,Skyride + 2 tunggangan Luge RM60; 3 tunggangan RM70; 5 tunggangan RM90; pakej tandem RM90/RM100/RM120
+744,Selangor,SplashMania Waterpark,conditional_free_misread_as_general_free,free,Adult 13-59 RM125; child 3-12/senior 60+ RM110; Malaysian OKU RM65; under 3 free with paying adult,Dewasa 13-59 RM125; kanak-kanak 3-12/warga emas 60+ RM110; OKU Malaysia RM65; bawah 3 percuma bersama dewasa bertiket
+745,Selangor,SKYTREX Adventure Sungai Congkak,amount_present_not_counted,unknown,River Thrill RM70 (online RM55); Rapid Extreme RM80 (online RM65); Malaysian park entry extra RM4 weekday/RM5 weekend; parking RM5,River Thrill RM70 (dalam talian RM55); Rapid Extreme RM80 (dalam talian RM65); masuk taman warganegara tambahan RM4 hari biasa/RM5 hujung minggu; parkir RM5
+746,Selangor,Taman Eko Rimba Sungai Tekala,amount_present_not_counted,unknown,Adult RM2; child 12 and below RM1; camping extra,Dewasa RM2; kanak-kanak 12 tahun ke bawah RM1; perkhemahan berasingan
+219,Terengganu,Redang Island,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+220,Terengganu,Perhentian Islands,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+221,Terengganu,Kenyir Lake,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+222,Terengganu,Pasar Payang,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+223,Terengganu,Islamic Civilization Park,conditional_free_misread_as_general_free,free,Monument Park: adult RM24; child 7-12/senior 60+ RM19; child 6 and below free with parent. River cruise/packages priced separately.,Taman Monumen: dewasa RM24; kanak-kanak 7-12/warga emas 60+ RM19; kanak-kanak 6 tahun ke bawah percuma bersama ibu bapa. Pelayaran sungai/pakej berbayar berasingan.
+393,Terengganu,Istana Maziah,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+394,Terengganu,Bukit Puteri,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+395,Terengganu,Jeti dan Tebing Sungai Kuala Terengganu,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+396,Terengganu,Batu Bersurat Terengganu,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+397,Terengganu,Taman Herba Sekayu,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+398,Terengganu,Santuari Kelah,amount_present_not_counted,unknown,Published visitor price range RM13-RM55; boat/ferry access should be booked separately.,Julat harga pelawat yang diterbitkan RM13-RM55; akses bot/feri perlu ditempah berasingan.
+399,Terengganu,Pelayaran Sungai Marang,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+400,Terengganu,Pulau Kapas,no_amount_or_explicit_free,unknown,Varies; check official operator,Berubah; semak pengendali rasmi
+700,Terengganu,Taman Eko Rimba Sekayu,conditional_free_misread_as_general_free,free,Malaysian: adult RM2; child RM1; senior/OKU free,Warganegara: dewasa RM2; kanak-kanak RM1; warga emas/OKU percuma
+701,Terengganu,Kenyir Elephant Conservation Village (KECV),amount_present_not_counted,unknown,Published visitor price range RM5-RM50; specific activities and booking may vary.,Julat harga pelawat yang diterbitkan RM5-RM50; aktiviti dan tempahan tertentu mungkin berbeza.
+736,Terengganu,Taman Eko Rimba Lata Tembakah,conditional_free_misread_as_general_free,free,Malaysian adult RM2; child RM1; senior/OKU free; camping/hiking permits extra,Warganegara dewasa RM2; kanak-kanak RM1; warga emas/OKU percuma; perkhemahan/permit mendaki berasingan
+737,Terengganu,Taman Eko Rimba Lata Belatan,conditional_free_misread_as_general_free,free,Malaysian adult RM2; child RM1; senior/OKU free; camping/hiking permits extra,Warganegara dewasa RM2; kanak-kanak RM1; warga emas/OKU percuma; perkhemahan/permit mendaki berasingan
+738,Terengganu,Taman Eko Rimba Chemerong,conditional_free_misread_as_general_free,free,Malaysian adult RM2; child RM1; senior/OKU free; camping/hiking permits extra,Warganegara dewasa RM2; kanak-kanak RM1; warga emas/OKU percuma; perkhemahan/permit mendaki berasingan
+780,Terengganu,Pusat Sains dan Kreativiti Terengganu,amount_present_not_counted,unknown,Science and Dinosaur galleries: adult (18-60) RM25; student (3-17) RM23; family (2 adults + 2 students) RM80; senior/OKU RM15,Galeri Sains dan Dinosaur: dewasa (18-60) RM25; pelajar (3-17) RM23; keluarga (2 dewasa + 2 pelajar) RM80; warga emas/OKU RM15
+784,Terengganu,Kuala Terengganu Drawbridge Gallery,conditional_free_misread_as_general_free,free,"Citizen gallery: weekday adult (13-59) RM13, child (3-12)/senior RM8; weekend adult RM15, child/senior RM10; shoe cover RM2; physically impaired visitors free; hydraulic tour separate","Galeri warganegara: hari biasa dewasa (13-59) RM13, kanak-kanak (3-12)/warga emas RM8; hujung minggu dewasa RM15, kanak-kanak/warga emas RM10; sarung kasut RM2; individu kelainan fizikal percuma; lawatan hidraulik berasingan"
+785,Terengganu,Taman Eko Rimba Lata Payung,amount_present_not_counted,unknown,Park admission RM10; mountain hikes and guides separate,Masuk taman RM10; pendakian gunung dan pemandu berasingan

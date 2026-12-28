@@ -11,6 +11,14 @@ DESTINATION_ALIASES = {
     "pulau pinang": "Pulau Pinang",
     "george town": "Pulau Pinang",
     "ipoh": "Ipoh",
+    "alor setar": "Kedah",
+    "kangar": "Perlis",
+    "kuantan": "Pahang",
+    "kota bharu": "Kelantan",
+    "kuala terengganu": "Terengganu",
+    "johor bahru": "Johor",
+    "seremban": "Negeri Sembilan",
+    "subang": "Selangor",
     "langkawi": "Langkawi",
     "melaka": "Melaka",
     "malacca": "Melaka",
@@ -60,6 +68,13 @@ DAY_PATTERNS = [
 
 
 def extract_duration(query):
+    invalid_range = re.search(
+        r"(\d+)\s*(?:hari|day|days)\b.*?(\d+)\s*(?:malam|night|nights)\b",
+        query or "",
+        re.IGNORECASE,
+    )
+    if invalid_range and int(invalid_range.group(2)) > int(invalid_range.group(1)):
+        return None
     for pattern in DAY_PATTERNS:
         match = pattern.search(query or "")
         if match:

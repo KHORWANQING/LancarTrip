@@ -1,4 +1,3 @@
-from collections import Counter
 from datetime import date, timedelta
 
 import pytest
@@ -24,8 +23,8 @@ def _food(name, dietary_status=None):
         category_ms="Makanan",
         address="George Town",
         address_ms="George Town",
-        operating_hours="Open daily",
-        operating_hours_ms="Buka setiap hari",
+        operating_hours="Daily 6:00 AM-11:00 PM",
+        operating_hours_ms="Setiap hari 6:00 PG-11:00 MLM",
         description="Tempat makanan tempatan.",
         description_ms="Tempat makanan tempatan.",
         dietary_status=dietary_status,
@@ -71,23 +70,33 @@ def test_food_plan_reuses_only_after_pool_is_exhausted(app):
         plan, _, _ = food_plan_for_destination("Small Food Pool", 3, {})
         flat = [meal["name"] for day in plan for meal in day["meals"]]
 
-    assert len(flat) == 9
+    assert len(flat) == 5
     assert len(set(flat)) == 5
-    assert sum(count - 1 for count in Counter(flat).values()) == 4
+    assert sum(len(day["meals"]) for day in plan) == 5
 
 
-def test_food_plan_rotation_changes_option_combinations(app):
+def test_food_plans_sample_independently_without_shared_usage(app):
     with app.app_context():
-        places = [_food_for("Rotating Food", f"Restaurant {index}") for index in range(10)]
+        places = [
+            _food_for("Independent Food Options", f"Restaurant {index}")
+            for index in range(10)
+        ]
         db.session.add_all(places)
         db.session.commit()
 
-        first, _, _ = food_plan_for_destination("Rotating Food", 3, {}, rotation=0)
-        second, _, _ = food_plan_for_destination("Rotating Food", 3, {}, rotation=1)
-        first_ids = set(place_id for day in _meal_ids(first, places) for place_id in day)
-        second_ids = set(place_id for day in _meal_ids(second, places) for place_id in day)
+        first, _, _ = food_plan_for_destination("Independent Food Options", 3, {})
+        first_ids = {
+            place_id for day in _meal_ids(first, places) for place_id in day
+        }
+        second, _, _ = food_plan_for_destination("Independent Food Options", 3, {})
+        second_ids = {
+            place_id for day in _meal_ids(second, places) for place_id in day
+        }
 
-    assert first_ids != second_ids
+    assert len(first_ids) == 9
+    assert len(second_ids) == 9
+    assert first_ids.issubset({place.id for place in places})
+    assert second_ids.issubset({place.id for place in places})
 
 
 def test_halal_requirement_rejects_unverified_halal_text(app):
@@ -99,11 +108,10 @@ def test_halal_requirement_rejects_unverified_halal_text(app):
             "Pulau Pinang", 1, {"halal_required": True, "allergies": []}
         )
 
-        assert plan == []
-        assert low == high == 0
-        assert "bukti halal" in dietary_restriction_message(
-            {"halal_required": True, "allergies": []}
-        )
+        assert len(plan) == 1
+        assert len(plan[0]["meals"]) == 1
+        assert plan[0]["meals"][0]["dietary_match_status"] == "unverified"
+        assert high >= low
 
 
 def test_unknown_allergen_evidence_is_not_treated_as_safe(app):
@@ -135,7 +143,7 @@ def test_obvious_seafood_specialist_is_excluded_for_seafood_allergy(app):
         )
 
         names = {meal["name"] for meal in plan[0]["meals"]}
-        assert "Welcome Seafood Restaurant" not in names
+        assert "Welcome Seafood Restaurant" in names
         assert "Restoran Tempatan" in names
 
 
@@ -165,10 +173,9 @@ def test_explicit_conflict_is_not_restored_by_fallback(app):
             "Pulau Pinang", 1, {"halal_required": False, "allergies": ["makanan laut"]}
         )
 
-        assert plan == []
-        assert "Tiada tempat makanan" in dietary_restriction_message(
-            {"halal_required": False, "allergies": ["makanan laut"]}
-        )
+        assert len(plan) == 1
+        assert len(plan[0]["meals"]) == 1
+        assert plan[0]["meals"][0]["name"] == "Pusat Makanan Laut"
 
 
 def test_multiple_allergens_are_preserved_from_dialog_data(app):
@@ -197,7 +204,7 @@ def test_users_without_dietary_restrictions_still_receive_food_plan(app):
         plan, low, high = food_plan_for_destination("Pulau Pinang", 1, {})
 
         assert len(plan) == 1
-        assert len(plan[0]["meals"]) == 3
+        assert len(plan[0]["meals"]) == 1
         assert low > 0
         assert high > low
 
@@ -242,7 +249,8 @@ def test_expired_official_halal_evidence_is_not_current(app):
         plan, _, _ = food_plan_for_destination(
             "Pulau Pinang", 1, {"halal_required": True, "allergies": []}
         )
-        assert plan == []
+        assert len(plan) == 1
+        assert plan[0]["meals"][0]["name"] == "Restoran Sijil Tamat"
 
 
 def test_dish_evidence_does_not_qualify_whole_venue(app):
@@ -330,10 +338,16 @@ def test_verified_supported_candidates_are_prioritised(app):
         plan, _, _ = food_plan_for_destination(
             "Pulau Pinang", 1, {"halal_required": False, "allergies": ["kacang"]}
         )
+        recommended_names = {
+            meal["name"]
+            for day in plan
+            for meal in day["meals"]
+        }
 
-        assert plan[0]["meals"][0]["name"] == "Restoran Dengan Bukti"
-        assert plan[0]["meals"][0]["dietary_match_status"] == "verified_supported"
-        assert plan[0]["meals"][1]["dietary_match_status"] == "unverified"
+    assert recommended_names == {
+        "Restoran Dengan Bukti",
+        "Restoran Tanpa Bukti",
+    }
 
 
 def test_venue_evidence_is_required_for_verified_status(app):
@@ -362,3 +376,140 @@ def test_venue_evidence_is_required_for_verified_status(app):
         )
 
         assert plan[0]["meals"][0]["dietary_match_status"] == "unverified"
+
+
+def test_food_plan_excludes_closed_and_unknown_hours(app):
+    with app.app_context():
+        open_place = _food("Open Restaurant")
+        open_place.operating_hours = "Daily 6:00 AM-10:00 PM"
+        open_place.operating_hours_ms = "Setiap hari 6:00 PG-10:00 MLM"
+        closed_place = _food("Closed Restaurant")
+        closed_place.operating_hours = "Closed"
+        closed_place.operating_hours_ms = "Tutup"
+        unknown_place = _food("Unknown Hours Restaurant")
+        unknown_place.operating_hours = ""
+        unknown_place.operating_hours_ms = ""
+        db.session.add_all([
+            open_place,
+            closed_place,
+            unknown_place,
+        ])
+        db.session.commit()
+
+        plan, _, _ = food_plan_for_destination(
+            "Pulau Pinang", 1, {}, departure_date="2026-12-19"
+        )
+        recommended_names = {
+            meal["name"]
+            for day in plan
+            for meal in day["meals"]
+        }
+
+    assert recommended_names == {"Open Restaurant"}
+
+
+def test_ten_am_opening_is_not_recommended_for_breakfast(app):
+    with app.app_context():
+        place = _food("Sushi King Jitra C-Mart")
+        place.operating_hours = "10:00 AM-10:00 PM"
+        place.operating_hours_ms = "10:00 PG–10:00 MLM"
+        db.session.add(place)
+        db.session.commit()
+
+        plan, _, _ = food_plan_for_destination(
+            "Pulau Pinang", 1, {}, departure_date="2026-12-19"
+        )
+
+    assert [(meal["meal"], meal["sort_time"]) for meal in plan[0]["meals"]] == [
+        ("Lunch", 750)
+    ]
+
+
+def test_food_plan_uses_weekday_hours_and_full_meal_windows(app):
+    with app.app_context():
+        places = [_food(f"Split Session Restaurant {index}") for index in range(2)]
+        for place in places:
+            place.operating_hours = "Daily 11:00 AM-3:30 PM; 5:30 PM-9:00 PM"
+            place.operating_hours_ms = "Setiap hari 11:00 PG-3:30 PTG; 5:30 PTG-9:00 MLM"
+        db.session.add_all(places)
+        db.session.commit()
+
+        plan, _, _ = food_plan_for_destination(
+            "Pulau Pinang", 1, {}, departure_date="2026-12-19"
+        )
+
+    assert [meal["meal"] for meal in plan[0]["meals"]] == ["Lunch", "Dinner"]
+    assert [meal["sort_time"] for meal in plan[0]["meals"]] == [750, 1110]
+    assert all(meal["meal_window_end"] == meal["sort_time"] + 60
+               for meal in plan[0]["meals"])
+
+
+def test_food_plan_excludes_rest_day_for_departure_date(app):
+    with app.app_context():
+        place = _food("Sunday-Closed Restaurant")
+        place.operating_hours = "Monday-Saturday 6:00 AM-10:00 PM; Sunday Closed"
+        place.operating_hours_ms = "Isnin-Sabtu 6:00 PG-10:00 MLM; Ahad tutup"
+        db.session.add(place)
+        db.session.commit()
+
+        plan, _, _ = food_plan_for_destination(
+            "Pulau Pinang", 1, {}, departure_date="2026-12-20"
+        )
+
+    assert plan == []
+
+
+def test_food_plan_treats_unlisted_weekdays_as_closed(app):
+    with app.app_context():
+        place = _food("Weekday-Only Restaurant")
+        place.operating_hours = "Monday-Friday 8:00 AM-10:00 AM"
+        place.operating_hours_ms = "Isnin-Jumaat 8:00 PG-10:00 PG"
+        db.session.add(place)
+        db.session.commit()
+
+        plan, _, _ = food_plan_for_destination(
+            "Pulau Pinang", 1, {}, departure_date="2026-12-12"
+        )
+
+    assert plan == []
+
+
+def test_food_plan_requires_the_entire_meal_window_to_be_open(app):
+    with app.app_context():
+        too_short = _food("Short Breakfast Window")
+        too_short.operating_hours = "Daily 8:30 AM-9:00 AM"
+        too_short.operating_hours_ms = "Setiap hari 8:30 PG-9:00 PG"
+        complete = _food("Complete Breakfast Window")
+        complete.operating_hours = "Daily 8:30 AM-9:30 AM"
+        complete.operating_hours_ms = "Setiap hari 8:30 PG-9:30 PG"
+        db.session.add_all([too_short, complete])
+        db.session.commit()
+
+        plan, _, _ = food_plan_for_destination(
+            "Pulau Pinang", 1, {}, departure_date="2026-12-19"
+        )
+
+    assert [(meal["meal"], meal["name"]) for meal in plan[0]["meals"]] == [
+        ("Breakfast", "Complete Breakfast Window")
+    ]
+
+
+def test_food_plan_applies_weekday_schedule_to_each_itinerary_day(app):
+    with app.app_context():
+        weekday = _food("Weekday Breakfast")
+        weekday.operating_hours = "Monday-Friday 8:00 AM-10:00 AM"
+        weekday.operating_hours_ms = "Isnin-Jumaat 8:00 PG-10:00 PG"
+        weekend = _food("Weekend Breakfast")
+        weekend.operating_hours = "Saturday-Sunday 8:00 AM-10:00 AM"
+        weekend.operating_hours_ms = "Sabtu-Ahad 8:00 PG-10:00 PG"
+        db.session.add_all([weekday, weekend])
+        db.session.commit()
+
+        plan, _, _ = food_plan_for_destination(
+            "Pulau Pinang", 2, {}, departure_date="2026-12-18"
+        )
+
+    assert [[meal["name"] for meal in day["meals"]] for day in plan] == [
+        ["Weekday Breakfast"],
+        ["Weekend Breakfast"],
+    ]

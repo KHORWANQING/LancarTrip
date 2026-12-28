@@ -1,37 +1,33 @@
 {% extends "base.html" %}
 {% block title %}Itinerari disahkan{% endblock %}
+{% block body_class %}itinerary-options-page{% endblock %}
 {% block content %}
 <section class="confirmation-hero">
   <div class="confirmation-mark" aria-hidden="true">✓</div>
   <div><span class="eyebrow">Sedia untuk perjalanan</span><h1>Itinerari anda telah disahkan</h1><p>Pelan akhir anda sudah sedia. Cetak salinan untuk perjalanan anda.</p></div>
 </section>
 <div class="page-toolbar mt-4">
-  <div><span class="eyebrow">{{ _('Confirmed plan') }}</span><h2>{{ itinerary.destination }} {{ _('Itinerary') }}</h2><p>{{ itinerary.duration }} {{ _('day(s), generated') }} {{ itinerary.generated_date.strftime("%Y-%m-%d") }}{% if flight_details.get('departure_date') %} · {% if session.get('language') == 'ms' %}Tarikh perjalanan{% else %}{{ _('Travel dates') }}{% endif %}: {{ flight_details.get('departure_date') }}{% if flight_details.get('return_date') %} – {{ flight_details.get('return_date') }}{% endif %}{% endif %} · {{ _('Trip budget') }}: {{ flight_details.get('trip_budget', _('Not specified')) }}</p></div>
+  <div><span class="eyebrow">{{ _('Confirmed plan') }}</span><h2>{{ itinerary.destination }} {{ _('Itinerary') }}</h2><p>{{ itinerary.duration }} {{ _('day(s), generated') }} {{ itinerary.generated_date.strftime("%Y-%m-%d") }}{% if flight_details.get('departure_date') %} · {% if session.get('language') == 'ms' %}Tarikh perjalanan{% else %}{{ _('Travel dates') }}{% endif %}: {{ flight_details.get('departure_date') }}{% if flight_details.get('return_date') %} – {{ flight_details.get('return_date') }}{% endif %}{% endif %}</p></div>
   <div class="d-flex flex-wrap gap-2 no-print"><button class="btn btn-primary" type="button" onclick="window.print()">Cetak</button></div>
 </div>
-{% if flight_details.get('selected_transport_kind') == 'flight' and flight_details.get('selected_transport_estimated_price') is not none %}
-  <div class="alert alert-info mt-4" role="status">
-    <strong>{% if flight_details.get('selected_transport_confirmed') %}Pengangkutan dipilih{% else %}Cadangan pengangkutan{% endif %}</strong>
-    <div class="mt-2">Penerbangan<br>
-      {{ flight_details.get('selected_transport_origin') }} &rarr; {{ flight_details.get('selected_transport_destination') }}<br>
-      {{ flight_details.get('selected_transport_departure_date') }}{% if flight_details.get('selected_transport_departure_time') %}<br>{{ flight_details.get('selected_transport_departure_time') }}{% endif %}
+<section class="itinerary-cost-card mt-4" aria-labelledby="itinerary-cost-title">
+  <div class="itinerary-cost-heading">
+    <div>
+      <span class="eyebrow">Butiran itinerari</span>
+      <div class="itinerary-cost-title-row">
+        <h2 id="itinerary-cost-title">Perincian kos</h2>
+        <span class="itinerary-estimate-badge">Anggaran sementara</span>
+      </div>
     </div>
+    <strong class="itinerary-cost-total">RM {{ "%.2f"|format(estimated_cost) }}</strong>
   </div>
-{% elif flight_details.get('selected_transport_mode') %}
-  <div class="alert alert-info mt-4" role="status">
-    <strong>{% if flight_details.get('selected_transport_kind') == 'flight' %}Penerbangan dipilih{% else %}Pengangkutan dipilih{% endif %}:</strong> {{ flight_details.get('selected_transport_mode_ms', flight_details.get('selected_transport_mode')) }} · {{ flight_details.get('selected_transport_cost') }}
-  </div>
-{% endif %}
-{% include "_itinerary_days.html" %}
-<div class="alert alert-success mt-4" role="status">
-  Anggaran jumlah kos seorang: <strong>RM {{ "%.2f"|format(estimated_cost) }}</strong>
-  <div class="small mt-2">
-    <strong>Perincian kos</strong><br>
-    {% if cost_breakdown.transport_cost > 0 %}Penerbangan: RM {{ "%.2f"|format(cost_breakdown.transport_cost) }}<br>{% endif %}
-    Tiket tarikan disahkan: RM {{ "%.2f"|format(cost_breakdown.attraction_cost) }}<br>
+  <div class="small">
+    {% if cost_breakdown.transport_cost > 0 %}{{ flight_details.get('selected_transport_mode_ms') or 'Pengangkutan' }}: RM {{ "%.2f"|format(cost_breakdown.transport_cost) }}<br>{% endif %}
+    Tiket tarikan: RM {{ "%.2f"|format(cost_breakdown.attraction_cost) }}<br>
     {% if cost_breakdown.unknown_attraction_count %}Tidak termasuk {{ cost_breakdown.unknown_attraction_count }} tiket yang belum disahkan.<br>{% endif %}
-    Penginapan: {{ cost_breakdown.accommodation_status }}
+    Penginapan: RM {{ "%.2f"|format(cost_breakdown.accommodation_cost) }}
   </div>
-</div>
+</section>
+{% include "_itinerary_days.html" %}
 <a class="btn btn-link ps-0 no-print" href="{{ url_for('user.ai_dialog') }}">Rancang perjalanan baharu</a>
 {% endblock %}

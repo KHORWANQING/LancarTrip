@@ -1,0 +1,310 @@
+place_id,place_name,destination,address,candidate_latitude,candidate_longitude,candidate_name,source_url,verification_status,notes
+99,BOH Tea Centre Sungei Palas,Cameron Highlands,"Brinchang, 39100 Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+101,The Sheep Sanctuary,Cameron Highlands,"Pasar Kea Farm, 39100 Brinchang, Pahang",,,,,unresolved,No Nominatim candidate returned
+102,Cameron Lavender Garden,Cameron Highlands,"Tringkap, 39100 Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+103,Big Red Strawberry Farm,Cameron Highlands,"Brinchang, 39100 Brinchang, Pahang",4.4961774,101.3862799,"Big Red Strawberry Farm, Brinchang, Cameron Highlands, Pahang, 39100, Malaysia",https://www.openstreetmap.org/node/1726755061,needs_verification,"similarity=0.48, dest_match=True, exact=True"
+104,Cactus Valley,Cameron Highlands,"Pekan Brinchang, 39100 Brinchang, Pahang",,,,,unresolved,No Nominatim candidate returned
+106,Kea Farm Market,Cameron Highlands,"Kea Farm, 39100 Brinchang, Pahang",,,,,unresolved,No Nominatim candidate returned
+149,MARDI Agro Technology Park,Cameron Highlands,"Tanah Rata, Cameron Highlands",,,,,unresolved,No Nominatim candidate returned
+150,Cameron Highlands Butterfly Garden,Cameron Highlands,"Kea Farm, Brinchang, Cameron Highlands",,,,,unresolved,No Nominatim candidate returned
+152,Raju's Hill Strawberry Farm,Cameron Highlands,"Kea Farm, Brinchang, Cameron Highlands",,,,,unresolved,No Nominatim candidate returned
+153,Robinson Falls,Cameron Highlands,"Tanah Rata, Cameron Highlands",4.4635992,101.3877494,"Robinson Falls, Tanah Rata, Cameron Highlands, Pahang, 39000, Malaysia",https://www.openstreetmap.org/node/1446135122,needs_verification,"similarity=0.35, dest_match=True, exact=True"
+154,Lata Iskandar Waterfall,Cameron Highlands,"Jalan Tapah-Cameron Highlands, Perak",,,,,unresolved,No Nominatim candidate returned
+155,Mount Brinchang Viewpoint,Cameron Highlands,"Brinchang, Cameron Highlands",,,,,unresolved,No Nominatim candidate returned
+749,Ee Feng Gu Bee Farm,Cameron Highlands,"Green Cow, No. 75, Batu 43, Brinchang, 39100 Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+750,Highlands Apiary Farm,Cameron Highlands,"Jalan BOH, Tanah Rata, 39000 Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+751,Kok Lim Strawberry Farm,Cameron Highlands,"UT/MR F-255, 39100 Brinchang, Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+752,Uncle Sam Farm,Cameron Highlands,"163, Sungai Burong, Batu 41, 39100 Brinchang, Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+753,Cactus Point,Cameron Highlands,"42, Jalan Brinchang, 39100 Brinchang, Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+754,KHM Strawberries and Jam,Cameron Highlands,"No. 9, Kampung Taman Sedia, Tanah Rata, Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+755,Taman Agro Al-Mashoor,Cameron Highlands,"No. 20, Kampung Taman Sedia, Tanah Rata, Cameron Highlands, Pahang",4.4790995,101.3806056,"Taman Agro Al-Mashoor, Kampung Taman Sedia, Brinchang, Cameron Highlands, Pahang, 39000, Malaysia",https://www.openstreetmap.org/node/4663796689,needs_verification,"similarity=0.38, dest_match=True, exact=True"
+756,Green View Garden,Cameron Highlands,"609, UT/KR/F609, Jalan Simpang Pulai-Cameron Highlands, 39010 Kampung Raja, Pahang",,,,,unresolved,No Nominatim candidate returned
+757,Rose Valley,Cameron Highlands,"No. 148, Kampung Tringkap, 39000 Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+758,Cameron Tringkap Bee Farm,Cameron Highlands,"Lot F121, Jalan Besar, Tringkap, 39010 Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+759,O&R Garden,Cameron Highlands,"74, Green Cow, 39000 Brinchang, Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+764,Taman Eko Rimba Sungai Pauh,Cameron Highlands,"Taman Eko Rimba Sungai Pauh, Hutan Simpan Hulu Bertam, Tanah Rata, Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+786,Cameron Valley Tea Plantation,Cameron Highlands,"Cameron Valley Tea House 1 entrance, Batu 34, Jalan Besar, 39000 Tanah Rata, Cameron Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+787,Cameron Highlands Flora Park,Cameron Highlands,"Lot 191, Kea Farm, 39010 Brinchang, Cameron Highlands, Pahang; shuttle pickup at Flora Park Parking",,,,,unresolved,No Nominatim candidate returned
+93,Genting SkyWorlds Theme Park,Genting Highlands,"Genting Highlands, 69000 Bentong, Pahang",3.4222433,101.7952845,"Genting SkyWorlds Theme Park, Jalan Tan Sri Lim Goh Tong, Genting Highlands, Bentong, Pahang, 69000, Malaysia",https://www.openstreetmap.org/relation/16458683,needs_verification,"similarity=0.43, dest_match=True, exact=True"
+95,Awana SkyWay Cable Car,Genting Highlands,"Awana Transportation Hub, 69000 Genting Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+96,Chin Swee Caves Temple,Genting Highlands,"Genting Highlands, 69000 Genting Highlands, Pahang",3.412743,101.7882967,"Chin Swee Caves Temple, Genting Sempah - Genting Highlands Highway, Gohtong Jaya, Genting Highlands, Bentong, Pahang, 69000, Malaysia",https://www.openstreetmap.org/relation/18068550,needs_verification,"similarity=0.30, dest_match=True, exact=True"
+97,SkyAvenue & Casino De Genting,Genting Highlands,"Genting Highlands, 69000 Genting Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+98,Genting Highlands Premium Outlets,Genting Highlands,"KM13, 69000 Genting Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+433,Ripley's Believe It or Not! Genting,Genting Highlands,"SkyAvenue, Genting Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+434,Genting Strawberry Leisure Farm,Genting Highlands,"Gohtong Jaya, Genting Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+435,Happy Bee Farm,Genting Highlands,"Gohtong Jaya, Genting Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+437,Muzium Seni Digital Genting,Genting Highlands,"Genting Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+438,Taman Rekreasi Gohtong Jaya,Genting Highlands,"Gohtong Jaya, Genting Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+654,Snow World Genting Highlands,Genting Highlands,"T2A-07, Level T2A, First World Plaza, Genting Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+655,Eufloria Gardens and Sculpture Park,Genting Highlands,"Eufloria Gardens and Sculpture Park, Gohtong Sentral, Gohtong Jaya, Genting Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+782,Genting Nature Adventures - Awana Trail,Genting Highlands,"Genting Nature Adventures, Awana Village, Resorts World Awana, 69000 Genting Highlands, Pahang",,,,,unresolved,No Nominatim candidate returned
+156,Sam Poh Tong Temple,Ipoh,"Gunung Rapat, Ipoh, Perak",4.5661969,101.1136219,"Sam Poh Tong Temple, Jalan Sultan Nazrin Shah, Gunung Rapat, Majlis Bandaraya Ipoh, Kinta, Perak, 31350, Malaysia",https://www.openstreetmap.org/node/4127558543,needs_verification,"similarity=0.30, dest_match=True, exact=True"
+439,Stesen Kereta Api Ipoh,Ipoh,"Jalan Panglima Bukit Gantang Wahab, Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+440,Menara Jam Memorial Birch Ipoh,Ipoh,"Dataran Ipoh, Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+441,Muzium Darul Ridzuan Ipoh,Ipoh,"Jalan Panglima Bukit Gantang Wahab, Ipoh, Perak",4.6045255,101.0780409,"Muzium Darul Ridzuan, Jalan Panglima Bukit Gantang Wahab, Manjoi, Buntong, Majlis Bandaraya Ipoh, Kinta, Perak, 30670, Malaysia",https://www.openstreetmap.org/node/703657606,needs_verification,"similarity=0.35, dest_match=True, exact=False"
+442,Taman Rekreasi Gunung Lang Ipoh,Ipoh,"Jalan Kuala Kangsar, Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+443,Masjid Negeri Perak,Ipoh,"Jalan Sultan Idris Shah, Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+445,Laluan Sungai Kinta Ipoh,Ipoh,"Pusat bandar Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+638,Go Chin Pomelo Nature Park,Ipoh,"158258-A, Jalan Ampang, Tambun, 31400 Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+672,Ho Yan Hor Museum,Ipoh,"1, Jalan Bijeh Timah, 30000 Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+775,Taman Eko Rimba Kledang Saiong,Ipoh,"Taman Eko Rimba Kledang Saiong, Hutan Simpan Kledang Saiong, Meru, Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+776,Taman Eko Rimba Ulu Kinta,Ipoh,"Taman Eko Rimba Ulu Kinta, Hutan Simpan Bukit Kinta, Tanjung Rambutan, Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+790,Tasik Cermin,Ipoh,"Tasik Cermin, off Jalan Raja Dr. Nazrin Shah, Gunung Rapat, 31350 Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+791,Ling Sen Tong Temple,Ipoh,"Ling Sen Tong Temple, Kampung Gunung Rapat, 31350 Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+166,Johor Bahru Old Chinese Temple,Johor,"Jalan Trus, Johor Bahru, Johor",,,,,unresolved,No Nominatim candidate returned
+167,Sultan Abu Bakar State Mosque,Johor,"Jalan Skudai, Johor Bahru, Johor",,,,,unresolved,No Nominatim candidate returned
+168,Sultan Abu Bakar Royal Palace Museum,Johor,"Istana Besar, Johor Bahru, Johor",,,,,unresolved,No Nominatim candidate returned
+169,Danga Bay,Johor,"Johor Bahru, Johor",1.4811812,103.7184589,"Teluk Danga, Johor Bahru, Johor, Malaysia",https://www.openstreetmap.org/way/876551072,needs_verification,"similarity=0.38, dest_match=True, exact=False"
+171,Desaru Fruit Farm,Johor,"Sungai Cemaran, Desaru, Johor",,,,,unresolved,No Nominatim candidate returned
+172,Endau-Rompin National Park,Johor,Johor-Pahang border,,,,,unresolved,No Nominatim candidate returned
+401,Taman Negara Johor Endau-Rompin Peta,Johor,"Kahang, Johor",,,,,unresolved,No Nominatim candidate returned
+402,Zoo Johor,Johor,"Johor Bahru, Johor",1.457508,103.7520182,"Zoo Johor, Jalan Gertak Merah, Johor Bahru, Johor, 80720, Malaysia",https://www.openstreetmap.org/node/9764633075,needs_verification,"similarity=0.26, dest_match=True, exact=True"
+403,Air Terjun Kota Tinggi,Johor,"Kota Tinggi, Johor",,,,,unresolved,No Nominatim candidate returned
+465,Muzium Kota Johor Lama,Johor,"Lot 1468, Kampung Johor Lama, 81940 Kota Tinggi, Johor",,,,,unresolved,No Nominatim candidate returned
+642,UK Farm Agro Resort,Johor,"Plot 8, Projek Pertanian Moden Kluang, KM13 Jalan Batu Pahat, 86000 Kluang, Johor",,,,,unresolved,No Nominatim candidate returned
+643,Zenxin Organic Park,Johor,"Plot 47A & 47B, Batu 9, Jalan Batu Pahat, 86009 Kluang, Johor",,,,,unresolved,No Nominatim candidate returned
+644,D'Impiana Agro Farm,Johor,"No. 234, Jalan Muar-Batu Pahat, Kampung Sungai Belukang, Sri Menanti, 83600 Muar, Johor",,,,,unresolved,No Nominatim candidate returned
+676,Muzium Mersing,Johor,"243, Jalan Ibrahim, Mersing Kechil, 86800 Mersing, Johor",,,,,unresolved,No Nominatim candidate returned
+677,Muzium Kota Tinggi,Johor,"JKR 1858(P), Jalan Laksamana, 81900 Kota Tinggi, Johor",,,,,unresolved,No Nominatim candidate returned
+678,Kompleks Warisan Sultan Abu Bakar,Johor,"Lot 888, Jalan Sungai Chat, Sri Gelam, 80100 Johor Bahru, Johor",,,,,unresolved,No Nominatim candidate returned
+679,Johor Bahru Chinese Heritage Museum,Johor,"42, Jalan Ibrahim, 80000 Johor Bahru, Johor",1.4560242,103.7632774,"Johor Bahru Chinese Heritage Museum, 42, Jalan Ibrahim, Kampung Ah Siang, Johor Bahru, Johor, 80000, Malaysia",https://www.openstreetmap.org/node/9590275022,needs_verification,"similarity=0.51, dest_match=True, exact=True"
+680,Taman Botani Diraja Johor,Johor,"Taman Botani Diraja Johor, Istana Besar Johor, 80000 Johor Bahru, Johor",,,,,unresolved,No Nominatim candidate returned
+681,Gunung Ledang Taman Hutan Lagenda,Johor,"Taman Hutan Lagenda Gunung Ledang, Batu 26, Jalan Segamat, 84020 Sagil, Ledang, Johor",,,,,unresolved,No Nominatim candidate returned
+354,Muzium Negeri Kedah,Kedah,"Alor Setar, Kedah",6.1355349,100.3688217,"Muzium Negeri Kedah Darul Aman, Lorong Sukaramai, Kampung Lubuk Peringgi, Alor Setar, Kota Setar, Kedah, 05100, Malaysia",https://www.openstreetmap.org/way/295809206,needs_verification,"similarity=0.29, dest_match=True, exact=False"
+358,Rumah Kelahiran Tun Dr Mahathir,Kedah,"Alor Setar, Kedah",,,,,unresolved,No Nominatim candidate returned
+360,Tanjung Chali,Kedah,"Alor Setar, Kedah",6.1150824,100.3635122,"Persiaran Tanjung Chali, Kampung Seberang Terus, Alor Setar, Kota Setar, Kedah, Malaysia",https://www.openstreetmap.org/way/1561010446,needs_verification,"similarity=0.27, dest_match=True, exact=False"
+388,Pusat Sains Negara Cawangan Utara,Kedah,"Jalan Gunung Keriang, 06570 Alor Setar, Kedah",,,,,unresolved,No Nominatim candidate returned
+462,Muzium Kota Kuala Kedah,Kedah,"Kampung Seberang Kota, 06600 Kuala Kedah, Kedah",,,,,unresolved,No Nominatim candidate returned
+622,Muzium Padi Kedah,Kedah,"Lot 798 Jalan Gunung Keriang, Mukim Gunung Keriang, 06570 Alor Setar, Kedah",,,,,unresolved,No Nominatim candidate returned
+623,Muzium Diraja Kedah,Kedah,"Jalan Raja, 05100 Alor Setar, Kedah",,,,,unresolved,No Nominatim candidate returned
+624,Balai Seni Negeri Kedah,Kedah,"Medan Bandar, Jalan Raja, 05100 Alor Setar, Kedah",,,,,unresolved,No Nominatim candidate returned
+625,Rumah Warisan Kedah,Kedah,"No. 1 Jalan Lumba Kuda, 05350 Alor Setar, Kedah",,,,,unresolved,No Nominatim candidate returned
+632,Ruza Agrotech,Kedah,"Jalan Limau Mandarin, Jalan Kampung Sungai Limau, 09600 Kulim, Kedah",,,,,unresolved,No Nominatim candidate returned
+708,Taman Eko Rimba Titi Hayun,Kedah,"Taman Eko Rimba Titi Hayun, Hutan Simpan Gunung Jerai, Yan, Kedah",,,,,unresolved,No Nominatim candidate returned
+709,Taman Eko Rimba Sungai Sedim,Kedah,"Taman Eko Rimba Sungai Sedim, Hutan Simpan Gunung Inas, Sedim, Kulim, Kedah",,,,,unresolved,No Nominatim candidate returned
+710,Taman Eko Rimba Bukit Hijau,Kedah,"Taman Eko Rimba Bukit Hijau, Hutan Simpan Gunung Inas, Baling, Kedah",,,,,unresolved,No Nominatim candidate returned
+711,Taman Eko Rimba Lata Bayu,Kedah,"Taman Eko Rimba Lata Bayu, Hutan Simpan Teloi, Baling, Kedah",,,,,unresolved,No Nominatim candidate returned
+712,Taman Eko Rimba Puncak Janing,Kedah,"Taman Eko Rimba Puncak Janing, Hutan Simpan Bukit Perangin, Kuala Nerang, Kedah",,,,,unresolved,No Nominatim candidate returned
+713,Taman Eko Rimba Seri Perigi,Kedah,"Taman Eko Rimba Seri Perigi, Hutan Simpan Gunung Jerai, Yan, Kedah",,,,,unresolved,No Nominatim candidate returned
+714,Taman Eko Rimba Tupah,Kedah,"Taman Eko Rimba Tupah, Hutan Simpan Gunung Jerai, Bedong, Kedah",,,,,unresolved,No Nominatim candidate returned
+715,Taman Eko Rimba Lata Mengkuang,Kedah,"Taman Eko Rimba Lata Mengkuang, Hutan Simpan Teloi, Sik, Kedah",,,,,unresolved,No Nominatim candidate returned
+716,Taman Eko Rimba Sungai Rambai,Kedah,"Taman Eko Rimba Sungai Rambai, Hutan Simpan Bukit Perak, Pendang, Kedah",,,,,unresolved,No Nominatim candidate returned
+717,Taman Eko Rimba Ulu Paip,Kedah,"Taman Eko Rimba Ulu Paip, Hutan Simpan Gunung Bongsu, Kulim, Kedah",,,,,unresolved,No Nominatim candidate returned
+718,Taman Eko Rimba Bukit Wang,Kedah,"Taman Eko Rimba Bukit Wang, Hutan Simpan Bukit Perangin, Jitra, Kedah",,,,,unresolved,No Nominatim candidate returned
+719,Taman Eko Rimba Perangin Sik,Kedah,"Taman Eko Rimba Perangin Sik, Hutan Simpan Bukit Enggang, Sik, Kedah",,,,,unresolved,No Nominatim candidate returned
+720,Taman Eko Rimba Sungai Teroi,Kedah,"Taman Eko Rimba Sungai Teroi, Hutan Simpan Gunung Jerai, Gunung Jerai, Kedah",,,,,unresolved,No Nominatim candidate returned
+781,Rumah Merdeka,Kedah,"Rumah Merdeka, Jalan Putra, 05150 Alor Setar, Kedah",,,,,unresolved,No Nominatim candidate returned
+225,Kota Bharu State Museum,Kelantan,"Muzium Negeri Kelantan, Jalan Hospital, 15000 Kota Bharu, Kelantan",,,,,unresolved,No Nominatim candidate returned
+226,Kampung Kraftangan,Kelantan,"Kota Bharu, Kelantan",6.132039,102.2379594,"Kampung Kraftangan, Jalan Hilir Kota, Kubang Pasu, Kampung Cina, Kota Bharu, Kelantan, 15300, Malaysia",https://www.openstreetmap.org/way/489264820,needs_verification,"similarity=0.32, dest_match=True, exact=True"
+369,Muzium Perang Bank Kerapu,Kelantan,"Muzium Perang (Bank Kerapu), Jalan Pejabat Pos Lama, 15300 Kota Bharu, Kelantan",,,,,unresolved,No Nominatim candidate returned
+372,Masjid Muhammadi,Kelantan,"Kota Bharu, Kelantan",6.1322164,102.2363003,"Masjid Muhammadi, Jalan Masjid, Kubang Pasu, Kampung Cina, Kota Bharu, Kelantan, 15000, Malaysia",https://www.openstreetmap.org/way/904011177,needs_verification,"similarity=0.30, dest_match=True, exact=True"
+373,Muzium Kraftangan Kelantan,Kelantan,"Kota Bharu, Kelantan",,,,,unresolved,No Nominatim candidate returned
+375,Taman Negara Gunung Stong,Kelantan,"Dabong, Kelantan",,,,,unresolved,No Nominatim candidate returned
+376,Pasar Siti Khadijah,Kelantan,"Kota Bharu, Kelantan",6.1300795,102.2392487,"Pasar Besar Siti Khadijah, Jalan Buluh Kubu, Kampung Che Mat Baba, Kampung Cina, Kota Bharu, Kelantan, 15000, Malaysia",https://www.openstreetmap.org/way/175949982,needs_verification,"similarity=0.29, dest_match=True, exact=False"
+471,Muzium Islam Kelantan,Kelantan,"Aras 3, Bangunan UTC Kelantan, Kota Bharu, Kelantan",,,,,unresolved,No Nominatim candidate returned
+472,Muzium Wau Kelantan,Kelantan,"Pantai Seri Tujoh, Tumpat, Kelantan",,,,,unresolved,No Nominatim candidate returned
+650,Taman Etnobotani Gua Musang,Kelantan,"KESEDAR, Bandar Baru Gua Musang, 18300 Gua Musang, Kelantan",,,,,unresolved,No Nominatim candidate returned
+740,Taman Eko Rimba Jeram Linang,Kelantan,"Taman Eko Rimba Jeram Linang, Hutan Simpan Ulu Sat, Pasir Puteh, Kelantan",,,,,unresolved,No Nominatim candidate returned
+741,Taman Eko Rimba Lata Tujuh,Kelantan,"Taman Eko Rimba Lata Tujuh, Hutan Simpan Ulu Sat, Pasir Puteh, Kelantan",,,,,unresolved,No Nominatim candidate returned
+774,Jelatok Agroedu Farm,Kelantan,"Lot PT 13066, Kampung Jelatok, 17500 Tanah Merah, Kelantan",,,,,unresolved,No Nominatim candidate returned
+779,Gelanggang Seni Kota Bharu,Kelantan,"Gelanggang Seni, Jalan Mahmud, beside Perbadanan Perpustakaan Awam Negeri Kelantan, Kota Bharu, Kelantan",,,,,unresolved,No Nominatim candidate returned
+789,Balai Seni Lukis Kelantan,Kelantan,"Balai Seni Lukis Kelantan, Jalan Sultan Ibrahim, 15050 Kota Bharu, Kelantan",,,,,unresolved,No Nominatim candidate returned
+69,Petronas Twin Towers,Kuala Lumpur,"Kuala Lumpur City Centre, 50088 Kuala Lumpur",3.1579679,101.7112048,"Menara Berkembar Petronas, Lorong Kuda, Kuala Lumpur City Centre, Kampung Cendana, Kuala Lumpur, 50088, Malaysia",https://www.openstreetmap.org/way/279944536,needs_verification,"similarity=0.17, dest_match=True, exact=False"
+70,KL Tower,Kuala Lumpur,"2 Jalan Punchak, Off Jalan P. Ramlee, 50250 Kuala Lumpur",,,,,unresolved,No Nominatim candidate returned
+71,Batu Caves,Kuala Lumpur,"Gombak, 68100 Batu Caves, Selangor",3.237821,101.6811588,"Batu Caves, Jalan Station, Taman Batu Caves, Kampung Indian Settlement Batu Caves, Batu Caves, Majlis Perbandaran Selayang, Gombak, Selangor, 68100, Malaysia",https://www.openstreetmap.org/node/9445231263,needs_verification,"similarity=0.13, dest_match=False, exact=True"
+72,Merdeka Square & Sultan Abdul Samad Building,Kuala Lumpur,"Jalan Raja, City Centre, 50050 Kuala Lumpur",,,,,unresolved,No Nominatim candidate returned
+73,Aquaria KLCC,Kuala Lumpur,"Kuala Lumpur Convention Centre, 50088 Kuala Lumpur",,,,,unresolved,No Nominatim candidate returned
+74,KL Bird Park,Kuala Lumpur,"KL Bird Park, 920, Jalan Cenderawasih, 50480 Kuala Lumpur",,,,,unresolved,No Nominatim candidate returned
+76,National Museum of Malaysia,Kuala Lumpur,"Jalan Damansara, 50566 Kuala Lumpur",,,,,unresolved,No Nominatim candidate returned
+78,Perdana Botanical Garden,Kuala Lumpur,"Jalan Kebun Bunga, Tasik Perdana, 50480 Kuala Lumpur",,,,,unresolved,No Nominatim candidate returned
+116,Kuala Lumpur City Centre Park,Kuala Lumpur,"KLCC, Kuala Lumpur",,,,,unresolved,No Nominatim candidate returned
+118,Thean Hou Temple,Kuala Lumpur,"65 Persiaran Endah, Kuala Lumpur",,,,,unresolved,No Nominatim candidate returned
+123,Kuala Lumpur Deer Park,Kuala Lumpur,"Lake Gardens, Kuala Lumpur",,,,,unresolved,No Nominatim candidate returned
+124,Titiwangsa Lake Gardens,Kuala Lumpur,"Jalan Tun Razak, Kuala Lumpur",,,,,unresolved,No Nominatim candidate returned
+428,Perdana Putra,Kuala Lumpur,"Perdana Putra, Persiaran Perdana, Precinct 1, Putrajaya",,,,,unresolved,No Nominatim candidate returned
+430,Astaka Maghribi,Kuala Lumpur,"Astaka Morocco, Taman Botani Putrajaya, Precinct 1, Putrajaya",,,,,unresolved,No Nominatim candidate returned
+432,Taman Ekuin Putrajaya,Kuala Lumpur,"Taman Ekuestrian Putrajaya, Precinct 5, Putrajaya",,,,,unresolved,No Nominatim candidate returned
+476,Bank Negara Malaysia Museum and Art Gallery,Kuala Lumpur,"Sasana Kijang, 2 Jalan Dato Onn, 50480 Kuala Lumpur",,,,,unresolved,No Nominatim candidate returned
+478,Crocodile Adventureland Langkawi,Langkawi,"Jalan Teluk Datai, Mukim Air Hangat, 07000 Langkawi, Kedah",,,,,unresolved,No Nominatim candidate returned
+631,Taman Agroteknologi MARDI Langkawi,Langkawi,"1 Jalan Padang Gaong, Lubuk Semilang, 07000 Langkawi, Kedah",,,,,unresolved,No Nominatim candidate returned
+633,Machinchang Petland by ENRat,Langkawi,"PT527, Oriental Village, Jalan Teluk Burau, 07000 Langkawi, Kedah",,,,,unresolved,No Nominatim candidate returned
+674,Dream Forest Langkawi,Langkawi,"Lubuk Semilang, Off Jalan Padang Gaong, 07000 Langkawi, Kedah",,,,,unresolved,No Nominatim candidate returned
+675,Langkawi Geopark Discovery Centre,Langkawi,"Geopark Discovery Centre, Kilim Karst Geoforest Park, Kampung Kilim, Langkawi, Kedah",,,,,unresolved,No Nominatim candidate returned
+747,Air Terjun Temurun,Langkawi,"Jalan Teluk Datai, Hutan Simpan Machinchang, Langkawi, Kedah",,,,,unresolved,No Nominatim candidate returned
+748,Taman Eko Rimba Pasir Tengkorak,Langkawi,"Hutan Simpan Machinchang, Jalan Teluk Datai, Langkawi, Kedah",,,,,unresolved,No Nominatim candidate returned
+772,Taman Lagenda Langkawi,Langkawi,"Kuah Jetty, next to Dataran Lang, 07000 Kuah, Langkawi, Kedah",,,,,unresolved,No Nominatim candidate returned
+783,Coconut Kingdom Langkawi,Langkawi,"Lot 685, Jalan Teluk Yu, Kampung Ewa, Mukim Ayer Hangat, 07000 Langkawi, Kedah",,,,,unresolved,No Nominatim candidate returned
+2,A Famosa,Melaka,"Bandar Hilir, 75000 Melaka, Malaysia",,,,,unresolved,No Nominatim candidate returned
+4,The Stadthuys,Melaka,"Jalan Gereja, Bandar Hilir, 75000 Melaka, Malaysia",,,,,unresolved,No Nominatim candidate returned
+5,Melaka River Cruise,Melaka,"Jeti Muara Sungai Melaka, Jalan Persisiran Bunga Raya, 75100 Melaka, Malaysia",,,,,unresolved,No Nominatim candidate returned
+42,A Famosa Fort,Melaka,"Jalan Parameswara, Bandar Hilir, 78000 Melaka",,,,,unresolved,No Nominatim candidate returned
+43,St. Paul's Hill & Church,Melaka,"Jalan St. Paul, 75000 Melaka",,,,,unresolved,No Nominatim candidate returned
+45,Maritime Museum of Melaka,Melaka,"Jalan Merdeka, Bandar Hilir, 78000 Melaka",,,,,unresolved,No Nominatim candidate returned
+47,Kampung Kling Mosque,Melaka,"Jalan Kampung Kling, 75200 Melaka",,,,,unresolved,No Nominatim candidate returned
+48,Baba & Nyonya Heritage Museum,Melaka,"48-50,Jalan Tun Tan Cheng Lock, 75200 Melaka",,,,,unresolved,No Nominatim candidate returned
+49,Melaka Straits Mosque,Melaka,"Jalan Tanjung Kling, 76450 Melaka",,,,,unresolved,No Nominatim candidate returned
+51,A'Famosa Resort,Melaka,"Jalan Kemus, Alor Gajah, 78000 Melaka",,,,,unresolved,No Nominatim candidate returned
+52,Melaka Zoo,Melaka,"Jalan Zoo, 75450 Melaka",,,,,unresolved,No Nominatim candidate returned
+53,Taman Mini Malaysia & ASEAN,Melaka,"Jalan Paya Rumput, 76300 Melaka",,,,,unresolved,No Nominatim candidate returned
+54,Melaka Crocodile & Recreational Park,Melaka,"Jalan Paya Rumput, 76300 Melaka",,,,,unresolved,No Nominatim candidate returned
+55,Melaka Wonderland,Melaka,"Jalan Ayer Keroh, 75450 Melaka",,,,,unresolved,No Nominatim candidate returned
+57,Klebang Beach,Melaka,"Klebang, 75450 Melaka",,,,,unresolved,No Nominatim candidate returned
+60,Hang Tuah Centre,Melaka,"Jalan Hang Tuah, 75300 Melaka",2.2692744,102.2862695,"Jabatan Insolvensi Malaysia, Jalan Wisma Persekutuan, Melaka International Trade Centre, Ayer Keroh, Majlis Perbandaran Hang Tuah Jaya, Melaka Tengah, Melaka, 75450, Malaysia",https://www.openstreetmap.org/node/8561094182,needs_verification,"similarity=0.14, dest_match=True, exact=False"
+62,The Shore Sky Tower,Melaka,"Jalan Pantai, 75100 Melaka",,,,,unresolved,No Nominatim candidate returned
+146,Encore Melaka,Melaka,"Kota Melaka, Melaka",,,,,unresolved,No Nominatim candidate returned
+147,Melaka River Walk,Melaka,Melaka city centre,,,,,unresolved,No Nominatim candidate returned
+467,Muzium Seni Bina Malaysia,Melaka,"No. 1, Jalan Kota, 75000 Melaka",,,,,unresolved,No Nominatim candidate returned
+641,Galeri Lebah Melaka,Melaka,"Taman Botanikal, Lebuh Ayer Keroh, 75450 Ayer Keroh, Melaka",,,,,unresolved,No Nominatim candidate returned
+216,Port Dickson Beach,Negeri Sembilan,"Port Dickson, Negeri Sembilan",2.4329776,101.8994093,"Port Dickson Resort & Convention Centre (PRCC), Si Rusa, Port Dickson, Negeri Sembilan, 71050, Malaysia",https://www.openstreetmap.org/way/493178240,needs_verification,"similarity=0.27, dest_match=True, exact=False"
+217,Muzium Diraja Seri Menanti,Negeri Sembilan,"Seri Menanti, Negeri Sembilan",2.697925,102.1569146,"Muzium DiRaja Istana Lama Seri Menanti, Jalan Tanjung Ipoh - Seri Menanti - Senaling, Kampung Bukit Tempurung, Seri Menanti, Kuala Pilah, Negeri Sembilan, 71500, Malaysia",https://www.openstreetmap.org/way/1385100976,needs_verification,"similarity=0.28, dest_match=True, exact=False"
+218,Kota Lukut Museum and Fort,Negeri Sembilan,"Lukut, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+377,Muzium Negeri Sembilan,Negeri Sembilan,"Seremban, Negeri Sembilan",2.7180021,101.9203558,"Kompleks Taman Seni Budaya, Jalan Sungai Ujong, Taman Bukit Labu, Kampung Dato Haji Mohd Said, Seremban, Negeri Sembilan, 70200, Malaysia",https://www.openstreetmap.org/way/1395325384,needs_verification,"similarity=0.28, dest_match=True, exact=False"
+378,Taman Tasik Seremban,Negeri Sembilan,"Seremban, Negeri Sembilan",2.7234868,101.9441882,"Taman Rekreasi Air Seremban, Temiang, Seremban, Negeri Sembilan, Malaysia",https://www.openstreetmap.org/way/544124532,needs_verification,"similarity=0.40, dest_match=True, exact=False"
+380,Pusat Eko-Pelajaran Sungai Menyala,Negeri Sembilan,"Port Dickson, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+382,Kuil Sri Balathandayuthapani,Negeri Sembilan,"Seremban, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+384,Alive 3D Art Gallery,Negeri Sembilan,"Port Dickson, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+464,Muzium Adat,Negeri Sembilan,"196, Jalan Dato Umbi, 71600 Kuala Klawang, Jelebu, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+647,Jelita Ostrich Farm,Negeri Sembilan,"Lot 1504 Batu 6, Mukim Pantai, Jalan Jelebu, 71770 Jelebu, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+648,Ladang Alam Warisan,Negeri Sembilan,"Jalan Kampung Juar, Kampung Tanah Datar, 71550 Seri Menanti, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+649,Nabila Agrofarm,Negeri Sembilan,"Jalan Wa Othman, Batu 7 3/4 Jalan Seremban, 71770 Seremban, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+721,Taman Eko Rimba Ulu Bendul,Negeri Sembilan,"Taman Eko Rimba Ulu Bendul, Hutan Simpan Angsi, 71500 Tanjung Ipoh, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+722,Taman Eko Rimba Jeram Toi,Negeri Sembilan,"Taman Eko Rimba Jeram Toi, Hutan Simpan Berembun, Kuala Klawang, Jelebu, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+723,Taman Eko Rimba Batu Maloi,Negeri Sembilan,"Taman Eko Rimba Batu Maloi, Kampung Tanggai, Johol, 73100 Kuala Pilah, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+724,Taman Eko Rimba Gunung Tampin,Negeri Sembilan,"Taman Eko Rimba Gunung Tampin, Hutan Simpan Tampin, Tampin, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+725,Taman Eko Rimba Serting Ulu,Negeri Sembilan,"Taman Eko Rimba Serting Ulu, Hutan Simpan Serting, Simpang Pertang, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+726,Taman Eko Rimba De Bana,Negeri Sembilan,"Taman Eko Rimba De Bana, Hutan Simpan Pasoh, Bandar Baru Serting, Jempol, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+727,Taman Eko Rimba Jeram Tengkek,Negeri Sembilan,"Taman Eko Rimba Jeram Tengkek, Hutan Simpan Serting Ulu, Batu Kikir, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+728,Taman Eko Rimba Lenggeng,Negeri Sembilan,"Taman Eko Rimba Lenggeng, Hutan Simpan Setul, Lenggeng, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+767,Pusat Ikan Hiasan Port Dickson,Negeri Sembilan,"Batu 7, Jalan Pantai, Teluk Kemang, Port Dickson, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+768,Sky Ladder Pineapple Farm,Negeri Sembilan,"Lot 2273, Jalan Kampung Sri Parit 3, Bandar Baru Lukut, 71010 Port Dickson, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+769,PD Ostrich Show Farm,Negeri Sembilan,"Lot 1419, Jalan Perdana 4, Batu 9, 71050 Port Dickson, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+770,PD Maze,Negeri Sembilan,"Jalan DS2/10, Dataran Segar, 71010 Port Dickson, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+773,Galeri Diraja Tuanku Ja'afar,Negeri Sembilan,"Jalan Taman Bunga, 70100 Seremban, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+777,X Park Port Dickson,Negeri Sembilan,"Palm Spring Resort, Jalan Pantai Batu 13 KM 21, Mukim Pasir Panjang, 71250 Port Dickson, Negeri Sembilan",,,,,unresolved,No Nominatim candidate returned
+177,Taman Negara National Park,Pahang,"Kuala Tahan, Pahang",,,,,unresolved,No Nominatim candidate returned
+178,Taman Negara Canopy Walkway,Pahang,"Kuala Tahan, Pahang",,,,,unresolved,No Nominatim candidate returned
+179,Kuala Gandah Elephant Conservation Centre,Pahang,"Lanchang, Pahang",,,,,unresolved,No Nominatim candidate returned
+180,Fraser's Hill,Pahang,"Raub, Pahang",3.7118787,101.7362159,"Bukit Fraser, Raub, Pahang, Malaysia",https://www.openstreetmap.org/relation/21151112,needs_verification,"similarity=0.39, dest_match=True, exact=False"
+181,Bukit Tinggi Berjaya Hills,Pahang,"Bukit Tinggi, Bentong, Pahang",,,,,unresolved,No Nominatim candidate returned
+182,Janda Baik,Pahang,"Bentong, Pahang",3.3492085,101.8767435,"Bukit Janda Baik, Bentong, Pahang, 28750, Malaysia",https://www.openstreetmap.org/node/11887146948,needs_verification,"similarity=0.36, dest_match=True, exact=False"
+410,Masjid Negeri Pahang,Pahang,"Kuantan, Pahang",3.8064539,103.3276703,"Masjid Negeri, Jalan Mahkota, Kampung Kubang Buaya, Kuantan, Pahang, 25503, Malaysia",https://www.openstreetmap.org/node/11729224532,needs_verification,"similarity=0.41, dest_match=True, exact=False"
+412,Pusat Pemuliharaan Penyu Cherating,Pahang,"Cherating, Pahang",,,,,unresolved,No Nominatim candidate returned
+416,Taman Esplanad Kuantan,Pahang,"Kuantan, Pahang",,,,,unresolved,No Nominatim candidate returned
+469,Muzium Sungai Lembing,Pahang,"Sungai Lembing, 26200 Pahang",3.9137456,103.0323842,"Muzium Sungai Lembing, Jalan Muzium, Kampung Melayu Sungai Lembing, Sungai Lembing, Kuantan, Pahang, 26200, Malaysia",https://www.openstreetmap.org/way/870001527,needs_verification,"similarity=0.32, dest_match=True, exact=True"
+645,Taman Agroteknologi MARDI Cherating,Pahang,"KM35, Jalan Kuantan-Kemaman, 26080 Kuantan, Pahang",,,,,unresolved,No Nominatim candidate returned
+646,Song Yan Resort,Pahang,"Lot 8423 & 8424, Kampung Bukit Tinggi, 28750 Bentong, Pahang",,,,,unresolved,No Nominatim candidate returned
+729,Taman Eko Rimba Bukit Pelindung,Pahang,"Taman Eko Rimba Bukit Pelindung, Hutan Simpan Beserah, Kuantan, Pahang",,,,,unresolved,No Nominatim candidate returned
+730,Taman Eko Rimba Beserah,Pahang,"Taman Eko Rimba Beserah, Hutan Simpan Beserah, Beserah, Kuantan, Pahang",,,,,unresolved,No Nominatim candidate returned
+731,Taman Eko Rimba Teladas,Pahang,"Taman Eko Rimba Teladas, Hutan Simpan Berkelah, Jalan Berkat, Maran, Pahang",,,,,unresolved,No Nominatim candidate returned
+732,Taman Eko Rimba Terenggun,Pahang,"Taman Eko Rimba Terenggun, KM 9, Jalan Kuala Lipis-Gua Musang, Hutan Simpan Terenggun, Kuala Lipis, Pahang",,,,,unresolved,No Nominatim candidate returned
+733,Taman Eko Rimba Lata Jarum,Pahang,"Taman Eko Rimba Lata Jarum, Hutan Simpan Dong, Kampung Peruas, Ulu Dong, Raub, Pahang",,,,,unresolved,No Nominatim candidate returned
+734,Taman Eko Rimba Lentang,Pahang,"Taman Eko Rimba Lentang, KM 52, Lebuhraya Kuala Lumpur-Karak, Hutan Simpan Lentang, Bentong, Pahang",,,,,unresolved,No Nominatim candidate returned
+735,Taman Eko Rimba Gunung Senyum,Pahang,"Taman Eko Rimba Gunung Senyum, Hutan Simpan Jengka, Temerloh, Pahang",,,,,unresolved,No Nominatim candidate returned
+761,Taman Eko Rimba Jeriau,Pahang,"Taman Eko Rimba Jeriau, Hutan Simpan Batu Talam, Bukit Fraser, Raub, Pahang",,,,,unresolved,No Nominatim candidate returned
+762,Taman Eko Rimba Lata Meraung,Pahang,"Taman Eko Rimba Lata Meraung, Hutan Simpan Jerantut, Jerantut, Pahang",,,,,unresolved,No Nominatim candidate returned
+763,Taman Eko Rimba Chamang,Pahang,"Taman Eko Rimba Chamang, Jalan Chamang, Bentong, Pahang",,,,,unresolved,No Nominatim candidate returned
+765,The Bentong Farm,Pahang,"Lot 6239-6241, Kampung Orang Asli Lebak, Batu 3, Jalan Chamang, 28700 Bentong, Pahang",,,,,unresolved,No Nominatim candidate returned
+766,Taman Negeri Rompin,Pahang,"Taman Negeri Rompin, Hutan Simpan Endau-Rompin, Rompin, Pahang",,,,,unresolved,No Nominatim candidate returned
+778,Kuantan 188,Pahang,"Kuantan 188, Jalan Besar, 25000 Kuantan, Pahang",,,,,unresolved,No Nominatim candidate returned
+161,Royal Belum State Park,Perak,"Gerik, Perak",,,,,unresolved,No Nominatim candidate returned
+163,Taiping Zoo and Night Safari,Perak,"Taiping, Perak",,,,,unresolved,No Nominatim candidate returned
+164,Matang Mangrove Forest Reserve,Perak,"Matang, Perak",4.7416911,100.6331377,"Hutan Paya Laut Matang, Larut, Matang dan Selama, Perak, Malaysia",https://www.openstreetmap.org/relation/12094900,needs_verification,"similarity=0.35, dest_match=True, exact=False"
+419,Muzium Geologi Ipoh,Perak,"Ipoh, Perak",4.5977749,101.1190894,"Geological Museum Ipoh, Jalan Scrivenor, Taman Ipoh, Majlis Bandaraya Ipoh, Kinta, Perak, 30350, Malaysia",https://www.openstreetmap.org/way/704563220,needs_verification,"similarity=0.21, dest_match=True, exact=False"
+421,Kinta Riverwalk,Perak,"Ipoh, Perak",,,,,unresolved,No Nominatim candidate returned
+423,Masjid Ubudiah,Perak,"Kuala Kangsar, Perak",4.764161,100.9508673,"Masjid Ubudiah, Jalan Istana, Taman Sultan Yusuf, Bukit Chandan, Kuala Kangsar, Perak, 33040, Malaysia",https://www.openstreetmap.org/way/455463420,needs_verification,"similarity=0.26, dest_match=True, exact=True"
+425,Jambatan Victoria,Perak,"Kuala Kangsar, Perak",4.8369778,100.962424,"Jambatan Victoria, A156, Kampung Karai, Enggor, Kampung Loh Karai, Kuala Kangsar, Perak, 33600, Malaysia",https://www.openstreetmap.org/way/959183540,needs_verification,"similarity=0.30, dest_match=True, exact=True"
+463,Muzium Matang,Perak,"Kota Ngah Ibrahim, 34750 Matang, Perak",,,,,unresolved,No Nominatim candidate returned
+468,Muzium Perak,Perak,"Jalan Taming Sari, 34000 Taiping, Perak",4.860572,100.7456837,"Surau Muzium, Jalan Taming Sari, Asam Kumbang, Taiping, Larut, Matang dan Selama, Perak, 34000, Malaysia",https://www.openstreetmap.org/way/722121450,needs_verification,"similarity=0.22, dest_match=True, exact=False"
+626,HOGA Gaharu Tea Valley,Perak,"Lot 9840, Mukim Teja, Kampung Pintu Padang, 31600 Gopeng, Perak",,,,,unresolved,No Nominatim candidate returned
+634,Syamille Agro Farm,Perak,"Lot 3749 & 3750, Jalan Lata Perahu, Kampung Chuar Hulu, Mukim Chegar Galah, 33020 Kati, Kuala Kangsar, Perak",,,,,unresolved,No Nominatim candidate returned
+635,The Treasure at Taman Herba Gopeng,Perak,"Batu 1, Jalan Simpang Pulai-Batu Gajah, Kampung Kepayang, 31300 Gopeng, Perak",,,,,unresolved,No Nominatim candidate returned
+636,Ethno Valley Resort,Perak,"Lot 4576, Kampung Senduk Changkat Ibol, 34850 Changkat Jering, Taiping, Perak",,,,,unresolved,No Nominatim candidate returned
+637,Institut Agro Usahawan IGROW,Perak,"Kem Dato Sagor, Jalan Tanjung Tualang, 36800 Kampung Gajah, Perak",,,,,unresolved,No Nominatim candidate returned
+639,Saloma Vineyard and Nursery,Perak,"Lot 1392, Kampung Darat Jelutung, Batu 7 1/2 Lekir, 32010 Sitiawan, Perak",,,,,unresolved,No Nominatim candidate returned
+673,Muzium Beruas,Perak,"Jalan Besar, 32700 Beruas, Perak",,,,,unresolved,No Nominatim candidate returned
+682,Tanjung Tualang Tin Dredge No. 5,Perak,"9th km, Jalan Tanjung Tualang, 31000 Batu Gajah, Perak",,,,,unresolved,No Nominatim candidate returned
+683,Galeri Rumah Lat,Perak,"Lot 365404, Jalan Bemban, 31000 Batu Gajah, Perak",,,,,unresolved,No Nominatim candidate returned
+684,Muzium Diraja Kuala Kangsar,Perak,"Istana Kenangan, Bukit Chandan, 33000 Kuala Kangsar, Perak",,,,,unresolved,No Nominatim candidate returned
+685,Spritzer EcoPark,Perak,"Lot 898, Jalan Reservoir, Off Jalan Air Kuning, 34000 Taiping, Perak",,,,,unresolved,No Nominatim candidate returned
+686,Bukit Merah Orang Utan Island,Perak,"Bukit Merah Laketown Resort jetty, Jalan Bukit Merah, 34400 Semanggol, Perak",,,,,unresolved,No Nominatim candidate returned
+687,Antong Coffee Mill,Perak,"8A, Jalan Asam Kumbang, Kampung Asam Kumbang, 34000 Taiping, Perak",,,,,unresolved,No Nominatim candidate returned
+706,Taman Eko Rimba Kuala Woh,Perak,"Taman Eko Rimba Kuala Woh, Jalan Tapah-Cameron Highlands, Hutan Simpan Bukit Tapah, Tapah, Perak",,,,,unresolved,No Nominatim candidate returned
+707,Taman Eko Rimba Lata Kekabu,Perak,"Taman Eko Rimba Lata Kekabu, Hutan Simpan Bintang Hijau, off Jalan Kuala Kangsar-Gerik, Lenggong, Perak",,,,,unresolved,No Nominatim candidate returned
+367,Galeri Diraja Arau,Perlis,"Arau, Perlis",,,,,unresolved,No Nominatim candidate returned
+368,Padang Besar,Perlis,"Padang Besar, Perlis",6.6555376,100.3087746,"Padang Besar, Perlis, 02100, Malaysia",https://www.openstreetmap.org/relation/10715353,needs_verification,"similarity=0.52, dest_match=True, exact=True"
+628,Ladang Nipah Khipli,Perlis,"No. 282, Kampung Tanah Timbul, Kuala Sanglang, 02800 Kangar, Perlis",,,,,unresolved,No Nominatim candidate returned
+629,Taman Buah-Buahan Eksotik Negeri Perlis,Perlis,"R119, Kampung Lembah Tuwi, 01000 Kangar, Perlis",,,,,unresolved,No Nominatim candidate returned
+630,Santuari Ikan Air Tawar Timah Tasoh,Perlis,"Lorong Kesinai Timah Tasoh, 1 Jalan Kaki Bukit, 01000 Kangar, Perlis",,,,,unresolved,No Nominatim candidate returned
+696,Taman Eko-Rimba Bukit Ayer,Perlis,"Sungai Batu Pahat, 01000 Kangar, Perlis",,,,,unresolved,No Nominatim candidate returned
+697,Taman Eko-Rimba Bukit Kubu,Perlis,"Bukit Kubu, Zon Pelancongan Kuala Perlis, 02000 Bukit Kubu, Perlis",,,,,unresolved,No Nominatim candidate returned
+698,Rimba Herba Perlis,Perlis,"Rimba Herba Perlis, Hutan Simpan Bukit Bintang, Sungai Batu Pahat, Kangar, Perlis",,,,,unresolved,No Nominatim candidate returned
+699,Superfruits Valley,Perlis,"Hutan Simpanan Kekal Rimba Mas, 02100 Mukim Titi Tinggi, Perlis",,,,,unresolved,No Nominatim candidate returned
+760,Stesen Penyelidikan FRIM Mata Ayer,Perlis,"KM 28, Jalan Padang Besar, 02100 Padang Besar, Perlis",,,,,unresolved,No Nominatim candidate returned
+788,Taman Agrovet Perlis,Perlis,"Taman Agrovet Perlis, Jalan Kangar-Padang Besar, Kampung Kok Mak, 02100 Padang Besar, Perlis",,,,,unresolved,No Nominatim candidate returned
+134,Street of Harmony,Pulau Pinang,"Jalan Masjid Kapitan Keling, George Town, Pulau Pinang",,,,,unresolved,No Nominatim candidate returned
+140,Penang Peranakan Mansion,Pulau Pinang,"29 Church Street, George Town, Pulau Pinang",5.4177917,100.3411285,"Pinang Peranakan Mansion, 29, Lebuh Gereja, Little India, Central George Town, Timur Laut, George Town, Pulau Pinang, 10200, Malaysia",https://www.openstreetmap.org/relation/12433499,needs_verification,"similarity=0.31, dest_match=True, exact=False"
+475,Bornean Sun Bear Conservation Centre,Sabah,"Jalan Sepilok, Batu 14, Sandakan, Sabah",5.8649939,117.9495849,"Bornean Sun Bear Conservation Centre, Jalan Sepilok, Batu 14, Sandakan District, Bahagian Sandakan, Sabah, Malaysia",https://www.openstreetmap.org/node/2919735285,needs_verification,"similarity=0.50, dest_match=True, exact=True"
+651,Alpaca Club Kundasang,Sabah,"Jalan Cinta Mata Mesilou, 89308 Kundasang, Sabah",6.0064997,116.5879876,"Alpaca Club, Jalan Cinta Mata - Mesilou, Kampung Mesilau, Kundasang, Ranau, Bahagian Pantai Barat, Sabah, Malaysia",https://www.openstreetmap.org/way/1428418725,needs_verification,"similarity=0.33, dest_match=True, exact=False"
+652,Karanahan View,Sabah,"Kampung Tempasuk 1, Jalan Sangkir II, 89150 Kota Belud, Sabah",,,,,unresolved,No Nominatim candidate returned
+667,Sabah Agriculture Park,Sabah,"Taman Pertanian Sabah, Lagud Sebrang, Tenom, Sabah",,,,,unresolved,No Nominatim candidate returned
+668,Rumah Terbalik Sabah,Sabah,"Batu 21, Jalan Telibong, Kampung Telibong, 89250 Tamparuli, Sabah",,,,,unresolved,No Nominatim candidate returned
+669,Lok Kawi Wildlife Park,Sabah,"Lok Kawi, Putatan, 88200 Kota Kinabalu, Sabah",,,,,unresolved,No Nominatim candidate returned
+670,UMS Aquarium and Marine Museum,Sabah,"Institut Marin Borneo, Universiti Malaysia Sabah, Jalan UMS, 88400 Kota Kinabalu, Sabah",,,,,unresolved,No Nominatim candidate returned
+671,Sandakan Memorial Park,Sabah,"4, Jalan Taman Rimba 1, Jalan Labuk, 90000 Sandakan, Sabah",,,,,unresolved,No Nominatim candidate returned
+473,Chinese History Museum Kuching,Sarawak,"Kuching Waterfront, Kuching, Sarawak",,,,,unresolved,No Nominatim candidate returned
+474,Miri Petroleum Museum,Sarawak,"Bukit Tenaga (Canada Hill), Miri, Sarawak",,,,,unresolved,No Nominatim candidate returned
+627,The Ranee Museum,Sarawak,"Block D, The Old Courthouse, Jalan Tun Abang Haji Openg, 93000 Kuching, Sarawak",,,,,unresolved,No Nominatim candidate returned
+653,KLB Garden,Sarawak,"Lot 85, Kayan Land District, Pangkalan Amo-Tebedu Link Road, Tebedu, 94760 Serian, Sarawak",,,,,unresolved,No Nominatim candidate returned
+657,Sri Aman Heritage Museum Fort Alice,Sarawak,"Fort Alice, Jalan Sri Aman, Pekan Sri Aman, 95000 Simanggang, Sarawak",,,,,unresolved,No Nominatim candidate returned
+658,Rumah Sri Aman,Sarawak,"Rumah Sri Aman, Jalan Astana, 95000 Simanggang, Sarawak",,,,,unresolved,No Nominatim candidate returned
+659,Fort Hose Baram Regional Museum,Sarawak,"Fort Hose, Jalan Kubu, Marudi, Sarawak",,,,,unresolved,No Nominatim candidate returned
+660,Wallace Centre Santubong,Sarawak,"238 Jalan Kampong Santubong, 93050 Kuching, Sarawak",,,,,unresolved,No Nominatim candidate returned
+661,Bongkissam and Bukit Maras Archaeological Site,Sarawak,"33 Jalan Sungai Tekoyong, 93050 Kuching, Sarawak",,,,,unresolved,No Nominatim candidate returned
+662,Brooke Dockyard Industrial Heritage Museum,Sarawak,"Lot 59, Jalan Gambier, 93000 Kuching, Sarawak",,,,,unresolved,No Nominatim candidate returned
+663,Jong's Crocodile Farm and Zoo,Sarawak,"Siburan, 29Km Kuching-Serian Road, 94200 Kuching, Sarawak",,,,,unresolved,No Nominatim candidate returned
+664,Limbang Old Fort,Sarawak,"Limbang Old Fort, Jalan Kubu, Limbang, Sarawak",,,,,unresolved,No Nominatim candidate returned
+665,Natural History Museum Kuching,Sarawak,"Natural History Museum, Jalan Tun Abang Haji Openg, Kuching, Sarawak",,,,,unresolved,No Nominatim candidate returned
+666,Gunung Gading National Park,Sarawak,"Gunung Gading National Park, Lorong Sekambal 9, Lundu, Sarawak",,,,,unresolved,No Nominatim candidate returned
+130,i-City Shah Alam,Selangor,"i-City, Shah Alam, Selangor",3.0650563,101.4838277,"Pos Malaysia, Jalan Multimedia 7/AG, i-City, Seksyen 7, Shah Alam, Petaling, Selangor, 40450, Malaysia",https://www.openstreetmap.org/node/2533112069,needs_verification,"similarity=0.29, dest_match=True, exact=False"
+131,National Botanic Gardens Shah Alam,Selangor,"Bukit Cahaya Seri Alam, Shah Alam, Selangor",,,,,unresolved,No Nominatim candidate returned
+133,Kuala Selangor Fireflies Park,Selangor,"Kampung Kuantan, Kuala Selangor",,,,,unresolved,No Nominatim candidate returned
+389,FRIM Kepong,Selangor,"Kepong, Selangor",3.2278982,101.6377416,"FRIM, Lebuhraya Selayang Kepong, Taman Daya, Kuala Lumpur, Gombak, Selangor, 52100, Malaysia",https://www.openstreetmap.org/node/1694618538,needs_verification,"similarity=0.23, dest_match=True, exact=False"
+391,Selangor Fruit Valley,Selangor,"Bestari Jaya, Selangor",,,,,unresolved,No Nominatim candidate returned
+466,Muzium Automobil Nasional,Selangor,"Litar Antarabangsa Sepang, Jalan Pekeliling, 64000 KLIA, Sepang, Selangor",,,,,unresolved,No Nominatim candidate returned
+640,HL Dragon Fruit Eco Farm,Selangor,"Lot 7608, Jalan Besar, Baru Satu, 43900 Sepang, Selangor",,,,,unresolved,No Nominatim candidate returned
+688,G2G Animal Garden,Selangor,"4517, Jalan MAEPS 4/1, 43400 Serdang, Selangor",,,,,unresolved,No Nominatim candidate returned
+690,Sultan Abdul Aziz Royal Gallery,Selangor,"Bangunan Sultan Suleiman, Jalan Stesen, 41000 Klang, Selangor",,,,,unresolved,No Nominatim candidate returned
+691,Zoo Negara Malaysia,Selangor,"Zoo Negara Malaysia, Hulu Kelang, 68000 Ampang, Selangor",,,,,unresolved,No Nominatim candidate returned
+692,Perkampungan Budaya Mah Meri,Selangor,"Jalan Kampung Orang Asli Sungai Bumbun, 42960 Pulau Carey, Kuala Langat, Selangor",,,,,unresolved,No Nominatim candidate returned
+693,Wet World Shah Alam,Selangor,"3A, Persiaran Dato Menteri, Seksyen 14, 40000 Shah Alam, Selangor",,,,,unresolved,No Nominatim candidate returned
+694,Bangi Wonderland,Selangor,"No. 2, Persiaran Bangi Avenue, Bangi Avenue, 43000 Kajang, Selangor",,,,,unresolved,No Nominatim candidate returned
+695,Paya Indah Wetlands,Selangor,"KM 4, Jalan Dengkil-Banting, 43800 Dengkil, Selangor",,,,,unresolved,No Nominatim candidate returned
+702,Muzium Petaling Jaya,Selangor,"Jalan 10/7, Seksyen 10, Taman Jaya, 46000 Petaling Jaya, Selangor",,,,,unresolved,No Nominatim candidate returned
+703,Muzium Orang Asli Gombak,Selangor,"KM 24, Jalan Gombak, Kampung Batu Dua Belas, 53100 Gombak, Selangor",,,,,unresolved,No Nominatim candidate returned
+704,Muzium Permainan Tradisional Kuala Selangor,Selangor,"Bukit Malawati, 45000 Kuala Selangor, Selangor",3.3406439,101.2461813,"Muzium Permainan Tradisional Rakyat, Bukit Malawati tram, Kampung Tanjong Keramat, Kuala Selangor, Selangor, 45000, Malaysia",https://www.openstreetmap.org/node/10286882650,needs_verification,"similarity=0.53, dest_match=True, exact=False"
+705,Forest Skywalk FRIM,Selangor,"Kepong Botanic Gardens, FRIM, 52109 Kepong, Selangor",,,,,unresolved,No Nominatim candidate returned
+742,KidZania Kuala Lumpur,Selangor,"Curve NX, Jalan PJU 7/5, 47810 Petaling Jaya, Selangor",,,,,unresolved,No Nominatim candidate returned
+743,Skyline Luge Kuala Lumpur,Selangor,"Gamuda Luge Gardens, Rawang, Selangor",,,,,unresolved,No Nominatim candidate returned
+744,SplashMania Waterpark,Selangor,"Jalan Cove Sentral 4, Bandar Gamuda Cove, 42700 Kuala Langat, Selangor",,,,,unresolved,No Nominatim candidate returned
+745,SKYTREX Adventure Sungai Congkak,Selangor,"Jalan Sungai Congkak, Kampung Padang, Hulu Langat, Selangor",,,,,unresolved,No Nominatim candidate returned
+746,Taman Eko Rimba Sungai Tekala,Selangor,"Taman Eko Rimba Sungai Tekala, Hutan Simpan Sungai Lalang, Semenyih, Selangor",,,,,unresolved,No Nominatim candidate returned
+219,Redang Island,Terengganu,"Kuala Nerus, Terengganu",5.7834163,103.0140756,"Pulau Redang, Kuala Nerus, Terengganu, Malaysia",https://www.openstreetmap.org/relation/3405489,needs_verification,"similarity=0.35, dest_match=True, exact=False"
+220,Perhentian Islands,Terengganu,"Besut, Terengganu",5.9028873,102.7557466,"Kepulauan Perhentian, Kampung Pasir Hantu, Besut, Terengganu, Malaysia",https://www.openstreetmap.org/relation/5641990,needs_verification,"similarity=0.38, dest_match=True, exact=False"
+221,Kenyir Lake,Terengganu,"Hulu Terengganu, Terengganu",,,,,unresolved,No Nominatim candidate returned
+222,Pasar Payang,Terengganu,"Kuala Terengganu, Terengganu",5.3366415,103.1356931,"Pasar Payang, Jalan Kampung Daik, Batu Buruk, Kuala Terengganu, Terengganu, 20100, Malaysia",https://www.openstreetmap.org/way/354224119,needs_verification,"similarity=0.25, dest_match=True, exact=True"
+223,Islamic Civilization Park,Terengganu,"Pulau Wan Man, Losong Panglima Perang, 21000 Kuala Terengganu, Terengganu",,,,,unresolved,No Nominatim candidate returned
+395,Jeti dan Tebing Sungai Kuala Terengganu,Terengganu,"Kuala Terengganu, Terengganu",,,,,unresolved,No Nominatim candidate returned
+397,Taman Herba Sekayu,Terengganu,"Hulu Terengganu, Terengganu",,,,,unresolved,No Nominatim candidate returned
+398,Santuari Kelah,Terengganu,"Santuari Kelah, Tasik Kenyir, Hulu Terengganu, Terengganu (boat access from Pengkalan Gawi Jetty)",,,,,unresolved,No Nominatim candidate returned
+399,Pelayaran Sungai Marang,Terengganu,"Marang, Terengganu",,,,,unresolved,No Nominatim candidate returned
+400,Pulau Kapas,Terengganu,"Marang, Terengganu",5.2210112,103.265185,"Pulau Kapas, Marang, Terengganu, Malaysia",https://www.openstreetmap.org/relation/12898503,needs_verification,"similarity=0.45, dest_match=True, exact=True"
+470,Terengganu State Museum,Terengganu,"Bukit Losong, 20566 Kuala Terengganu, Terengganu",,,,,unresolved,No Nominatim candidate returned
+701,Kenyir Elephant Conservation Village (KECV),Terengganu,"Jalan Felda Aring, Tasik Kenyir, 21700 Kuala Berang, Terengganu",,,,,unresolved,No Nominatim candidate returned
+736,Taman Eko Rimba Lata Tembakah,Terengganu,"Taman Eko Rimba Lata Tembakah, Hutan Simpan Pelagat, Hulu Besut, Terengganu",,,,,unresolved,No Nominatim candidate returned
+737,Taman Eko Rimba Lata Belatan,Terengganu,"Taman Eko Rimba Lata Belatan, Hutan Simpan Gunung Tebu, Besut, Terengganu",,,,,unresolved,No Nominatim candidate returned
+738,Taman Eko Rimba Chemerong,Terengganu,"Taman Eko Rimba Chemerong, Hutan Simpan Pasir Raja, Al-Muktafi Billah Shah, Dungun, Terengganu",,,,,unresolved,No Nominatim candidate returned
+739,Taman Eko Rimba Air Menderu,Terengganu,"Taman Eko Rimba Air Menderu, Hutan Simpan Rasau Kerteh, Kerteh, Kemaman, Terengganu",,,,,unresolved,No Nominatim candidate returned
+771,Taman Herba Tasik Kenyir,Terengganu,"Pulau Sah Kecil, Tasik Kenyir; boat access from Jeti Pengkalan Gawi, 21700 Kuala Berang, Terengganu",,,,,unresolved,No Nominatim candidate returned
+780,Pusat Sains dan Kreativiti Terengganu,Terengganu,"Pusat Sains & Kreativiti Terengganu, Kampung Laut, Cendering, 21080 Kuala Terengganu, Terengganu",,,,,unresolved,No Nominatim candidate returned
+784,Kuala Terengganu Drawbridge Gallery,Terengganu,"Jambatan Angkat Kuala Terengganu, 20000 Kuala Terengganu, Terengganu",,,,,unresolved,No Nominatim candidate returned
+785,Taman Eko Rimba Lata Payung,Terengganu,"Taman Eko Rimba Lata Payung, Hutan Simpan Hulu Nerus, Setiu, Terengganu (access via Jalan Seri Langkap-Kampung Payong Baru)",,,,,unresolved,No Nominatim candidate returned

@@ -1,0 +1,378 @@
+{
+  "baseline": {
+    "Cameron Highlands": 15,
+    "Genting Highlands": 14,
+    "Ipoh": 20,
+    "Johor": 30,
+    "Kedah": 15,
+    "Kelantan": 14,
+    "Kuala Lumpur": 33,
+    "Langkawi": 20,
+    "Melaka": 30,
+    "Negeri Sembilan": 15,
+    "Pahang": 19,
+    "Perak": 28,
+    "Perlis": 18,
+    "Pulau Pinang": 44,
+    "Sabah": 30,
+    "Sarawak": 30,
+    "Selangor": 23,
+    "Terengganu": 16
+  },
+  "corrections": [
+    {
+      "id": 158,
+      "place_name": "Han Chin Pet Soo",
+      "before": {
+        "status": "active"
+      },
+      "after": {
+        "status": "inactive"
+      },
+      "source_urls": [],
+      "reason": "Duplicate of id 112 Han Chin Pet Soo Museum at 18 Jalan Bijeh Timah; keep one active visitor site."
+    },
+    {
+      "id": 157,
+      "place_name": "Ipoh Old Town",
+      "before": {
+        "status": "active"
+      },
+      "after": {
+        "status": "inactive"
+      },
+      "source_urls": [],
+      "reason": "Duplicate coverage of id 107 Ipoh Old Town Heritage Trail; generic old-town record has no separate visitor site."
+    },
+    {
+      "id": 415,
+      "place_name": "Muzium Sultan Abu Bakar Pekan",
+      "before": {
+        "status": "active"
+      },
+      "after": {
+        "status": "inactive"
+      },
+      "source_urls": [],
+      "reason": "Duplicate of id 411 Muzium Sultan Abu Bakar in Pekan."
+    },
+    {
+      "id": 413,
+      "place_name": "Air Terjun Sungai Pandan",
+      "before": {
+        "status": "active"
+      },
+      "after": {
+        "status": "inactive"
+      },
+      "source_urls": [],
+      "reason": "Malay-name duplicate of id 184 Sungai Pandan Waterfall."
+    },
+    {
+      "id": 444,
+      "place_name": "Taman Tema Animasi MAPS Ipoh",
+      "before": {
+        "status": "active"
+      },
+      "after": {
+        "status": "inactive"
+      },
+      "source_urls": [
+        "https://igbbhd.com/news/2025/myreserve_18112025_igbb.pdf"
+      ],
+      "reason": "MAPS closed permanently; purchaser official-hosted report confirms former theme-park site."
+    },
+    {
+      "id": 388,
+      "place_name": "Pusat Sains Negara Cawangan Utara",
+      "before": {
+        "destination": "Selangor",
+        "address": "Bukit Kiara, Selangor",
+        "address_ms": "Bukit Kiara, Selangor",
+        "operating_hours": "Check official operator website",
+        "operating_hours_ms": "Semak laman web pengendali rasmi",
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "destination": "Kedah",
+        "address": "Jalan Gunung Keriang, 06570 Alor Setar, Kedah",
+        "address_ms": "Jalan Gunung Keriang, 06570 Alor Setar, Kedah",
+        "operating_hours": "Sat-Thu 08:30-16:30; Friday closed",
+        "operating_hours_ms": "Sabtu-Khamis 08:30-16:30; Jumaat tutup",
+        "entrance_fee": "Main gallery: adult 13-55 RM2; child 7-12 RM1; under 7/senior 56+/OKU free; themed exhibition extra",
+        "entrance_fee_ms": "Galeri utama: dewasa 13-55 RM2; kanak-kanak 7-12 RM1; bawah 7/warga emas 56+/OKU percuma; pameran bertema berasingan"
+      },
+      "source_urls": [
+        "https://en.psn.gov.my/",
+        "https://www.psn.gov.my/wp-content/uploads/2024/01/Iklan-_Kenyataan-Tender-Pembangunan-Taman-Pendidikan-Sains-Oryza.Final-2.pdf"
+      ],
+      "reason": "Northern branch belongs to Kedah, not Bukit Kiara/Selangor. Use operator visitor timetable and gallery-specific rate."
+    },
+    {
+      "id": 392,
+      "place_name": "Taman Persahabatan China-Malaysia",
+      "before": {
+        "destination": "Selangor",
+        "address": "Kuala Lumpur-Selangor, Selangor",
+        "address_ms": "Kuala Lumpur-Selangor, Selangor"
+      },
+      "after": {
+        "destination": "Kuala Lumpur",
+        "address": "Anjung Floria, Presint 4, Putrajaya",
+        "address_ms": "Anjung Floria, Presint 4, Putrajaya"
+      },
+      "source_urls": [
+        "https://tourism.ppj.gov.my/destination/detail/18"
+      ],
+      "reason": "Correct Putrajaya location and follow user-requested KL/Putrajaya combined destination."
+    },
+    {
+      "id": 105,
+      "place_name": "Time Tunnel Museum",
+      "before": {
+        "status": "active"
+      },
+      "after": {
+        "status": "inactive"
+      },
+      "source_urls": [
+        "https://www.cameron.com.my/galleria-time-tunnel.html"
+      ],
+      "reason": "Tourism listing explicitly reports permanent closure; retain historic row for itinerary references."
+    },
+    {
+      "id": 151,
+      "place_name": "Cameron Highlands Bee Farm",
+      "before": {
+        "status": "active"
+      },
+      "after": {
+        "status": "inactive"
+      },
+      "source_urls": [],
+      "reason": "Generic Cameron Highlands Bee Farm has no identifiable operator or visitor address beyond Brinchang; exclude ambiguous site under user instruction. Add separately researched named farms instead."
+    },
+    {
+      "id": 103,
+      "place_name": "Big Red Strawberry Farm",
+      "before": {
+        "category": "Food",
+        "category_ms": "Makanan & Pertanian",
+        "operating_hours": "8:30 AM - 6:00 PM",
+        "operating_hours_ms": "8:30 PG - 6:00 PTG",
+        "entrance_fee": "Free",
+        "entrance_fee_ms": "Percuma"
+      },
+      "after": {
+        "category": "Nature",
+        "category_ms": "Alam Semula Jadi",
+        "operating_hours": "Daily 09:00-18:00",
+        "operating_hours_ms": "Setiap hari 09:00-18:00",
+        "entrance_fee": "Free entry; strawberry picking extra",
+        "entrance_fee_ms": "Masuk percuma; memetik strawberi berasingan"
+      },
+      "source_urls": [
+        "https://www.malaysia.travel/storage/files/pdf/2024-list-of-agroparks.pdf"
+      ],
+      "reason": "Strawberry farm is an attraction, incorrectly categorized as Food; do not insert a duplicate. Official tourism directory supplies hours and admission."
+    },
+    {
+      "id": 698,
+      "place_name": "Rimba Herba Perlis",
+      "before": {
+        "address": "Kilometer 2, Jalan Kaki Bukit, 01000 Kangar, Perlis",
+        "address_ms": "Kilometer 2, Jalan Kaki Bukit, 01000 Kangar, Perlis",
+        "operating_hours": "09:00-18:00; closed Wednesday except school/public holidays",
+        "operating_hours_ms": "09:00-18:00; tutup hari Rabu kecuali cuti sekolah/umum"
+      },
+      "after": {
+        "address": "Rimba Herba Perlis, Hutan Simpan Bukit Bintang, Sungai Batu Pahat, Kangar, Perlis",
+        "address_ms": "Rimba Herba Perlis, Hutan Simpan Bukit Bintang, Sungai Batu Pahat, Kangar, Perlis",
+        "operating_hours": "09:00-18:00; Wed closed except public and school holidays",
+        "operating_hours_ms": "09:00-18:00; Rabu tutup kecuali cuti umum dan sekolah"
+      },
+      "source_urls": [
+        "https://forestry.perlis.gov.my/eko-pelancongan/rimba-herba-perlis",
+        "https://tourism.perlis.gov.my/umpama-muzim-hidup-pamer-lebih-1000-tumbuhan-ubatan-di-rimba-herba-perlis/"
+      ],
+      "reason": "Replace forestry headquarters address with the actual visitor site; retain the operator's Wednesday closure."
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "place_name": "Taman Eko Rimba Batu Hampar",
+      "destination": "Kedah",
+      "reason": "Official park page says closed due to flood damage.",
+      "source_url": "https://www.forestry.gov.my/en/kedah/taman-eko-rimba-batu-hampar"
+    }
+  ],
+  "imports": [
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 701,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 741,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "/home/wanqing/developments/itinerary_system/database/travel.db.backup-import-20261026-114157",
+      "plan_counts": {
+        "insert_place": 40
+      }
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 741,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 756,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "/home/wanqing/developments/itinerary_system/database/travel.db.backup-import-20261026-152420",
+      "plan_counts": {
+        "skip": 41,
+        "insert_place": 15
+      }
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 756,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 771,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "/home/wanqing/developments/itinerary_system/database/travel.db.backup-import-20261026-153826",
+      "plan_counts": {
+        "skip": 56,
+        "insert_place": 15
+      }
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 771,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 780,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "/home/wanqing/developments/itinerary_system/database/travel.db.backup-import-20261026-155115",
+      "plan_counts": {
+        "skip": 71,
+        "insert_place": 9
+      }
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 780,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 785,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "/home/wanqing/developments/itinerary_system/database/travel.db.backup-import-20261026-155527",
+      "plan_counts": {
+        "skip": 80,
+        "insert_place": 5
+      }
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 785,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 791,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "/home/wanqing/developments/itinerary_system/database/travel.db.backup-import-20261026-155816",
+      "plan_counts": {
+        "skip": 85,
+        "insert_place": 6
+      }
+    }
+  ],
+  "correction_runs": [
+    {
+      "backup": "/home/wanqing/developments/itinerary_system/database/travel.db.backup-corrections-20261026114157131341",
+      "ids": [
+        158,
+        157,
+        415,
+        413,
+        444,
+        388,
+        392
+      ]
+    },
+    {
+      "backup": "/home/wanqing/developments/itinerary_system/database/travel.db.backup-corrections-20261026152420410785",
+      "ids": [
+        105,
+        151
+      ]
+    },
+    {
+      "backup": "/home/wanqing/developments/itinerary_system/database/travel.db.backup-corrections-20261026153826171155",
+      "ids": [
+        103
+      ]
+    },
+    {
+      "backup": "/home/wanqing/developments/itinerary_system/database/travel.db.backup-corrections-20261026155527294723",
+      "ids": [
+        698
+      ]
+    }
+  ],
+  "current_counts": {
+    "Cameron Highlands": 28,
+    "Genting Highlands": 15,
+    "Ipoh": 21,
+    "Johor": 30,
+    "Kedah": 30,
+    "Kelantan": 19,
+    "Kuala Lumpur": 34,
+    "Langkawi": 24,
+    "Melaka": 30,
+    "Negeri Sembilan": 29,
+    "Pahang": 30,
+    "Perak": 30,
+    "Perlis": 20,
+    "Pulau Pinang": 44,
+    "Sabah": 30,
+    "Sarawak": 30,
+    "Selangor": 30,
+    "Terengganu": 24
+  }
+}

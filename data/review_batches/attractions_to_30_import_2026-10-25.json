@@ -1,0 +1,199 @@
+{
+  "import_history": [
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 621,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 656,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "database/travel.db.backup-import-20261025-123408",
+      "import_summary": {
+        "insert_place": 35
+      },
+      "source_batch": "data/import_batches/attractions_to_30_verified_2026-10-25.json"
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 656,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 667,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "database/travel.db.backup-import-20261025-200432",
+      "plan_counts": {
+        "skip": 35,
+        "insert_place": 11
+      }
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 667,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 681,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "database/travel.db.backup-import-20261025-201052",
+      "plan_counts": {
+        "skip": 46,
+        "insert_place": 14
+      }
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 681,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 687,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "database/travel.db.backup-import-20261025-201509",
+      "plan_counts": {
+        "skip": 60,
+        "insert_place": 6
+      }
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 687,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 695,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "database/travel.db.backup-import-20261026-110536",
+      "plan_counts": {
+        "skip": 66,
+        "insert_place": 8
+      },
+      "new_places": [
+        "G2G Animal Garden",
+        "Chocolate Museum Kota Damansara",
+        "Sultan Abdul Aziz Royal Gallery",
+        "Zoo Negara Malaysia",
+        "Perkampungan Budaya Mah Meri",
+        "Wet World Shah Alam",
+        "Bangi Wonderland",
+        "Paya Indah Wetlands"
+      ]
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 695,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 696,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "database/travel.db.backup-import-20261026-110625",
+      "plan_counts": {
+        "skip": 74,
+        "insert_place": 1
+      },
+      "new_places": [
+        "Taman Eko-Rimba Bukit Ayer"
+      ]
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 696,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 699,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "database/travel.db.backup-import-20261026-112250",
+      "plan_counts": {
+        "skip": 75,
+        "insert_place": 3
+      },
+      "new_places": [
+        "Taman Eko-Rimba Bukit Kubu",
+        "Rimba Herba Perlis",
+        "Superfruits Valley"
+      ]
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 699,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 700,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "database/travel.db.backup-import-20261026-112343",
+      "plan_counts": {
+        "skip": 78,
+        "insert_place": 1
+      },
+      "new_places": [
+        "Taman Eko Rimba Sekayu"
+      ]
+    },
+    {
+      "mode": "apply",
+      "errors": [],
+      "counts_before": {
+        "tourism_places": 700,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "counts_after": {
+        "tourism_places": 701,
+        "accommodations": 63,
+        "restaurant_dietary_evidence": 0
+      },
+      "backup": "database/travel.db.backup-import-20261026-112459",
+      "plan_counts": {
+        "skip": 79,
+        "insert_place": 1
+      },
+      "new_places": [
+        "Kenyir Elephant Conservation Village (KECV)"
+      ]
+    }
+  ]
+}

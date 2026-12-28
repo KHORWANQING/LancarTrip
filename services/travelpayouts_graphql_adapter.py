@@ -81,7 +81,8 @@ def build_prices_one_way_query(
                       Will be converted to YYYY-MM-DD (day 01) as per official API
         depart_months: Single month string in YYYY-MM format (same as depart_month)
         depart_dates: Departure date or dates in YYYY-MM-DD format. When supplied,
-                      this takes precedence over depart_month/depart_months.
+                      this takes precedence over depart_month/depart_months and
+                      uses the API's exact-date filter.
         limit: Number of results to return
         offset: Pagination offset
         sort_by: Sort field for enum value (e.g., "price" for VALUE_PRICE)
@@ -93,7 +94,8 @@ def build_prices_one_way_query(
         GraphQL query string for prices_one_way using official API format
     """
     # Build params object with origin, destination, and exactly one date filter.
-    # The official GraphQL example uses depart_months with a YYYY-MM-DD value.
+    # Exact-date searches must use depart_dates; depart_months returns nearby
+    # dates which are later rejected by our strict date check.
     params_lines = [
         f'      origin: "{origin}"',
         f'      destination: "{destination}"',
@@ -103,9 +105,9 @@ def build_prices_one_way_query(
         dates = [depart_dates] if isinstance(depart_dates, str) else list(depart_dates)
         dates_value = ", ".join(json.dumps(str(value)) for value in dates)
         if len(dates) == 1:
-            params_lines.append(f"      depart_months: {dates_value}")
+            params_lines.append(f"      depart_dates: {dates_value}")
         else:
-            params_lines.append(f"      depart_months: [{dates_value}]")
+            params_lines.append(f"      depart_dates: [{dates_value}]")
     else:
         month_values = depart_month if depart_month is not None else depart_months
         if month_values:

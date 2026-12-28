@@ -5,6 +5,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from services.schedule_service import build_timed_schedule, opening_window, visit_duration, schedule_map_points
+from services.itinerary_service import schedule_operating_hours
 
 
 def detail(name="Museum", slot="Morning", duration="2 hours", hours="9 AM-5 PM", day=1, lat=5.4, lng=100.3):
@@ -44,6 +45,13 @@ def test_waits_for_opening_and_includes_complete_visit():
     assert entry["schedule_conflict"]
 
 
+def test_tour_schedule_attraction_uses_full_day_only_for_recommendation():
+    place = NS(operating_hours_ms="Mengikut jadual lawatan", operating_hours="By Tour Schedule")
+    assert schedule_operating_hours(place) == "Buka 24 jam"
+    fixed = NS(operating_hours_ms="Dengan tempahan / aktiviti berpandu", operating_hours="By Appointment")
+    assert schedule_operating_hours(fixed) == "Dengan tempahan / aktiviti berpandu"
+
+
 def test_meals_and_travel_push_following_stops_and_reset_each_day():
     meal = dict(name="Lunch", address="Penang", sort_time=750, time="Lunch",
                 latitude=5.5, longitude=100.4, operating_hours="Open 24 hours")
@@ -55,16 +63,47 @@ def test_meals_and_travel_push_following_stops_and_reset_each_day():
     assert schedule[2][0]["travel_minutes"] == 0
     assert schedule[2][0]["start_minutes"] == 600
     assert schedule[2][0]["travel_date"] == "2026-10-27"
-    assert [p["name"] for p in schedule_map_points(schedule)] == ["Museum", "Lunch", "Museum", "Museum"]
+    map_points = schedule_map_points(schedule)
+    assert [p["name"] for p in map_points] == ["Museum", "Museum", "Museum"]
+    assert [(p["day"], p["sequence"]) for p in map_points] == [(1, 1), (1, 2), (2, 1)]
     assert meal["sort_time"] == 750
+
+
+def test_timed_schedule_marks_food_on_an_unlisted_weekday_closed():
+    meal = dict(
+        name="Weekday-only Restaurant",
+        address="Penang",
+        sort_time=750,
+        time="Lunch",
+        latitude=5.5,
+        longitude=100.4,
+        operating_hours="Monday-Friday 9:00 AM-5:00 PM",
+        operating_hours_ms="Isnin-Jumaat 9:00 PG-5:00 PTG",
+    )
+
+    entry = build_timed_schedule(
+        item(departure="2026-10-31"),
+        {1: {"meals": [meal]}},
+    )[1][0]
+
+    assert entry["opening_hours_check"]["status"] == "conflict"
+    assert "tutup pada tarikh" in entry["schedule_warnings"][0]
 
 
 def test_weekly_closure_requires_date_and_unknown_hours_stay_unknown():
     assert opening_window("9 AM-5 PM; closed Monday", date(2026, 10, 26))[1] == "closed"
-    assert opening_window("9 AM-5 PM; tutup Isnin", date(2026, 10, 27))[0] == (540, 1020)
+    assert opening_window("9 AM-5 PM; tutup Isnin", date(2026, 10, 27))[0] == [(540, 1020)]
     assert opening_window("9 AM-5 PM; closed Monday")[1] == "unknown"
-    for hours in ("Approx. 9 AM-5 PM", "Mon-Fri 9 AM-5 PM", "9 AM-12 PM / 2 PM-5 PM", "8 PM-2 AM"):
+    for hours in ("Approx. 9 AM-5 PM", "9 AM-12 PM / 2 PM-5 PM"):
         assert opening_window(hours, date(2026, 10, 26))[1] == "unknown"
+    assert opening_window("Mon-Fri 9 AM-5 PM", date(2026, 10, 26))[1] == "known"
+    assert opening_window("Mon-Fri 9 AM-5 PM", date(2026, 10, 31))[1] == "unknown"
+    assert opening_window(
+        "Mon-Fri 9 AM-5 PM",
+        date(2026, 10, 31),
+        unlisted_days_closed=True,
+    )[1] == "closed"
+    assert opening_window("8 PM-2 AM", date(2026, 10, 26))[1] == "known"
     entry = build_timed_schedule(item(detail(hours="9 AM-5 PM; closed Monday")))[1][0]
     assert entry["schedule_conflict"]
     assert "tutup pada tarikh" in entry["schedule_warnings"][0]

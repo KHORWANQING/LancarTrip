@@ -5,6 +5,7 @@ import re
 from datetime import date, datetime, timedelta
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from services.place_style_service import STYLE_ALIASES
 
 from services.query_service import (
     available_destinations,
@@ -12,22 +13,13 @@ from services.query_service import (
     extract_duration,
     parse_travel_query,
 )
+from services.itinerary_service import get_airport_code
 
 
 logger = logging.getLogger(__name__)
 DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
 DEFAULT_OPENROUTER_MODEL = "openrouter/free"
-TRAVEL_STYLES = {
-    "santai": "Santai",
-    "budaya": "Budaya",
-    "makanan": "Makanan",
-    "alam": "Alam Semula Jadi",
-    "pengembaraan": "Pengembaraan",
-    "keluarga": "Keluarga",
-    "membeli-belah": "Membeli-belah",
-    "jalan bandar": "Jalan Bandar",
-    "taman tema & hiburan": "Taman Tema & Hiburan",
-}
+TRAVEL_STYLES = STYLE_ALIASES
 STYLE_CATEGORIES = {
     "Santai": ["Nature"],
     "Budaya": ["Heritage", "Museum"],
@@ -86,7 +78,7 @@ def _openrouter_payload(conversation_text, language):
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
             "HTTP-Referer": "http://127.0.0.1:5001",
-            "X-Title": "LancaTrip",
+            "X-Title": "LancarTrip",
         },
         method="POST",
     )
@@ -169,13 +161,13 @@ def _normalize_dietary_preferences(data):
 
 def _system_prompt(language):
     return f"""
-You are LancaTrip's travel requirements assistant. Reply only in {_language_name(language)}.
+You are LancarTrip's travel requirements assistant. Reply only in {_language_name(language)}.
 Your only job is to collect exactly these fields: destination, duration, and travel_styles.
 Never ask about budget, prices, hotels, flights, dates, passenger count, or payment.
 Ask one short, friendly question at a time. If the user provides multiple fields in one
 message, keep them and ask only for missing fields. Supported travel styles are relaxed,
-Santai, Budaya, Makanan, Alam Semula Jadi, Pengembaraan, Keluarga, Membeli-belah,
-Jalan Bandar, and Taman Tema & Hiburan.
+Santai, Budaya, Alam Semula Jadi, Pengembaraan, Keluarga, Membeli-belah,
+Jalan Bandar.
 When travel_styles are missing, ask only for the user's preferred travel style without
 listing examples or putting options in parentheses; the interface provides the selectable
 options.
@@ -274,13 +266,25 @@ def _is_departure_candidate(message, destination=None):
     candidate = (message or "").strip()
     if len(candidate) < 2 or not any(character.isalpha() for character in candidate):
         return False
-    if destination and candidate.casefold() == destination.casefold():
+    if destination and _same_destination(candidate, destination):
         return False
     if extract_duration(candidate) or re.fullmatch(r"\d{4}-\d{2}-\d{2}", candidate):
         return False
     if any(candidate.casefold() == style.casefold() for style in TRAVEL_STYLES.values()):
         return False
     return True
+
+
+def _same_destination(first, second):
+    """Compare city names while accounting for the known destination aliases."""
+    first_name = " ".join(str(first or "").casefold().split())
+    second_name = " ".join(str(second or "").casefold().split())
+    if not first_name or not second_name:
+        return False
+    if first_name == second_name:
+        return True
+    canonical_first = extract_destination(first_name, destinations=[second])
+    return bool(canonical_first and canonical_first.casefold() == second_name)
 
 
 def _local_dialog_fields(conversation):
@@ -437,6 +441,10 @@ def friendly_error(code, language):
             "en": "Please complete your destination, duration and travel style.",
             "ms": "Sila lengkapkan destinasi, tempoh perjalanan dan gaya perjalanan anda.",
         },
+        "same_origin_destination": {
+            "en": "The departure city must be different from the destination. Please enter your starting city.",
+            "ms": "Bandar bertolak mesti berbeza daripada destinasi. Sila masukkan bandar asal anda.",
+        },
     }
     return messages.get(code, messages["provider_error"]).get(language, messages["provider_error"]["en"])
 
@@ -466,9 +474,14 @@ def validate_selection(data):
         or re.fullmatch(r"\d{4}-\d{2}-\d{2}", departure)
     ):
         raise AIDialogError("invalid_requirements")
+    if get_airport_code(departure, None) is None:
+        raise AIDialogError("invalid_requirements")
     destination = destination.strip()
+    destination = extract_destination(destination) or destination
     if destination not in available_destinations() and destination != "Ipoh":
         raise AIDialogError("invalid_requirements")
+    if _same_destination(departure, destination):
+        raise AIDialogError("same_origin_destination")
     try:
         duration = int(duration)
     except (TypeError, ValueError) as error:

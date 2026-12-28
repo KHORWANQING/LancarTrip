@@ -24,9 +24,6 @@
               </div>
               <div class="place-meta">
                 <span>{{ meal.price_range }}</span>
-                {% if meal.dietary_match_label %}
-                  <span class="dietary-note">{{ meal.dietary_match_label }}</span>
-                {% endif %}
                 <span>{{ meal.operating_hours_ms if session.get('language') == 'ms' else meal.operating_hours }}</span>
                 {% if meal.review_url %}<a class="food-review-link" target="_blank" rel="noopener" href="{{ meal.review_url }}">Google Reviews</a>{% endif %}
               </div>
@@ -36,7 +33,7 @@
           {% set detail = entry.detail %}
           <article class="timeline-item">
             <div class="time-pill{% if not show_time %} time-pill-empty{% endif %}">{{ time_label }}</div>
-            <div class="place-card">
+              <div class="place-card">
               <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
                 <h2><a href="{{ url_for('user.place_details', place_id=detail.place.id) }}">{{ detail.place.place_name_ms if session.get('language') == 'ms' and detail.place.place_name_ms else detail.place.place_name }}</a></h2>
                 <span class="category-badge">{{ detail.place.category_ms if session.get('language') == 'ms' and detail.place.category_ms else detail.place.category }}</span>

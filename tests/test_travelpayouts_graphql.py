@@ -125,8 +125,8 @@ class TestPricesOneWayQueryBuilder:
             depart_dates=["2026-09-18"],
         )
 
-        assert 'depart_months: "2026-09-18"' in query
-        assert "depart_dates" not in query
+        assert 'depart_dates: "2026-09-18"' in query
+        assert "depart_months" not in query
 
 
 class TestTravelpayoutsGraphQLRequests:

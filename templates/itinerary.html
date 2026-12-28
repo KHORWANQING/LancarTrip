@@ -6,12 +6,7 @@
   <div>
     <span class="eyebrow">Pelan perjalanan</span>
     <h1>{{ itinerary.destination }} · Itinerari</h1>
-    <p>{{ itinerary.duration }} hari · dijana pada {{ itinerary.generated_date.strftime("%Y-%m-%d") }}{% if flight_details.get('departure_date') %} · Tarikh perjalanan: {{ flight_details.get('departure_date') }}{% if flight_details.get('return_date') %} – {{ flight_details.get('return_date') }}{% endif %}{% endif %} · Bajet perjalanan: {{ flight_details.get('trip_budget', 'Belum dinyatakan') }}</p>
-  </div>
-  <div class="d-flex gap-2">
-    <form method="post" action="{{ url_for('user.regenerate_itinerary', itinerary_id=itinerary.id) }}">
-      <button class="btn btn-outline-primary" type="submit">Jana semula</button>
-    </form>
+    <p>{{ itinerary.duration }} hari · dijana pada {{ itinerary.generated_date.strftime("%Y-%m-%d") }}{% if flight_details.get('departure_date') %} · Tarikh perjalanan: {{ flight_details.get('departure_date') }}{% if flight_details.get('return_date') %} – {{ flight_details.get('return_date') }}{% endif %}{% endif %}</p>
   </div>
 </div>
 
@@ -25,8 +20,8 @@
       <p id="route-map-status" class="small text-muted mb-0">Menyediakan semua hari perjalanan...</p>
     </div>
     <div class="route-animation-controls">
-      <button class="btn btn-primary btn-sm" id="route-play" type="button">Mainkan laluan</button>
-      <button class="btn btn-outline-secondary btn-sm" id="route-reset" type="button">Tetapkan semula</button>
+      <button class="btn btn-primary btn-sm" id="route-play" type="button"><i class="bi bi-play-fill me-1" aria-hidden="true"></i>Mainkan laluan</button>
+      <button class="btn btn-outline-secondary btn-sm" id="route-reset" type="button"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Tetapkan semula</button>
     </div>
   </div>
   <div id="route-map" class="route-map" aria-label="Peta animasi itinerari"></div>
@@ -51,24 +46,23 @@
   <div class="small mt-2">
     <strong>Perincian kos</strong><br>
     {% if cost_breakdown.transport_cost > 0 %}{{ flight_details.get('selected_transport_icon', '') }} {{ flight_details.get('selected_transport_mode_ms') or 'Pengangkutan' }}: RM {{ "%.2f"|format(cost_breakdown.transport_cost) }}<br>{% endif %}
-    Tiket tarikan disahkan: RM {{ "%.2f"|format(cost_breakdown.attraction_cost) }}<br>
+    Tiket tarikan: RM {{ "%.2f"|format(cost_breakdown.attraction_cost) }}<br>
     {% if cost_breakdown.unknown_attraction_count %}Tidak termasuk {{ cost_breakdown.unknown_attraction_count }} tiket yang belum disahkan.<br>{% endif %}
-    Penginapan: {{ cost_breakdown.accommodation_status }}
+    Penginapan: RM {{ "%.2f"|format(cost_breakdown.accommodation_cost) }} ({{ cost_breakdown.accommodation_status }})
   </div>
 </div>
 
 {% if not final %}
   <section class="content-panel mt-4 no-print">
-    <p class="mb-3">Jana semula sehingga anda berpuas hati, kemudian sahkan itinerari anda di bawah.</p>
     <form method="post" action="{{ url_for('user.confirm_itinerary', itinerary_id=itinerary.id) }}">
-      <button class="btn btn-primary" type="submit">Sahkan itinerari</button>
+      <button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Sahkan itinerari</button>
     </form>
   </section>
 {% else %}
   <section class="content-panel mt-4 no-print">
     <div class="d-flex flex-wrap gap-2 align-items-center">
       <strong>Itinerari disahkan</strong>
-      <button class="btn btn-primary" type="button" onclick="window.print()">Cetak</button>
+      <button class="btn btn-primary" type="button" onclick="window.print()"><i class="bi bi-printer me-1" aria-hidden="true"></i>Cetak</button>
     </div>
   </section>
 
@@ -76,8 +70,5 @@
 <a class="btn btn-link ps-0 no-print" href="{{ url_for('user.ai_dialog') }}">Kemas kini keperluan perjalanan</a>
 {% endblock %}
 {% block extra_scripts %}
-<script src="{{ url_for('static', filename='js/route_animation.js', v='3') }}"></script>
-{% if google_maps_api_key %}
-<script async defer src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_api_key|urlencode }}&language=ms&region=MY&callback=initRouteMap&v=weekly"></script>
-{% endif %}
+<script src="{{ url_for('static', filename='js/route_animation.js', v='10') }}"></script>
 {% endblock %}

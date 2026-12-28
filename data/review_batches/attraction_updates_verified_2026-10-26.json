@@ -1,0 +1,182 @@
+{
+  "updated_at": "2026-10-26",
+  "database_backup": "database/travel.db.backup-kelantan-museum-update-20261026",
+  "source_scope": "Official operator/government visitor information; no on-site verification.",
+  "updates": [
+    {
+      "id": 228,
+      "place_name": "Gua Kelam",
+      "source_urls": [
+        "https://forestry.perlis.gov.my/eko-pelancongan/gua-kelam"
+      ],
+      "before": {
+        "address": "Kaki Bukit, Perlis",
+        "operating_hours": "Check official operator website",
+        "operating_hours_ms": "Semak laman web pengendali rasmi",
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "address": "Kompleks Ekopelancongan Gua Kelam, 02200 Kaki Bukit, Perlis",
+        "operating_hours": "09:00-18:00; closed Wednesday except school/public holidays",
+        "operating_hours_ms": "09:00-18:00; tutup hari Rabu kecuali cuti sekolah/umum",
+        "entrance_fee": "Malaysian: adult RM2; child under 12 RM1; OKU free. Optional cave exploration, gallery, VR and mirror house charged separately.",
+        "entrance_fee_ms": "Warganegara: dewasa RM2; kanak-kanak bawah 12 RM1; OKU percuma. Aktiviti eksplorasi gua, galeri, VR dan rumah cermin dikenakan bayaran berasingan."
+      }
+    },
+    {
+      "id": 362,
+      "place_name": "Taman Negeri Perlis",
+      "source_urls": [
+        "https://forestry.perlis.gov.my/eko-pelancongan/taman-negeri-perlis",
+        "https://www.forestry.gov.my/index.php/my/semenanjung-malaysia/taman-negeri-perlis"
+      ],
+      "before": {
+        "address": "Wang Kelian, Perlis",
+        "operating_hours": "Check official operator website",
+        "operating_hours_ms": "Semak laman web pengendali rasmi",
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "address": "Kompleks Ekopelancongan Taman Negeri Perlis, Wang Kelian, 02200 Kaki Bukit, Perlis",
+        "operating_hours": "09:00-18:00 daily",
+        "operating_hours_ms": "09:00-18:00 setiap hari",
+        "entrance_fee": "Malaysian: adult RM2; child 6-17 RM1; under 6/OKU free. Camping and accommodation charged separately.",
+        "entrance_fee_ms": "Warganegara: dewasa RM2; kanak-kanak 6-17 RM1; bawah 6 tahun/OKU percuma. Perkhemahan dan penginapan dikenakan bayaran berasingan."
+      }
+    },
+    {
+      "id": 366,
+      "place_name": "Muzium Kota Kayang",
+      "source_urls": [
+        "https://www.jmm.gov.my/ms/content/muzium-kota-kayang-0"
+      ],
+      "before": {
+        "address": "Kuala Perlis, Perlis",
+        "operating_hours": "Check official operator website",
+        "operating_hours_ms": "Semak laman web pengendali rasmi",
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "address": "Al-Marhum Kayang, Kuala Perlis, 02000 Perlis",
+        "operating_hours": "09:00-17:00 daily; closed first and second Hari Raya Aidilfitri and first Hari Raya Aidiladha",
+        "operating_hours_ms": "09:00-17:00 setiap hari; tutup pada Hari Raya Aidilfitri pertama dan kedua serta Hari Raya Aidiladha pertama",
+        "entrance_fee": "Free",
+        "entrance_fee_ms": "Percuma"
+      }
+    },
+    {
+      "id": 370,
+      "place_name": "Istana Jahar",
+      "source_urls": [
+        "https://muzium.kelantan.gov.my/index.php?catid=35&id=267%3Aistana-jahar-2&view=article",
+        "https://tourism.kelantan.my/index.php/pelancongan/tempat-bersejarah/muzium/istana-jahar"
+      ],
+      "before": {
+        "address": "Kota Bharu, Kelantan",
+        "operating_hours": "Check official operator website",
+        "operating_hours_ms": "Semak laman web pengendali rasmi",
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "address": "Istana Jahar, Jalan Sultan, 15000 Kota Bharu, Kelantan",
+        "operating_hours": "Sat-Thu 08:30-16:45; closed Friday",
+        "operating_hours_ms": "Sabtu-Khamis 08:30-16:45; tutup Jumaat",
+        "entrance_fee": "Malaysian: adult RM2; child RM1",
+        "entrance_fee_ms": "Warganegara: dewasa RM2; kanak-kanak RM1"
+      }
+    },
+    {
+      "id": 223,
+      "place_name": "Islamic Civilization Park",
+      "source_urls": [
+        "https://www.tti.com.my/monument-park-admission/",
+        "https://www.tti.com.my/"
+      ],
+      "before": {
+        "address": "Kuala Terengganu, Terengganu",
+        "operating_hours": "Check official operator website",
+        "operating_hours_ms": "Semak laman web pengendali rasmi",
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "address": "Pulau Wan Man, Losong Panglima Perang, 21000 Kuala Terengganu, Terengganu",
+        "operating_hours": "Mon/Wed-Thu 10:00-18:00; Fri/Sat/Sun and school/public holidays 09:00-18:30; Fri break 11:30-14:30; Tue closed",
+        "operating_hours_ms": "Isnin/Rabu-Khamis 10:00-18:00; Jumaat/Sabtu/Ahad dan cuti sekolah/umum 09:00-18:30; rehat Jumaat 11:30-14:30; tutup Selasa",
+        "entrance_fee": "Monument Park: adult RM24; child 7-12/senior 60+ RM19; child 6 and below free with parent. River cruise/packages priced separately.",
+        "entrance_fee_ms": "Taman Monumen: dewasa RM24; kanak-kanak 7-12/warga emas 60+ RM19; kanak-kanak 6 tahun ke bawah percuma bersama ibu bapa. Pelayaran sungai/pakej berbayar berasingan."
+      }
+    },
+    {
+      "id": 398,
+      "place_name": "Santuari Kelah",
+      "source_urls": [
+        "https://tourism.ketengah.gov.my/tasik-kenyir/santuari-kelah/show"
+      ],
+      "before": {
+        "address": "Kuala Berang, Terengganu",
+        "operating_hours": "Check official operator website",
+        "operating_hours_ms": "Semak laman web pengendali rasmi",
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "address": "Santuari Kelah, Tasik Kenyir, Hulu Terengganu, Terengganu (boat access from Pengkalan Gawi Jetty)",
+        "operating_hours": "09:00-15:00 daily; closed first day of Hari Raya Aidilfitri/Aidiladha and during monsoon season (November-February)",
+        "operating_hours_ms": "09:00-15:00 setiap hari; tutup pada Hari Raya Aidilfitri/Aidiladha pertama dan musim tengkujuh (November-Februari)",
+        "entrance_fee": "Published visitor price range RM13-RM55; boat/ferry access should be booked separately.",
+        "entrance_fee_ms": "Julat harga pelawat yang diterbitkan RM13-RM55; akses bot/feri perlu ditempah berasingan."
+      }
+    },
+    {
+      "id": 225,
+      "place_name": "Kota Bharu State Museum",
+      "source_urls": [
+        "https://muzium.kelantan.gov.my/index.php/muzium-negeri",
+        "https://muzium.kelantan.gov.my/index.php/hubungi/alamat-lokasi"
+      ],
+      "before": {
+        "address": "Kota Bharu, Kelantan",
+        "operating_hours": "Check official operator website",
+        "operating_hours_ms": "Semak laman web pengendali rasmi",
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "address": "Muzium Negeri Kelantan, Jalan Hospital, 15000 Kota Bharu, Kelantan",
+        "address_ms": "Muzium Negeri Kelantan, Jalan Hospital, 15000 Kota Bharu, Kelantan",
+        "operating_hours": "Sat-Thu 08:30-16:45; closed Friday and first/second days of Hari Raya Aidilfitri/Aidiladha",
+        "operating_hours_ms": "Sabtu-Khamis 08:30-16:45; tutup Jumaat serta hari pertama/kedua Hari Raya Aidilfitri dan Aidiladha",
+        "entrance_fee": "Malaysian: adult RM2; child RM1",
+        "entrance_fee_ms": "Warganegara: dewasa RM2; kanak-kanak RM1"
+      }
+    },
+    {
+      "id": 369,
+      "place_name": "Muzium Perang Bank Kerapu",
+      "source_urls": [
+        "https://muzium.kelantan.gov.my/index.php/muzium-perang-bank-kerapu",
+        "https://muzium.kelantan.gov.my/index.php/hubungi/alamat-lokasi"
+      ],
+      "before": {
+        "address": "Kota Bharu, Kelantan",
+        "operating_hours": "Check official operator website",
+        "operating_hours_ms": "Semak laman web pengendali rasmi",
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "address": "Muzium Perang (Bank Kerapu), Jalan Pejabat Pos Lama, 15300 Kota Bharu, Kelantan",
+        "address_ms": "Muzium Perang (Bank Kerapu), Jalan Pejabat Pos Lama, 15300 Kota Bharu, Kelantan",
+        "operating_hours": "Sat-Thu 08:30-16:45; closed Friday and first/second days of Hari Raya Aidilfitri/Aidiladha",
+        "operating_hours_ms": "Sabtu-Khamis 08:30-16:45; tutup Jumaat serta hari pertama/kedua Hari Raya Aidilfitri dan Aidiladha",
+        "entrance_fee": "Malaysian: adult RM2; child RM1",
+        "entrance_fee_ms": "Warganegara: dewasa RM2; kanak-kanak RM1"
+      }
+    }
+  ]
+}

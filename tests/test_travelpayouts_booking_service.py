@@ -173,8 +173,8 @@ def test_service_preserves_raw_fields_and_adds_aviasales_url(monkeypatch):
 
     assert "origin: \"KUL\"" in captured["query"]
     assert "destination: \"PEN\"" in captured["query"]
-    assert 'depart_months: "2026-12-09"' in captured["query"]
-    assert "depart_dates" not in captured["query"]
+    assert 'depart_dates: "2026-12-09"' in captured["query"]
+    assert "depart_months" not in captured["query"]
     assert result == [{
         "departure_at": raw_price["departure_at"],
         "value": raw_price["value"],

@@ -1,0 +1,79 @@
+{
+  "verified_at": "2026-10-26",
+  "backup": "database/travel.db.backup-ticket-prices-20261026204843572006",
+  "corrections": [
+    {
+      "id": 119,
+      "place_name": "Islamic Arts Museum Malaysia",
+      "destination": "Kuala Lumpur",
+      "before": {
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "entrance_fee": "Malaysian adult RM20; student RM10; Malaysian senior RM10; children under 6 free",
+        "entrance_fee_ms": "Warganegara dewasa RM20; pelajar RM10; warga emas warganegara RM10; kanak-kanak bawah 6 tahun percuma"
+      },
+      "source_urls": [
+        "https://iamm.org.my/visit-us"
+      ],
+      "verified_at": "2026-10-26",
+      "verification_scope": "Published operator admission information, Malaysian adult budget; no on-site verification."
+    },
+    {
+      "id": 120,
+      "place_name": "Royal Malaysia Police Museum",
+      "destination": "Kuala Lumpur",
+      "before": {
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "entrance_fee": "Free admission",
+        "entrance_fee_ms": "Masuk percuma"
+      },
+      "source_urls": [
+        "https://rmp2u.rmp.gov.my/content/hebahan-jom-berkunjung-dan-pelajari-sejarah-di-muzium-pdrm"
+      ],
+      "verified_at": "2026-10-26",
+      "verification_scope": "Published operator admission information, Malaysian adult budget; no on-site verification."
+    },
+    {
+      "id": 125,
+      "place_name": "Royal Selangor Visitor Centre",
+      "destination": "Kuala Lumpur",
+      "before": {
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "entrance_fee": "Free admission; guided tours complimentary; optional workshops charged separately",
+        "entrance_fee_ms": "Masuk percuma; lawatan berpandu percuma; bengkel pilihan dikenakan bayaran berasingan"
+      },
+      "source_urls": [
+        "https://visitorcentre.royalselangor.com/"
+      ],
+      "verified_at": "2026-10-26",
+      "verification_scope": "Published operator admission information, Malaysian adult budget; no on-site verification."
+    },
+    {
+      "id": 126,
+      "place_name": "National Textile Museum",
+      "destination": "Kuala Lumpur",
+      "before": {
+        "entrance_fee": "Varies; check official operator",
+        "entrance_fee_ms": "Berubah; semak pengendali rasmi"
+      },
+      "after": {
+        "entrance_fee": "Malaysian adult RM2; senior/OKU RM1; Malaysian children 12 and below and secondary students in uniform free",
+        "entrance_fee_ms": "Warganegara dewasa RM2; warga emas/OKU RM1; kanak-kanak warganegara 12 tahun ke bawah dan pelajar sekolah menengah beruniform percuma"
+      },
+      "source_urls": [
+        "https://www.jmm.gov.my/ms/content/muzium-tekstil-negara-0"
+      ],
+      "verified_at": "2026-10-26",
+      "verification_scope": "Published operator admission information, Malaysian adult budget; no on-site verification."
+    }
+  ],
+  "applied": true
+}

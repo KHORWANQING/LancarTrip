@@ -93,12 +93,95 @@ a {
 }
 
 .ai-dialog-shell {
-  max-width: 880px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
-.ai-dialog-header {
+.ai-dialog-intro,
+.ai-dialog-page .ai-dialog-header {
+  display: flex;
   align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.25rem;
+  padding: 1.5rem 1.7rem;
+  border: 1px solid rgba(40, 102, 110, .13);
+  border-radius: 1.2rem;
+  background: linear-gradient(115deg, #edf7f3 0%, #e8f2f7 100%);
+  box-shadow: 0 .75rem 1.8rem rgba(22, 71, 79, .07);
+}
+
+.ai-dialog-intro-copy {
+  max-width: 700px;
+}
+
+.ai-dialog-intro h1 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.08;
+}
+
+.ai-dialog-intro-copy p {
+  max-width: 600px;
+  margin: .75rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.ai-dialog-card-heading {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .1rem .25rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.ai-dialog-avatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 14px;
+  background: #e8f3ef;
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+.ai-dialog-card-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.ai-dialog-card-heading p {
+  margin: .2rem 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.ai-dialog-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-left: auto;
+  padding: .35rem .65rem;
+  border-radius: 999px;
+  background: #edf7f0;
+  color: #38704c;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.ai-dialog-status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #55a66c;
 }
 
 .ai-dialog-progress {
@@ -445,12 +528,12 @@ a {
 .journey-details .detail-section { min-width: 0; }
 
 .detail-section h4 {
-  font-size: 0.76rem;
-  color: var(--muted);
+  font-size: 1.1rem;
+  color: var(--primary-dark);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin: 0 0 0.35rem 0;
-  font-weight: 600;
+  margin: 0 0 0.45rem 0;
+  font-weight: 800;
 }
 
 .detail-value {
@@ -592,10 +675,11 @@ a {
   display: flex;
   flex-direction: column;
   gap: .8rem;
-  min-height: 280px;
+  min-height: 330px;
   max-height: 460px;
   overflow-y: auto;
-  padding: .5rem;
+  padding: 1rem .5rem;
+  background: #fff;
 }
 
 .ai-dialog-message {
@@ -603,6 +687,19 @@ a {
   max-width: 82%;
   padding: .75rem 1rem;
   white-space: pre-wrap;
+  animation: dialog-message-enter .28s ease-out both;
+}
+
+@keyframes dialog-message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .ai-dialog-message.assistant {
@@ -666,6 +763,15 @@ a {
 .ai-dialog-summary dt::after {
   content: ":";
   margin-left: .2rem;
+}
+
+@media (max-width: 768px) {
+  .ai-dialog-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
 }
 
 @media (max-width: 576px) {
@@ -933,6 +1039,7 @@ a {
   min-height: calc(100vh - 74px);
   display: flex;
   align-items: center;
+  justify-content: center;
   padding: clamp(2rem, 8vw, 7rem);
   border-radius: 0;
   overflow: hidden;
@@ -960,9 +1067,32 @@ a {
     url('../images/home-beach.png') center / cover no-repeat;
 }
 
+/* Keep the hero content sharp while softly blurring only the background. */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(13, 38, 48, 0.78), rgba(13, 38, 48, 0.12)),
+    url('../images/home-beach.png') center / cover no-repeat;
+  filter: blur(2px);
+  transform: scale(1.01);
+}
+
 .home-hero-content {
   max-width: 650px;
+  width: 100%;
   color: #fff;
+  text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
 .home-hero .eyebrow {
@@ -981,7 +1111,7 @@ a {
   max-width: 590px;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   line-height: 1.6;
-  margin: 0;
+  margin: 0 auto;
 }
 
 .home-lead-ms {
@@ -991,6 +1121,7 @@ a {
 
 .home-actions {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 2rem;
@@ -998,6 +1129,28 @@ a {
 
 .home-actions .btn-light {
   color: var(--primary-dark);
+}
+
+.home-actions .btn-primary {
+  animation: home-button-bounce 2.4s ease-in-out infinite;
+}
+
+@keyframes home-button-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-actions .btn-primary,
+  .ai-dialog-message {
+    animation: none;
+  }
 }
 
 .btn {
@@ -1120,6 +1273,52 @@ a {
 .confirmation-mark { display: grid; flex: 0 0 3rem; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; color: #fff; background: #5b9d75; font-size: 1.6rem; font-weight: 800; }
 .confirmation-hero h1 { margin: 0; color: #24513a; font-size: clamp(1.8rem, 4vw, 2.7rem); }
 .confirmation-hero p { margin: 0.35rem 0 0; color: #4b6e58; }
+
+.itinerary-cost-card {
+  padding: 1.15rem 1.4rem;
+  color: #263d63;
+  background: linear-gradient(135deg, #eef3ff, #f8faff);
+  border: 1px solid #b9c9eb;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(55, 82, 135, 0.1);
+}
+
+.itinerary-cost-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.itinerary-cost-card h2 {
+  margin: 0;
+  color: #2d4d83;
+  font-size: 1.2rem;
+}
+
+.itinerary-cost-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.itinerary-estimate-badge {
+  padding: 0.2rem 0.55rem;
+  color: #536b96;
+  background: #e2eaff;
+  border: 1px solid #c5d3f2;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.itinerary-cost-total {
+  color: #1f3763;
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
 
 .wide-panel {
   max-width: 920px;
@@ -1309,6 +1508,7 @@ a {
   padding: 1rem;
 }
 
+
 .place-card h2 {
   margin: 0;
   font-size: 1.1rem;
@@ -1472,6 +1672,7 @@ a {
     padding-top: 1rem;
   }
 
+
   .page-hero,
   .content-panel,
   .day-panel,
@@ -1555,6 +1756,12 @@ a {
   color: var(--primary-dark);
   font-size: 1rem;
   margin: 0 0 .75rem;
+}
+
+.booking-group .accommodation-total {
+  color: var(--ink);
+  font-size: 1rem;
+  letter-spacing: .01em;
 }
 
 @media (max-width: 680px) {

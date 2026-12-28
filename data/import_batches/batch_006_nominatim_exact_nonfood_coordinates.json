@@ -1,0 +1,189 @@
+[
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "103",
+    "place_name": "Big Red Strawberry Farm",
+    "destination": "Cameron Highlands",
+    "address": "Brinchang, 39100 Brinchang, Pahang",
+    "latitude": 4.4961774,
+    "longitude": 101.3862799,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/node/1726755061"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "153",
+    "place_name": "Robinson Falls",
+    "destination": "Cameron Highlands",
+    "address": "Tanah Rata, Cameron Highlands",
+    "latitude": 4.4635992,
+    "longitude": 101.3877494,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/node/1446135122"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "755",
+    "place_name": "Taman Agro Al-Mashoor",
+    "destination": "Cameron Highlands",
+    "address": "No. 20, Kampung Taman Sedia, Tanah Rata, Cameron Highlands, Pahang",
+    "latitude": 4.4790995,
+    "longitude": 101.3806056,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/node/4663796689"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "93",
+    "place_name": "Genting SkyWorlds Theme Park",
+    "destination": "Genting Highlands",
+    "address": "Genting Highlands, 69000 Bentong, Pahang",
+    "latitude": 3.4222433,
+    "longitude": 101.7952845,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/relation/16458683"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "96",
+    "place_name": "Chin Swee Caves Temple",
+    "destination": "Genting Highlands",
+    "address": "Genting Highlands, 69000 Genting Highlands, Pahang",
+    "latitude": 3.412743,
+    "longitude": 101.7882967,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/relation/18068550"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "156",
+    "place_name": "Sam Poh Tong Temple",
+    "destination": "Ipoh",
+    "address": "Gunung Rapat, Ipoh, Perak",
+    "latitude": 4.5661969,
+    "longitude": 101.1136219,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/node/4127558543"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "402",
+    "place_name": "Zoo Johor",
+    "destination": "Johor",
+    "address": "Johor Bahru, Johor",
+    "latitude": 1.457508,
+    "longitude": 103.7520182,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/node/9764633075"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "679",
+    "place_name": "Johor Bahru Chinese Heritage Museum",
+    "destination": "Johor",
+    "address": "42, Jalan Ibrahim, 80000 Johor Bahru, Johor",
+    "latitude": 1.4560242,
+    "longitude": 103.7632774,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/node/9590275022"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "226",
+    "place_name": "Kampung Kraftangan",
+    "destination": "Kelantan",
+    "address": "Kota Bharu, Kelantan",
+    "latitude": 6.132039,
+    "longitude": 102.2379594,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/489264820"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "372",
+    "place_name": "Masjid Muhammadi",
+    "destination": "Kelantan",
+    "address": "Kota Bharu, Kelantan",
+    "latitude": 6.1322164,
+    "longitude": 102.2363003,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/904011177"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "469",
+    "place_name": "Muzium Sungai Lembing",
+    "destination": "Pahang",
+    "address": "Sungai Lembing, 26200 Pahang",
+    "latitude": 3.9137456,
+    "longitude": 103.0323842,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/870001527"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "423",
+    "place_name": "Masjid Ubudiah",
+    "destination": "Perak",
+    "address": "Kuala Kangsar, Perak",
+    "latitude": 4.764161,
+    "longitude": 100.9508673,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/455463420"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "425",
+    "place_name": "Jambatan Victoria",
+    "destination": "Perak",
+    "address": "Kuala Kangsar, Perak",
+    "latitude": 4.8369778,
+    "longitude": 100.962424,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/959183540"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "368",
+    "place_name": "Padang Besar",
+    "destination": "Perlis",
+    "address": "Padang Besar, Perlis",
+    "latitude": 6.6555376,
+    "longitude": 100.3087746,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/relation/10715353"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "475",
+    "place_name": "Bornean Sun Bear Conservation Centre",
+    "destination": "Sabah",
+    "address": "Jalan Sepilok, Batu 14, Sandakan, Sabah",
+    "latitude": 5.8649939,
+    "longitude": 117.9495849,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/node/2919735285"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "222",
+    "place_name": "Pasar Payang",
+    "destination": "Terengganu",
+    "address": "Kuala Terengganu, Terengganu",
+    "latitude": 5.3366415,
+    "longitude": 103.1356931,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/way/354224119"
+  },
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "400",
+    "place_name": "Pulau Kapas",
+    "destination": "Terengganu",
+    "address": "Marang, Terengganu",
+    "latitude": 5.2210112,
+    "longitude": 103.265185,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/relation/12898503"
+  }
+]

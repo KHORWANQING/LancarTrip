@@ -1,0 +1,148 @@
+{
+  "date": "2026-10-26",
+  "scope": "498 active attractions, Malaysian adult admission; prices are not all newly verified.",
+  "counts": {
+    "before": {
+      "free": 189,
+      "paid": 39,
+      "unknown": 270
+    },
+    "parser_only": {
+      "free": 142,
+      "paid": 107,
+      "unknown": 249
+    },
+    "after_price_updates": {
+      "free": 144,
+      "paid": 109,
+      "unknown": 245
+    }
+  },
+  "destination_counts_after": {
+    "Cameron Highlands": {
+      "free": 13,
+      "paid": 9,
+      "unknown": 6
+    },
+    "Genting Highlands": {
+      "unknown": 8,
+      "free": 3,
+      "paid": 4
+    },
+    "Ipoh": {
+      "free": 6,
+      "unknown": 12,
+      "paid": 3
+    },
+    "Johor": {
+      "unknown": 23,
+      "free": 3,
+      "paid": 4
+    },
+    "Kedah": {
+      "paid": 3,
+      "unknown": 7,
+      "free": 20
+    },
+    "Kelantan": {
+      "unknown": 8,
+      "paid": 7,
+      "free": 4
+    },
+    "Kuala Lumpur": {
+      "paid": 7,
+      "free": 7,
+      "unknown": 20
+    },
+    "Langkawi": {
+      "unknown": 14,
+      "paid": 5,
+      "free": 5
+    },
+    "Melaka": {
+      "free": 7,
+      "unknown": 13,
+      "paid": 10
+    },
+    "Negeri Sembilan": {
+      "unknown": 14,
+      "free": 11,
+      "paid": 4
+    },
+    "Pahang": {
+      "unknown": 16,
+      "paid": 6,
+      "free": 8
+    },
+    "Perak": {
+      "unknown": 14,
+      "free": 11,
+      "paid": 5
+    },
+    "Perlis": {
+      "free": 10,
+      "paid": 8,
+      "unknown": 2
+    },
+    "Pulau Pinang": {
+      "paid": 3,
+      "free": 14,
+      "unknown": 27
+    },
+    "Sabah": {
+      "paid": 11,
+      "free": 2,
+      "unknown": 17
+    },
+    "Sarawak": {
+      "unknown": 13,
+      "paid": 5,
+      "free": 12
+    },
+    "Selangor": {
+      "unknown": 17,
+      "free": 6,
+      "paid": 7
+    },
+    "Terengganu": {
+      "unknown": 14,
+      "paid": 8,
+      "free": 2
+    }
+  },
+  "transitions": {
+    "free -> free": 142,
+    "paid -> paid": 31,
+    "unknown -> paid": 35,
+    "unknown -> unknown": 233,
+    "free -> paid": 43,
+    "paid -> unknown": 8,
+    "unknown -> free": 2,
+    "free -> unknown": 4
+  },
+  "previously_misclassified_free_after_parser": {
+    "paid": 43,
+    "unknown": 4
+  },
+  "price_updates": [
+    119,
+    120,
+    125,
+    126
+  ],
+  "tests": {
+    "targeted_passed": 99,
+    "full_suite_before_last_four_edge_cases": {
+      "passed": 272,
+      "failed": 16,
+      "skipped": 6
+    },
+    "original_parser_comparison": {
+      "passed": 209,
+      "failed": 16,
+      "skipped": 6,
+      "same_failing_test_names": true
+    }
+  },
+  "database_integrity": "ok"
+}

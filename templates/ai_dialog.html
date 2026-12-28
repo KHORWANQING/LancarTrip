@@ -6,20 +6,30 @@
          data-language="ms"
          data-message-url="{{ url_for('user.ai_dialog_message') }}"
          data-generate-url="{{ url_for('user.ai_dialog_generate') }}">
-  <div class="page-hero ai-dialog-header">
-    <div class="hero-copy">
-      <span class="eyebrow">Keperluan perjalanan</span>
-      <h1>Rancang perjalanan</h1>
+  <div class="ai-dialog-intro">
+    <div class="ai-dialog-intro-copy">
+      <span class="eyebrow">Perancang perjalanan Malaysia</span>
+      <h1>Perjalanan hebat bermula dengan satu idea.</h1>
+      <p>Kongsi destinasi yang anda impikan. Kami akan bantu susun perjalanan yang sesuai untuk anda.</p>
     </div>
   </div>
+
   <div class="ai-dialog-card">
+    <div class="ai-dialog-card-heading">
+      <span class="ai-dialog-avatar"><i class="bi bi-compass" aria-hidden="true"></i></span>
+      <div>
+        <h2>Rakan perjalanan anda</h2>
+        <p>Bersedia membantu anda merancang</p>
+      </div>
+      <span class="ai-dialog-status"><span aria-hidden="true"></span>Sedia</span>
+    </div>
     <div class="ai-dialog-messages" id="dialog-messages" aria-live="polite"></div>
     <div class="ai-dialog-loading" id="dialog-loading" hidden>Sedang memproses...</div>
     <form class="ai-dialog-form" id="dialog-form">
       <label class="visually-hidden" for="dialog-input">Mesej anda</label>
       <input id="dialog-input" class="form-control" autocomplete="off" required
              placeholder="Contoh: Saya mahu pergi ke Pulau Pinang">
-      <button class="btn btn-primary" type="submit" id="dialog-send">Hantar</button>
+      <button class="btn btn-primary" type="submit" id="dialog-send"><i class="bi bi-send me-1" aria-hidden="true"></i>Hantar</button>
     </form>
     <div class="ai-dialog-summary" id="dialog-summary" hidden>
       <h2>Sahkan keperluan perjalanan anda</h2>
@@ -30,11 +40,10 @@
         <div><dt>Tarikh pulang dijangka</dt><dd id="summary-return-date"></dd></div>
         <div><dt>Gaya perjalanan</dt><dd id="summary-style"></dd></div>
         <div><dt>Dari</dt><dd id="summary-departure"></dd></div>
-        <div><dt>Keperluan makanan</dt><dd id="summary-dietary"></dd></div>
       </dl>
-      <button class="btn btn-primary" id="dialog-confirm" type="button">Teruskan ke itinerari</button>
+      <button class="btn btn-primary" id="dialog-confirm" type="button"><i class="bi bi-arrow-right-circle me-1" aria-hidden="true"></i>Teruskan ke itinerari</button>
     </div>
   </div>
 </section>
-<script src="{{ url_for('static', filename='js/ai_dialog.js', v='10') }}"></script>
+<script src="{{ url_for('static', filename='js/ai_dialog.js', v='21') }}"></script>
 {% endblock %}

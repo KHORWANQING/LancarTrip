@@ -115,6 +115,16 @@ def _tables(conn):
     return {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
 
 
+def _table_columns(conn, table):
+    """Return columns currently available in a table.
+
+    Import batches may be reused against a database created before optional
+    tourism-place fields were added.  Building INSERT statements from the
+    live schema keeps those databases importable without dropping data.
+    """
+    return {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+
+
 def _destination_values(conn):
     return {
         row[0] for row in conn.execute(
@@ -297,6 +307,8 @@ def _place_insert_values(record, latitude, longitude):
 
 
 def apply_plan(conn, plans):
+    place_columns = _table_columns(conn, "tourism_places")
+    accommodation_columns = _table_columns(conn, "accommodations")
     for record, plan in plans:
         if plan["kind"] == "update":
             conn.execute(
@@ -305,6 +317,7 @@ def apply_plan(conn, plans):
             )
         elif plan["kind"] == "insert_place":
             values = _place_insert_values(record, plan["latitude"], plan["longitude"])
+            values = {column: value for column, value in values.items() if column in place_columns}
             columns = ", ".join(values)
             placeholders = ", ".join("?" for _ in values)
             conn.execute(
@@ -317,6 +330,11 @@ def apply_plan(conn, plans):
                 "destination": _text(record["destination"]), "address": _text(record["address"]),
                 "address_ms": _text(record["address_ms"]),
                 "estimated_nightly_price": plan["price"], "status": "active",
+            }
+            values = {
+                column: value
+                for column, value in values.items()
+                if column in accommodation_columns
             }
             columns = ", ".join(values)
             placeholders = ", ".join("?" for _ in values)

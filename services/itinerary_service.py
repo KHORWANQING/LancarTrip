@@ -3,6 +3,7 @@ import json
 import math
 import os
 import re
+import random
 from collections import defaultdict, deque
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
@@ -10,6 +11,14 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from flask import has_app_context
 from services.i18n import translate_ticket_fee, ui_text as _
+from services.place_style_service import (
+    classify_place_styles,
+    normalize_travel_style,
+    selected_styles,
+    style_match_rank,
+)
+from services.opening_hours import opening_intervals_for_date
+from services.ticket_pricing import ticket_field_summary
 
 from models import db
 from models.itinerary import Itinerary, ItineraryDetail
@@ -19,6 +28,10 @@ from models.accommodation import Accommodation
 
 TIME_SLOTS = ["Morning", "Afternoon", "Evening"]
 CATEGORY_ORDER = ["Heritage", "Food", "Shopping", "Nature", "Museum", "City Walk", "Theme Park"]
+DESTINATION_GROUPS = {
+    "Perak": ("Perak", "Ipoh"),
+    "Ipoh": ("Perak", "Ipoh"),
+}
 
 # Travel style to category mapping for dynamic itinerary generation
 STYLE_TO_CATEGORIES = {
@@ -309,6 +322,12 @@ def get_live_bus_options(origin, destination, departure_date="", return_date="",
 
 
 def recommend_transport_options(origin, destination, budget, departure_date="", return_date="", passenger_count=1):
+    # Sabah and Sarawak are separated from Peninsular Malaysia by the South
+    # China Sea. Do not show an invalid bus/train fallback for these routes;
+    # flight recommendations are handled separately by the flight flow.
+    if requires_flight_transport(origin, destination):
+        return []
+
     if budget is not None and not isinstance(budget, str):
         return []
 
@@ -482,6 +501,25 @@ AIRPORT_CODES = {
 }
 
 NON_AIRPORT_DESTINATIONS = {"Genting Highlands", "Cameron Highlands"}
+EAST_MALAYSIA_DESTINATIONS = {
+    "Sabah",
+    "Sarawak",
+    "Kota Kinabalu",
+    "Sandakan",
+    "Tawau",
+    "Kuching",
+    "Miri",
+    "Sibu",
+    "Bintulu",
+    "Mulu",
+}
+
+
+def requires_flight_transport(origin, destination):
+    """Whether the route must use air travel instead of ground transport."""
+    locations = {(origin or "").strip().casefold(), (destination or "").strip().casefold()}
+    east_malaysia = {value.casefold() for value in EAST_MALAYSIA_DESTINATIONS}
+    return bool(locations & east_malaysia)
 
 
 def has_airport(value):
@@ -870,43 +908,7 @@ def _money_amount(value):
 
 
 def _ticket_field_summary(value):
-    """Classify one ticket field using the Malaysia adult ticket amount."""
-    text = " ".join(str(value or "").strip().casefold().split())
-    if not text:
-        return None
-
-    if re.search(r"\b(?:free|percuma|gratis)\b|free entry|kemasukan percuma", text):
-        return {"status": "free", "amount": Decimal("0")}
-
-    # Keep MyKad/MM2H together so the slash is not mistaken for a field
-    # separator when extracting a local-adult amount.
-    normalized = re.sub(r"mykad\s*/\s*mm2h", "mykad mm2h", text)
-    segments = re.split(r"\s*(?:/|;|\|)\s*", normalized)
-    local_markers = ("mykad", "mm2h", "malaysia", "malaysian", "tempatan", "local")
-    foreign_markers = ("asing", "foreign", "bukan warganegara", "standard")
-    amount_pattern = r"(?:rm|myr)\s*(\d+(?:\.\d+)?)"
-
-    for segment in segments:
-        if any(marker in segment for marker in local_markers):
-            amount = re.search(amount_pattern, segment)
-            if amount and not any(marker in segment for marker in foreign_markers):
-                return {"status": "paid", "amount": Decimal(amount.group(1))}
-
-    has_local_or_foreign = any(
-        marker in normalized for marker in (*local_markers, *foreign_markers)
-    )
-    amounts = re.findall(amount_pattern, normalized)
-    # A single unqualified amount is treated as the stated adult ticket. A
-    # range, per-boat price, or foreign-only amount is not a confirmed adult
-    # ticket for the fixed Malaysian budget.
-    if (
-        len(amounts) == 1
-        and not has_local_or_foreign
-        and not re.search(r"\b(?:per|setiap)\s+(?:boat|person|orang|vehicle|kereta)\b", normalized)
-    ):
-        return {"status": "paid", "amount": Decimal(amounts[0])}
-
-    return {"status": "unknown", "amount": Decimal("0")}
+    return ticket_field_summary(value)
 
 
 def ticket_fee_summary(place):
@@ -968,11 +970,7 @@ def _attraction_ticket_totals(details):
 
 
 def calculate_itinerary_total_cost(itinerary, flight_details=None):
-    """Calculate supported transport and attraction costs.
-
-    Accommodation is not calculated because the system has no stored
-    accommodation location or explainable accommodation data source.
-    """
+    """Calculate the estimated per-person transport, ticket, and accommodation total."""
     flight_details = flight_details or {}
     if flight_details.get("selected_transport_kind") == "flight":
         # Flight selections created by the itinerary-options page store the
@@ -1027,18 +1025,18 @@ def get_active_places(destination, preferences=None, style_focus=None):
     Returns:
         List of TourismPlace objects filtered and sorted by relevance
     """
+    destinations = DESTINATION_GROUPS.get(destination, (destination,))
     places = (
-        TourismPlace.query.filter_by(destination=destination, status="active")
+        TourismPlace.query.filter(
+            TourismPlace.destination.in_(destinations), TourismPlace.status == "active"
+        )
         .order_by(TourismPlace.category.asc(), TourismPlace.place_name.asc())
         .all()
     )
     # Restaurants are scheduled separately in the detailed itinerary. Keep
     # them out of the attraction cards so the recommendation remains focused
     # on sightseeing stops.
-    sightseeing_places = [
-        place for place in places
-        if not any(keyword in (place.category or "").lower() for keyword in ("food", "restaurant"))
-    ]
+    sightseeing_places = [place for place in places if not is_food_place(place)]
     places = sightseeing_places
     preferences = preferences or {}
 
@@ -1046,19 +1044,21 @@ def get_active_places(destination, preferences=None, style_focus=None):
     # perjalanan selection. Previously these were mutually exclusive, so the
     # same destination could produce repeated stops or ignore older category
     # preferences entirely.
+    requested_styles = selected_styles(preferences, style_focus)
     requested_categories = []
-    if style_focus:
-        requested_categories.extend(STYLE_TO_CATEGORIES.get(style_focus, [style_focus]))
-    for interest in preferences.get("interests", []) or []:
-        requested_categories.extend(
-            STYLE_TO_CATEGORIES.get(interest, [interest])
-        )
-    for category in preferences.get("categories", []) or []:
-        requested_categories.append(category)
+    style_values = [style_focus]
+    style_values.extend(preferences.get("travel_styles", []) or [])
+    style_values.extend(preferences.get("interests", []) or [])
+    for value in style_values:
+        if value and not normalize_travel_style(value):
+            requested_categories.extend(STYLE_TO_CATEGORIES.get(value, [value]))
+    requested_categories.extend(preferences.get("categories", []) or [])
 
-    if requested_categories:
+    if requested_styles:
+        relevance_rank = {place.id: style_match_rank(place, requested_styles) for place in places}
+        places = [place for place in places if relevance_rank[place.id] < 2]
+    elif requested_categories:
         matched = []
-        unmatched = []
         for place in places:
             category_text = " ".join(
                 filter(None, [place.category, place.category_ms])
@@ -1072,31 +1072,15 @@ def get_active_places(destination, preferences=None, style_focus=None):
                 ):
                     is_match = True
                     break
-            (matched if is_match else unmatched).append(place)
+            if is_match:
+                matched.append(place)
 
         if matched:
-            # Keep each attraction once. Matched categories stay first, but
-            # all other valid sightseeing candidates remain available for
-            # longer trips and alternate recommendation variants. Previously
-            # this fallback stopped at three total places, which could leave
-            # multi-day itineraries with one stop per day even when the
-            # destination had more suitable candidates.
-            seen_ids = set()
-            merged = []
-            for place in matched:
-                if place.id not in seen_ids:
-                    merged.append(place)
-                    seen_ids.add(place.id)
-            for place in unmatched:
-                if place.id not in seen_ids:
-                    merged.append(place)
-                    seen_ids.add(place.id)
-            places = merged
-            relevance_rank = {
-                place.id: 0 if place in matched else 1 for place in places
-            }
-        else:
+            places = matched
             relevance_rank = {place.id: 0 for place in places}
+        else:
+            places = []
+            relevance_rank = {}
     else:
         relevance_rank = {place.id: 0 for place in places}
 
@@ -1133,7 +1117,40 @@ def get_active_places(destination, preferences=None, style_focus=None):
     return places
 
 
-def arrange_places(places, duration, preferences=None, variant=0):
+def _style_candidate_order(places, preferences, variant):
+    """Exhaust direct matches before supplements, sharing slots across styles."""
+    styles = selected_styles(preferences)
+    focus = normalize_travel_style(preferences.get("style_focus"))
+    style_turns = deque(styles)
+    if focus in styles:
+        style_turns.remove(focus)
+        style_turns.appendleft(focus)
+        # A focused option leans toward its theme while retaining other choices.
+        style_turns.append(focus)
+    tags = {id(place): set(classify_place_styles(place)) for place in places}
+    for rank in (0, 1, 2):
+        pool = deque(place for place in places if style_match_rank(place, styles) == rank)
+        if pool:
+            pool.rotate(-(variant % len(pool)))
+        while pool:
+            selected = pool[0]
+            if rank == 0:
+                for _ in range(len(style_turns)):
+                    style = style_turns[0]
+                    style_turns.rotate(-1)
+                    match = next((place for place in pool if style in tags[id(place)]), None)
+                    if match is not None:
+                        selected = match
+                        break
+            pool.remove(selected)
+            yield selected
+
+
+def arrange_places(
+    places, duration, preferences=None, variant=0, max_selected=None
+):
+    preferences = preferences or {}
+    styles = selected_styles(preferences)
     grouped = defaultdict(deque)
     for place in places:
         grouped[place.category].append(place)
@@ -1150,45 +1167,118 @@ def arrange_places(places, duration, preferences=None, variant=0):
 
     days = {day: [] for day in range(1, duration + 1)}
     max_stops = 2 if (preferences or {}).get("style") == "relaxed" else len(TIME_SLOTS)
+    style_pools = None
+    if styles:
+        style_pools = {rank: deque() for rank in (0, 1, 2)}
+        for place in _style_candidate_order(places, preferences, variant):
+            rank = style_match_rank(place, styles)
+            if rank in style_pools:
+                style_pools[rank].append(place)
+
+    def select_nearest_place(pool, entries, travel_date, slot):
+        if not pool:
+            return None
+
+        eligible = [
+            (index, place)
+            for index, place in enumerate(pool)
+            if attraction_available_for_slot(place, travel_date, slot)
+        ]
+        if not eligible:
+            return None
+
+        mapped_existing = [
+            entry["place"]
+            for entry in entries
+            if is_valid_map_coordinate(
+                entry["place"].latitude, entry["place"].longitude
+            )
+        ]
+        mapped_candidates = [
+            (index, place)
+            for index, place in eligible
+            if is_valid_map_coordinate(place.latitude, place.longitude)
+        ]
+        if mapped_existing and mapped_candidates:
+            index, selected = min(
+                mapped_candidates,
+                key=lambda candidate: (
+                    sum(
+                        _coordinate_distance_km(existing, candidate[1])
+                        for existing in mapped_existing
+                    )
+                    / len(mapped_existing),
+                    candidate[0],
+                ),
+            )
+        else:
+            index, selected = eligible[0]
+        del pool[index]
+        return selected
+
+    departure_date = preferences.get("departure_date", "")
+    try:
+        start_date = date.fromisoformat(str(departure_date))
+    except (TypeError, ValueError):
+        start_date = None
+
+    selected_count = 0
     # Fill every requested day before adding a second stop to any day. This
     # prevents short destination lists from concentrating all places on day 1.
     for slot in TIME_SLOTS[:max_stops]:
+        if max_selected is not None and selected_count >= max_selected:
+            break
         for day in range(1, duration + 1):
+            if max_selected is not None and selected_count >= max_selected:
+                break
+            travel_date = (
+                start_date + timedelta(days=day - 1) if start_date else None
+            )
             selected = None
-            for _ in range(len(category_queue)):
-                category = category_queue[0]
-                category_queue.rotate(-1)
-                if grouped[category]:
-                    selected = grouped[category].popleft()
-                    break
+            if style_pools is not None:
+                for rank in (0, 1, 2):
+                    selected = select_nearest_place(
+                        style_pools[rank], days[day], travel_date, slot
+                    )
+                    if selected:
+                        break
+            else:
+                for _ in range(len(category_queue)):
+                    category = category_queue[0]
+                    category_queue.rotate(-1)
+                    selected = select_nearest_place(
+                        grouped[category], days[day], travel_date, slot
+                    )
+                    if selected:
+                        break
             if selected:
                 days[day].append({"time": slot, "place": selected})
+                selected_count += 1
 
-    # Keep the existing category rotation and all selected places, then make
-    # the final day slots geographically coherent. This is deliberately a
-    # post-selection tie-breaker: style, interest, budget and dietary rules
-    # have already decided which places are allowed into the trip.
-    mapped_slots = [
-        entry
-        for day in days.values()
-        for entry in day
-        if is_valid_map_coordinate(
-            entry["place"].latitude, entry["place"].longitude
-        )
-    ]
-    if len(mapped_slots) > 1:
-        remaining = [entry["place"] for entry in mapped_slots]
-        geographic_order = [remaining.pop(0)]
-        while remaining:
-            current = geographic_order[-1]
-            next_place = min(
-                remaining,
-                key=lambda place: _coordinate_distance_km(current, place),
+    # Keep each day's selected places and time slots intact, then make that
+    # day's mapped stops geographically coherent. Unmapped places stay in
+    # their original day and slot; invalid coordinates are not used.
+    for entries in days.values():
+        mapped_slots = [
+            entry
+            for entry in entries
+            if is_valid_map_coordinate(
+                entry["place"].latitude, entry["place"].longitude
             )
-            remaining.remove(next_place)
-            geographic_order.append(next_place)
-        for target, source in zip(mapped_slots, geographic_order):
-            target["place"] = source
+        ]
+        if len(mapped_slots) > 1:
+            remaining = [entry["place"] for entry in mapped_slots]
+            geographic_order = [remaining.pop(0)]
+            while remaining:
+                current = geographic_order[-1]
+                next_place = min(
+                    remaining,
+                    key=lambda place: _coordinate_distance_km(current, place),
+                )
+                remaining.remove(next_place)
+                geographic_order.append(next_place)
+            for target, source in zip(mapped_slots, geographic_order):
+                target["place"] = source
 
     return days
 
@@ -1196,11 +1286,36 @@ def arrange_places(places, duration, preferences=None, variant=0):
 def generate_itinerary(destination, duration, user_id=None, saved=False, preferences=None, variant=0):
     style_focus = preferences.get("style_focus") if preferences else None
     places = get_active_places(destination, preferences=preferences, style_focus=style_focus)
+    all_places = get_active_places(destination)
+    requested_styles = selected_styles(preferences)
+    style_error = _style_coverage_error(
+        destination, places, requested_styles, duration, total_places=len(all_places)
+    )
+    if style_error:
+        return None, style_error
     if not places:
         return None, _("No tourism data found for this destination.")
 
+    max_stops = 2 if (preferences or {}).get("style") == "relaxed" else len(TIME_SLOTS)
+    required_stops = duration * max_stops
+    # A style is a preference, not a hard limit. Fill all requested schedule
+    # slots from the destination when the preferred style has too few places.
+    # Every destination uses the same two-level recommendation policy:
+    # direct style matches first, then other valid sightseeing places only
+    # when the direct matches cannot fill the requested schedule.
+    if len(places) < required_stops and len(all_places) >= duration:
+        places = all_places
+
+    selection_target = min(
+        required_stops,
+        max(duration, len(places) - 1),
+    )
     arranged_days = arrange_places(
-        places, duration, preferences=preferences, variant=variant
+        places,
+        duration,
+        preferences=preferences,
+        variant=variant,
+        max_selected=selection_target,
     )
     if any(not items for items in arranged_days.values()):
         return None, _("Not enough tourism data for the requested trip duration.")
@@ -1253,6 +1368,28 @@ def displayed_operating_hours(place):
         getattr(place, "operating_hours_ms", None)
         or getattr(place, "operating_hours", None)
     )
+
+
+def schedule_operating_hours(place):
+    """Return the hours applicable to this recommendation's attraction slot.
+
+    Tour-led attractions do not have a reliable daily walk-in interval. Once
+    the recommendation engine assigns one of its normal attraction slots, the
+    itinerary can treat that slot as available without rewriting the stored
+    operator information. The place-details page continues to show the
+    original tour/guide restriction.
+    """
+    hours = displayed_operating_hours(place)
+    text = " ".join(str(hours or "").casefold().split())
+    tour_markers = (
+        "by tour schedule",
+        "tour schedule",
+        "mengikut jadual lawatan",
+        "jadual lawatan",
+    )
+    if any(marker in text for marker in tour_markers):
+        return "Buka 24 jam"
+    return hours
 
 
 def check_attraction_opening_hours(operating_hours, scheduled_minutes):
@@ -1318,13 +1455,33 @@ ATTRACTION_SLOT_MINUTES = {"Morning": 10 * 60, "Afternoon": 14 * 60, "Evening": 
 ATTRACTION_SLOT_LABELS = {"Morning": "Pagi", "Afternoon": "Tengah hari", "Evening": "Malam"}
 
 
+def attraction_available_for_slot(place, travel_date, slot):
+    """Keep unknown hours eligible; reject confirmed closures and time conflicts."""
+    hours = schedule_operating_hours(place)
+    intervals, status = opening_intervals_for_date(hours, travel_date)
+
+    if status == "closed":
+        return False
+    if status == "unknown":
+        return True
+
+    scheduled_minutes = ATTRACTION_SLOT_MINUTES.get(slot)
+    if scheduled_minutes is None:
+        return True
+
+    return any(
+        opening <= scheduled_minutes < closing
+        for opening, closing in intervals
+    )
+
+
 def same_day_opening_candidates(detail, day_entries):
     """Return advisory slots and their occupants, without changing the schedule.
 
     These check only the target attraction's stored opening hours. Occupancy
     refers to attraction slots, not free travel time or a validated swap.
     """
-    hours = displayed_operating_hours(detail.place)
+    hours = schedule_operating_hours(detail.place)
     current = ATTRACTION_SLOT_MINUTES.get(detail.suggested_time)
     if check_attraction_opening_hours(hours, current)["status"] != "conflict":
         return []
@@ -1371,9 +1528,9 @@ def itinerary_schedule_by_day(itinerary, food_plan_by_day=None):
             "sort_time": place_time_order.get(suggested_time, 10 * 60),
             "time": place_time_labels.get(suggested_time, "Pagi"),
             "detail": detail,
-            "operating_hours": displayed_operating_hours(detail.place),
+            "operating_hours": schedule_operating_hours(detail.place),
             "opening_hours_check": check_attraction_opening_hours(
-                displayed_operating_hours(detail.place), check_minutes
+                schedule_operating_hours(detail.place), check_minutes
             ),
             "scheduled_clock": (
                 f"{check_minutes // 60:02d}:{check_minutes % 60:02d}"
@@ -1440,21 +1597,6 @@ FOOD_MENU_LINKS = {
     "Galanggal @ Canning": "https://www.google.com/search?q=Galanggal+Ipoh+reviews",
     "Nam Heong Ipoh": "https://www.google.com/search?q=Nam+Heong+Ipoh+reviews",
 }
-
-
-def _food_place_open_at(place, hour, minute):
-    """Best-effort opening-hours check; unknown hours remain eligible."""
-    text = str(place.operating_hours or "")
-    matches = re.findall(r"(\d{1,2})(?::(\d{2}))?\s*(AM|PM)", text, re.I)
-    if len(matches) < 2:
-        return True
-    values = []
-    for hour_text, minute_text, meridiem in matches[:2]:
-        parsed_hour = int(hour_text) % 12 + (12 if meridiem.upper() == "PM" else 0)
-        values.append(parsed_hour * 60 + int(minute_text or 0))
-    current = hour * 60 + minute
-    opening, closing = values
-    return opening <= current <= closing if closing >= opening else current >= opening or current <= closing
 
 
 def _halal_evidence_level(place):
@@ -1690,13 +1832,10 @@ def dietary_restriction_message(dietary_preferences=None):
     return ""
 
 
-def food_plan_for_destination(destination, duration, dietary_preferences=None, rotation=0):
-    """Create varied meal stops without weakening dietary or venue filters.
-
-    ``rotation`` is used by separate itinerary options. It changes the starting
-    point of the same eligible pool, while usage balancing ensures a venue is
-    reused only after the other eligible venues have been considered.
-    """
+def food_plan_for_destination(
+    destination, duration, dietary_preferences=None, departure_date=None
+):
+    """Generate a randomized meal plan without repeating restaurants."""
     if not has_app_context():
         return [], Decimal("0"), Decimal("0")
     food_places = (
@@ -1710,96 +1849,91 @@ def food_plan_for_destination(destination, duration, dietary_preferences=None, r
                 TourismPlace.category.ilike("%restaurant%"),
             ),
         )
-        .order_by(TourismPlace.place_name.asc())
         .all()
     )
     if not food_places:
         return [], Decimal("0"), Decimal("0")
 
-    dietary_preferences = dietary_preferences or {}
-    halal_required = bool(dietary_preferences.get("halal_required"))
-    allergies = [
-        str(value).strip().casefold()
-        for value in dietary_preferences.get("allergies", [])
-        if str(value).strip()
-    ]
-    if halal_required:
-        food_places = [
-            place for place in food_places
-            if _halal_evidence_level(place) == "verified"
-        ]
-    dietary_status_by_place = {}
-    if allergies:
-        dietary_status_by_place = {
-            place.id: classify_food_place_dietary_status(place, allergies)
-            for place in food_places
-        }
-        # Explicit conflicts are never restored by the opening-hours or
-        # shortage fallback below. Unverified venues remain ordinary candidates.
-        food_places = [
-            place for place in food_places
-            if dietary_status_by_place[place.id] != "explicit_conflict"
-        ]
-        food_places.sort(
-            key=lambda place: (
-                dietary_status_by_place[place.id] != "verified_supported",
-                place.place_name.casefold(),
-            )
-        )
-    if not food_places:
-        return [], Decimal("0"), Decimal("0")
-
-    if food_places:
-        offset = int(rotation or 0) % len(food_places)
-        food_places = food_places[offset:] + food_places[:offset]
+    # Randomize the restaurant order independently for each plan.
+    food_places = random.sample(food_places, len(food_places))
 
     slots = [
-        ("Pagi", "Sarapan", "Breakfast", 8, 0),
+        ("Pagi", "Sarapan", "Breakfast", 8, 30),
         ("Tengah hari", "Makan tengah hari", "Lunch", 12, 30),
-        ("Malam", "Makan malam", "Dinner", 19, 30),
+        ("Malam", "Makan malam", "Dinner", 18, 30),
     ]
+    try:
+        start_date = (
+            departure_date if isinstance(departure_date, date)
+            else date.fromisoformat(str(departure_date))
+        )
+    except (TypeError, ValueError):
+        start_date = None
+
     plan = []
     total_low = Decimal("0")
     total_high = Decimal("0")
-    usage_count = {place.id: 0 for place in food_places}
-    order_index = {place.id: index for index, place in enumerate(food_places)}
-    previous_place_id = None
+    used_in_plan = set()
     for day in range(1, int(duration or 1) + 1):
-        meals = []
-        used_today = set()
-        for slot_index, (time_label, meal_ms, meal, hour, minute) in enumerate(slots):
-            eligible = [
-                place for place in food_places
-                if place.id not in used_today
-                and _food_place_open_at(place, hour, minute)
-            ]
-            if not eligible:
-                eligible = [
-                    place for place in food_places
-                    if place.id not in used_today
-                ] or food_places
-            # First prefer the strongest dietary evidence, then venues with the
-            # fewest prior uses. The final keys keep the result deterministic,
-            # avoid consecutive repeats, and preserve the requested rotation.
-            place = min(
-                eligible,
-                key=lambda candidate: (
-                    dietary_status_by_place.get(candidate.id, "unverified")
-                    != "verified_supported",
-                    usage_count[candidate.id],
-                    candidate.id == previous_place_id,
-                    order_index[candidate.id],
-                ),
+        travel_date = start_date + timedelta(days=day - 1) if start_date else None
+        eligible_by_slot = {}
+        for slot_index in range(len(slots)):
+            eligible_by_slot[slot_index] = []
+        for candidate in food_places:
+            intervals, status = opening_intervals_for_date(
+                displayed_operating_hours(candidate),
+                travel_date,
+                unlisted_days_closed=True,
             )
-            used_today.add(place.id)
-            usage_count[place.id] += 1
-            previous_place_id = place.id
+            if status != "known":
+                continue
+            for slot_index, slot in enumerate(slots):
+                slot_start = slot[3] * 60 + slot[4]
+                slot_end = slot_start + 60
+                if any(
+                    opening <= slot_start and closing >= slot_end
+                    for opening, closing in intervals
+                ):
+                    eligible_by_slot[slot_index].append(candidate)
+
+        # Match restrictive meal windows first while retaining randomized
+        # restaurant order and avoiding repeats within the trip.
+        assigned_places = {}
+
+        def assign_restaurant(slot_index, seen):
+            for candidate in eligible_by_slot[slot_index]:
+                if candidate.id in used_in_plan or candidate.id in seen:
+                    continue
+                seen.add(candidate.id)
+                previous_slot = assigned_places.get(candidate.id)
+                if previous_slot is None or assign_restaurant(previous_slot, seen):
+                    assigned_places[candidate.id] = slot_index
+                    return True
+            return False
+
+        for slot_index in sorted(
+            eligible_by_slot, key=lambda index: len(eligible_by_slot[index])
+        ):
+            assign_restaurant(slot_index, set())
+
+        assigned_slots = {}
+        for candidate_id, slot_index in assigned_places.items():
+            assigned_slots[slot_index] = next(
+                candidate for candidate in food_places if candidate.id == candidate_id
+            )
+        meals = []
+        for slot_index, (time_label, meal_ms, meal, hour, minute) in enumerate(slots):
+            place = assigned_slots.get(slot_index)
+            if place is None:
+                continue
+            used_in_plan.add(place.id)
             low, high = _food_price_range(place)
             total_low += low
             total_high += high
             meals.append({
                 "time": time_label,
                 "sort_time": hour * 60 + minute,
+                "meal_window_end": hour * 60 + minute + 60,
                 "meal": meal,
                 "meal_ms": meal_ms,
                 "name": place.place_name,
@@ -1808,18 +1942,8 @@ def food_plan_for_destination(destination, duration, dietary_preferences=None, r
                 "latitude": place.latitude,
                 "longitude": place.longitude,
                 "dietary_status": place.dietary_status or "Status halal belum disahkan",
-                "dietary_match_status": dietary_status_by_place.get(
-                    place.id, "unverified"
-                ),
-                "dietary_match_label": (
-                    "Maklumat diet disokong oleh bukti yang telah disemak."
-                    if dietary_status_by_place.get(place.id) == "verified_supported"
-                    else (
-                        "Status alahan belum disahkan. Sila hubungi premis untuk "
-                        "mengesahkan bahan makanan dan risiko pencemaran silang."
-                        if allergies else ""
-                    )
-                ),
+                "dietary_match_status": "unverified",
+                "dietary_match_label": "",
                 "operating_hours": place.operating_hours,
                 "operating_hours_ms": place.operating_hours_ms or place.operating_hours,
                 "price_range": f"RM {low:.2f}–{high:.2f}",
@@ -1831,6 +1955,8 @@ def food_plan_for_destination(destination, duration, dietary_preferences=None, r
                 ),
             })
         plan.append({"day": day, "meals": meals})
+    if not any(day["meals"] for day in plan):
+        return [], Decimal("0"), Decimal("0")
     return plan, total_low, total_high
 
 
@@ -1948,8 +2074,35 @@ def generate_itinerary_theme(itinerary, travel_styles, destination_features):
 
 
 
+class StyleRecommendationError(ValueError):
+    """The destination cannot substantiate the requested style selection."""
+
+
+def _style_coverage_error(destination, places, styles, duration, total_places=None):
+    if not styles:
+        return None
+    covered = {style for place in places for style in classify_place_styles(place)}
+    missing = [style for style in styles if style not in covered]
+    available_count = len(places) if total_places is None else total_places
+    # A missing style is not fatal when the destination itself has enough
+    # sightseeing places: the caller will use the destination-wide fallback.
+    if missing and len(styles) == 1 and available_count < duration:
+        return (f"Data tarikan untuk gaya {', '.join(missing)} di {destination} belum mencukupi. "
+                "Sila pilih gaya atau destinasi lain.")
+    if available_count < duration:
+        return (f"Hanya {len(places)} tarikan yang sepadan atau berkaitan dengan gaya pilihan "
+                f"di {destination}; belum mencukupi untuk {duration} hari. "
+                "Sila kurangkan tempoh atau tambah gaya perjalanan.")
+    return None
+
+
 def generate_diverse_itineraries(
-    destination, duration, travel_styles, user_id=None, dietary_preferences=None
+    destination,
+    duration,
+    travel_styles,
+    user_id=None,
+    dietary_preferences=None,
+    departure_date=None,
 ):
     """Generate multiple diverse itinerary options based on destination features and travel styles.
     
@@ -1962,33 +2115,48 @@ def generate_diverse_itineraries(
     Returns:
         List of tuples: (itinerary, theme_title, theme_description, transport_budget_suggestion)
     """
+    travel_styles = list(selected_styles({"travel_styles": travel_styles}))
+    candidates = get_active_places(destination, preferences={"travel_styles": travel_styles})
+    all_candidates = get_active_places(destination)
+    style_error = _style_coverage_error(
+        destination, candidates, travel_styles, duration, total_places=len(all_candidates)
+    )
+    if style_error:
+        raise StyleRecommendationError(style_error)
     destination_features = analyze_destination_features(destination)
     
-    # Determine how many options to generate based on available data
-    if destination_features["total_places"] < 5:
+    # Determine the maximum number of options based on eligible places.
+    eligible_place_count = len(candidates)
+    if eligible_place_count < 5:
         max_options = 2
-    elif destination_features["total_places"] < 15:
+    elif eligible_place_count < 15:
         max_options = 3
     else:
         max_options = 5
     
     options = []
-    itinerary_signatures = set()
+    itinerary_place_sets = []
     generated_variants = set()
 
     def add_unique_option(itinerary, theme, description, transport_budget):
-        """Keep only plans with a genuinely different daily schedule."""
-        # Compare the actual attraction combination, not only the schedule.
-        # Otherwise identical place sets with different suggested times were
-        # incorrectly treated as distinct recommendation options.
-        signature = tuple(sorted(detail.place_id for detail in itinerary.details))
-        if signature in itinerary_signatures:
+        """Reject only options with exactly the same attraction set."""
+        current_places = {
+            detail.place_id
+            for detail in itinerary.details
+            if detail.place_id is not None
+        }
+        is_duplicate = any(
+            current_places == existing_places
+            for existing_places in itinerary_place_sets
+        )
+        if is_duplicate:
             # generate_itinerary() commits immediately, so remove a duplicate
             # record instead of leaving identical options in the database.
             db.session.delete(itinerary)
             db.session.commit()
             return False
-        itinerary_signatures.add(signature)
+
+        itinerary_place_sets.append(current_places)
         options.append((itinerary, theme, description, transport_budget))
         return True
     
@@ -2004,6 +2172,7 @@ def generate_diverse_itineraries(
                     "source": "dynamic_generation",
                     "style_focus": style,
                     "dietary_preferences": dietary_preferences or {},
+                    "departure_date": departure_date or "",
                 }
                 itinerary, error = generate_itinerary(
                     destination, duration, user_id=user_id, preferences=preferences, variant=variant
@@ -2037,6 +2206,7 @@ def generate_diverse_itineraries(
                 "source": "dynamic_generation",
                 "style_focus": "balanced",
                 "dietary_preferences": dietary_preferences or {},
+                "departure_date": departure_date or "",
             }
             itinerary, error = generate_itinerary(
                 destination, duration, user_id=user_id, preferences=preferences, variant=variant_num
@@ -2074,6 +2244,8 @@ def get_destination_transport_choices(
             "penang": "Lapangan Terbang Pulau Pinang (PEN)",
             "kedah": "Lapangan Terbang Sultan Abdul Halim (AOR)",
             "alor setar": "Lapangan Terbang Sultan Abdul Halim (AOR)",
+            "perlis": "Lapangan Terbang Sultan Abdul Halim (AOR)",
+            "kangar": "Lapangan Terbang Sultan Abdul Halim (AOR)",
             "perak": "Lapangan Terbang Sultan Azlan Shah (IPH)",
             "ipoh": "Lapangan Terbang Sultan Azlan Shah (IPH)",
             "sabah": "Lapangan Terbang Antarabangsa Kota Kinabalu (BKI)",
@@ -2095,6 +2267,7 @@ def get_destination_transport_choices(
     )
     flight_price_str = flight_data.get("price") or estimated_domestic_flight_fare(destination)
     is_live_flight = flight_data.get("source") in ("travelpayouts", "flightapi", "duffel", "amadeus")
+    has_actionable_flight = is_live_flight and bool(str(flight_data.get("url") or "").strip())
 
     def _parse_cost(val, default=50):
         nums = re.findall(r"\d+(?:\.\d+)?", str(val or ""))
@@ -2102,7 +2275,20 @@ def get_destination_transport_choices(
 
     choices = []
 
-    if "sabah" in dest_lower or "sarawak" in dest_lower:
+    if (
+        "sabah" in dest_lower
+        or "sarawak" in dest_lower
+        or dest_lower in {
+            "kota kinabalu",
+            "sandakan",
+            "tawau",
+            "kuching",
+            "miri",
+            "sibu",
+            "bintulu",
+            "mulu",
+        }
+    ):
         f_cost = _parse_cost(flight_price_str, 220)
         choices.append({
             "mode": "Flight",
@@ -2310,6 +2496,25 @@ def get_destination_transport_choices(
             "arrival_station_ms": "Stesen Keretapi Pulau Sebang (Tampin)",
             "url": "https://online.ktmb.com.my/",
         })
+        f_cost = _parse_cost(flight_price_str, 180)
+        choices.append({
+            "mode": "Flight",
+            "mode_ms": "Penerbangan ke Lapangan Terbang Batu Berendam (MKZ)",
+            "icon": "✈️",
+            "estimated_cost": flight_price_str,
+            "cost_value": f_cost,
+            "note": (
+                f"Harga semasa API ({flight_data.get('source', '').capitalize()})"
+                if is_live_flight
+                else "Penerbangan ke Lapangan Terbang Batu Berendam"
+            ),
+            "note_en": "Flight option via Batu Berendam Airport (MKZ)",
+            "departure_station": origin_airport,
+            "arrival_station": "Lapangan Terbang Batu Berendam (MKZ)",
+            "departure_station_ms": origin_airport,
+            "arrival_station_ms": "Lapangan Terbang Batu Berendam (MKZ)",
+            "url": flight_data.get("url") or "https://www.google.com/travel/flights?q=" + quote(f"flights from {origin} to Melaka"),
+        })
         choices.append({
             "mode": "Bus",
             "mode_ms": "Bas Ekspres",
@@ -2429,22 +2634,40 @@ def get_destination_transport_choices(
             "url": "https://www.redbus.my/?from=" + quote(origin) + "&to=" + quote(dest),
         })
 
-    if not airport_route:
+    # Never present a fallback fare as if it were a bookable flight. A flight
+    # option is shown only when the provider returned a current result and a
+    # usable link for that result; otherwise ground transport remains honest
+    # and available.
+    if not airport_route or not has_actionable_flight:
         choices = [choice for choice in choices if choice.get("mode") != "Flight"]
     return choices
 
 
-def get_accommodation_recommendations(destination, duration):
-    """Return a small set of hotel search recommendations with transparent estimates.
+def get_accommodation_recommendations(destination, duration, departure_date="", return_date=""):
+    """Return hotel recommendations with transparent, date-aware estimates.
 
-    Hotel sites do not provide a stable public price feed without a partner API and
-    date-specific search parameters. These values are indicative nightly ranges;
-    the links take the user to a live search where the final price and availability
-    can be checked.
+    Hotel sites do not provide a stable public price feed without a partner API.
+    These values are indicative nightly ranges; links include requested stay
+    dates when available so the provider can perform a date-specific search.
     """
     nights = max(0, int(duration or 1) - 1)
     if nights == 0:
         return []
+    stay_dates = {}
+    try:
+        checkin = date.fromisoformat(str(departure_date))
+        checkout = (
+            date.fromisoformat(str(return_date))
+            if return_date
+            else checkin + timedelta(days=nights)
+        )
+        if checkout > checkin:
+            stay_dates = {
+                "checkin": checkin.isoformat(),
+                "checkout": checkout.isoformat(),
+            }
+    except (TypeError, ValueError):
+        stay_dates = {}
     destination_key = (destination or "").lower()
     database_stays = []
     if has_app_context():
@@ -2493,7 +2716,30 @@ def get_accommodation_recommendations(destination, duration):
         )
     recommendations = []
     for hotel_name, search_destination, nightly_price in hotel_sets:
-        query = quote(f"{hotel_name}, {search_destination}")
+        search_text = f"{hotel_name}, {search_destination}"
+        agoda_params = {
+            "textToSearch": search_text,
+            "rooms": 1,
+            "adults": 1,
+        }
+        if stay_dates:
+            agoda_params.update({
+                "checkIn": stay_dates["checkin"],
+                "checkOut": stay_dates["checkout"],
+                "los": nights,
+            })
+        agoda_query = urlencode(agoda_params)
+        booking_query = urlencode({
+            "ss": search_text,
+            "group_adults": 1,
+            "group_children": 0,
+            "no_rooms": 1,
+            **stay_dates,
+        })
+        airbnb_query = urlencode(stay_dates)
+        airbnb_url = f"https://www.airbnb.com/s/{quote(search_destination)}/homes"
+        if airbnb_query:
+            airbnb_url = f"{airbnb_url}?{airbnb_query}"
         recommendations.append({
             "name": hotel_name,
             "destination": search_destination,
@@ -2504,9 +2750,11 @@ def get_accommodation_recommendations(destination, duration):
             "price_label": f"RM {nightly_price}-{nightly_price + 80} / malam",
             "total_label": f"RM {nightly_price * nights}-{(nightly_price + 80) * nights}",
             "provider": "Agoda / Booking.com / Airbnb",
-            "agoda_url": f"https://www.agoda.com/search?text={query}",
-            "booking_url": f"https://www.booking.com/searchresults.html?ss={query}",
-            "airbnb_url": f"https://www.airbnb.com/s/{quote(search_destination)}/homes",
+            "agoda_url": f"https://www.agoda.com/?{agoda_query}",
+            "booking_url": f"https://www.booking.com/searchresults.html?{booking_query}",
+            "airbnb_url": airbnb_url,
+            "checkin": stay_dates.get("checkin", ""),
+            "checkout": stay_dates.get("checkout", ""),
             "note": "Anggaran sementara; semak harga dan ketersediaan semasa di laman tempahan.",
             "note_en": "Indicative estimate; confirm current price and availability on the booking site.",
         })
@@ -2532,7 +2780,10 @@ def itinerary_option_metadata(
         origin, destination, departure_date, return_date, passenger_count
     )
     accommodation_choices = get_accommodation_recommendations(
-        destination, getattr(itinerary, "duration", 1)
+        destination,
+        getattr(itinerary, "duration", 1),
+        departure_date=departure_date,
+        return_date=return_date,
     )
 
     selected_transport = None
@@ -2550,6 +2801,31 @@ def itinerary_option_metadata(
 
     if not selected_transport and choices:
         selected_transport = choices[plan_index % len(choices)]
+
+    if not selected_transport and requires_flight_transport(origin, destination):
+        # Never invent a ground fallback for an East Malaysia route. The
+        # flight choices above are the only valid transport choices here.
+        selected_transport = choices[0] if choices else None
+
+    if requires_flight_transport(origin, destination) and selected_transport:
+        # A saved/legacy plan or a budget compatibility branch must never
+        # reintroduce a ground mode on an East Malaysia route.
+        if selected_transport.get("mode") != "Flight":
+            selected_transport = next(
+                (choice for choice in choices if choice.get("mode") == "Flight"),
+                None,
+            )
+
+    if not selected_transport and requires_flight_transport(origin, destination):
+        selected_transport = {
+            "mode": "Flight",
+            "mode_ms": "Penerbangan",
+            "icon": "✈️",
+            "estimated_cost": "",
+            "cost_value": 0,
+            "note": "Flight options unavailable for this route",
+            "note_ms": "Pilihan penerbangan tidak tersedia untuk laluan ini",
+        }
 
     if not selected_transport:
         selected_transport = {
@@ -2593,9 +2869,7 @@ def itinerary_option_metadata(
         destination,
         getattr(itinerary, "duration", 1),
         itinerary_preferences.get("dietary_preferences"),
-        # Use a non-unit step so option 2 can reach a different subset when
-        # opening hours make one venue unavailable at most meal slots.
-        rotation=plan_index * 2,
+        departure_date=departure_date,
     )
     accommodation_total_amounts = (
         [Decimal(value) for value in re.findall(
@@ -2616,7 +2890,7 @@ def itinerary_option_metadata(
         "attraction_cost": attraction_cost,
         "unknown_attraction_count": unknown_attraction_count,
         "accommodation_cost": accommodation_cost,
-        "accommodation_status": "Anggaran sementara; termasuk pengangkutan, tidak termasuk tiket tarikan.",
+        "accommodation_status": "Anggaran sementara.",
         "total_cost": transport_cost + attraction_cost + accommodation_cost,
         "food_available": bool(food_plan),
         "food_plan": food_plan,
@@ -2627,16 +2901,8 @@ def itinerary_option_metadata(
             f"{food_budget_high / Decimal(str(getattr(itinerary, 'duration', 1) or 1)):.2f}"
             if food_plan else ""
         ),
-        "food_dietary_notice": (
-            dietary_plan_notice(
-                food_plan,
-                itinerary_preferences.get("dietary_preferences"),
-            )
-            if food_plan else ""
-        ),
-        "food_restriction_message": dietary_restriction_message(
-            itinerary_preferences.get("dietary_preferences")
-        ) if not food_plan else "",
+        "food_dietary_notice": "",
+        "food_restriction_message": "",
         "accommodation_available": bool(accommodation),
         "accommodation": accommodation,
         "transport_accommodation_total": transport_accommodation_total,

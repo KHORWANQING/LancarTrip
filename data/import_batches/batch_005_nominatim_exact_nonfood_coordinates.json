@@ -1,0 +1,13 @@
+[
+  {
+    "operation": "UPDATE_EXISTING_PLACE",
+    "place_id": "381",
+    "place_name": "Taman Negeri Kenaboi",
+    "destination": "Negeri Sembilan",
+    "address": "Jelebu, Negeri Sembilan",
+    "latitude": 3.121797,
+    "longitude": 102.085016,
+    "verification_status": "verified",
+    "source_url": "https://www.openstreetmap.org/relation/16315061"
+  }
+]

@@ -30,11 +30,10 @@ from services.itinerary_service import (
     itinerary_option_metadata,
     itinerary_by_day,
     food_plan_for_destination,
-    dietary_restriction_message,
-    dietary_plan_notice,
     is_food_place,
     has_airport,
     get_airport_code,
+    requires_flight_transport,
     recommend_transport_options,
     get_accommodation_recommendations,
 )
@@ -64,6 +63,7 @@ from services.travelpayouts_graphql_adapter import (
     TravelpayoutsNetworkError,
     TravelpayoutsResponseError,
 )
+from services.gtfs_realtime_service import get_realtime_status
 
 
 user_bp = Blueprint("user", __name__)
@@ -160,7 +160,7 @@ def ai_dialog_generate():
     user_id = current_user.id if current_user.is_authenticated else None
     
     # Use new dynamic itinerary generation
-    from services.itinerary_service import generate_diverse_itineraries
+    from services.itinerary_service import generate_diverse_itineraries, StyleRecommendationError
     
     try:
         options = generate_diverse_itineraries(
@@ -168,8 +168,11 @@ def ai_dialog_generate():
             requirements["duration"],
             requirements["travel_styles"],
             dietary_preferences=requirements.get("dietary_preferences"),
-            user_id=user_id
+            user_id=user_id,
+            departure_date=requirements.get("departure_date", ""),
         )
+    except StyleRecommendationError as error:
+        return {"error": str(error)}, 422
     except Exception as error:
         logger.exception("Dynamic itinerary generation failed")
         # Keep a dynamic fallback without reintroducing fixed budget tiers.
@@ -187,6 +190,7 @@ def ai_dialog_generate():
                 "dietary_preferences": requirements.get("dietary_preferences", {}),
                 "transport_budget": transport_budget,
                 "source": "selection_dialog_fallback",
+                "departure_date": requirements.get("departure_date", ""),
             }
             itinerary, error = generate_itinerary(
                 requirements["destination"],
@@ -401,6 +405,20 @@ def flight_options(itinerary_id):
         flight_details.get("departure_date", ""),
         flight_details.get("return_date", ""),
     )
+    # Enrich ground-transport recommendations with official live-status data.
+    # The fare remains an estimate because the open feed does not publish fares.
+    if not current_app.testing:
+        live_status_cache = {}
+        for option in transport_options:
+            mode = option.get("mode", "")
+            cache_key = (mode, item.destination)
+            if cache_key not in live_status_cache:
+                live_status_cache[cache_key] = get_realtime_status(
+                    mode,
+                    item.destination,
+                    timeout=3,
+                )
+            option["realtime_status"] = live_status_cache[cache_key]
     airport_route = has_airport(
         flight_details.get("departure", "Kuala Lumpur")
     ) and has_airport(item.destination)
@@ -633,12 +651,13 @@ def flight_booking_redirect(itinerary_id):
                 "Unable to create Travelpayouts partner link"
             )
             flash(
-                "Pautan tempahan tidak dapat dijana buat sementara waktu.",
+                "Pautan rakan niaga tidak dapat dijana; pautan carian Aviasales digunakan.",
                 "warning",
             )
-            return redirect(
-                url_for("user.itinerary", itinerary_id=item.id)
-            )
+            # The saved Aviasales URL has already passed the trusted-host and
+            # route validation above. Keep the booking flow usable when the
+            # optional tracking-link API is temporarily unavailable.
+            return redirect(trusted_booking_url)
 
         flight_details.update({
             "flight_booking_sub_id": sub_id,
@@ -709,7 +728,31 @@ def itinerary(itinerary_id):
         flash(_("You do not have permission to view this itinerary."), "danger")
         return redirect(url_for("user.dashboard"))
     flight_details = json.loads(item.preferences_json or "{}")
-    accommodation_choices = get_accommodation_recommendations(item.destination, item.duration)
+    # Repair legacy itineraries that saved a bus/train before the East
+    # Malaysia transport rule was enforced. Sabah/Sarawak routes must never
+    # display or retain a ground-transport selection.
+    if (
+        requires_flight_transport(flight_details.get("departure", "Kuala Lumpur"), item.destination)
+        and flight_details.get("selected_transport_kind") != "flight"
+    ):
+        flight_details.update({
+            "selected_transport_mode": "Flight",
+            "selected_transport_mode_ms": "Penerbangan",
+            "selected_transport_kind": "flight",
+            "selected_transport_cost": "",
+            "selected_transport_estimated_price": "",
+            "selected_transport_note": "Flight required for this route",
+            "selected_transport_note_ms": "Penerbangan diperlukan untuk laluan ini",
+            "selected_transport_url": "",
+        })
+        item.preferences_json = json.dumps(flight_details)
+        db.session.commit()
+    accommodation_choices = get_accommodation_recommendations(
+        item.destination,
+        item.duration,
+        departure_date=flight_details.get("departure_date", ""),
+        return_date=flight_details.get("return_date", ""),
+    )
     accommodation = {
         "name": flight_details.get("selected_accommodation_name", ""),
         "price_label": flight_details.get("selected_accommodation_price_label", ""),
@@ -720,16 +763,38 @@ def itinerary(itinerary_id):
     }
     if not accommodation.get("name") and accommodation_choices:
         accommodation = accommodation_choices[0]
+    elif accommodation.get("name") and accommodation_choices:
+        # Existing itineraries may contain provider links generated before
+        # date-aware accommodation URLs were introduced. Refresh only the
+        # external search links while preserving the saved hotel and estimate.
+        matching_accommodation = next(
+            (
+                choice for choice in accommodation_choices
+                if choice.get("name") == accommodation.get("name")
+            ),
+            None,
+        )
+        if matching_accommodation:
+            for field in ("agoda_url", "booking_url", "airbnb_url", "checkin", "checkout"):
+                accommodation[field] = matching_accommodation.get(field, accommodation.get(field, ""))
+            refreshed_preferences = {
+                "selected_accommodation_agoda_url": accommodation.get("agoda_url", ""),
+                "selected_accommodation_booking_url": accommodation.get("booking_url", ""),
+                "selected_accommodation_airbnb_url": accommodation.get("airbnb_url", ""),
+            }
+            if any(
+                flight_details.get(key) != value
+                for key, value in refreshed_preferences.items()
+            ):
+                flight_details.update(refreshed_preferences)
+                item.preferences_json = json.dumps(flight_details)
+                db.session.commit()
     cost_breakdown = calculate_itinerary_total_cost(item, flight_details)
     food_plan, food_budget_low, food_budget_high = food_plan_for_destination(
-        item.destination, item.duration, flight_details.get("dietary_preferences")
+        item.destination, item.duration, flight_details.get("dietary_preferences"),
+        departure_date=flight_details.get("departure_date"),
     )
-    food_restriction_message = (
-        dietary_restriction_message(flight_details.get("dietary_preferences"))
-        if not food_plan else dietary_plan_notice(
-            food_plan, flight_details.get("dietary_preferences")
-        )
-    )
+    food_restriction_message = ""
     schedule = build_timed_schedule(
         item, {meal_day["day"]: meal_day for meal_day in food_plan}
     )
@@ -756,7 +821,6 @@ def itinerary(itinerary_id):
         food_budget_low=food_budget_low,
         food_budget_high=food_budget_high,
         food_restriction_message=food_restriction_message,
-        google_maps_api_key=current_app.config.get("GOOGLE_MAPS_API_KEY", ""),
         travelpayouts_enabled=travelpayouts_enabled(),
         accommodation=accommodation,
         final=False,
@@ -775,14 +839,10 @@ def final_itinerary(itinerary_id):
     flight_details = json.loads(item.preferences_json or "{}")
     cost_breakdown = calculate_itinerary_total_cost(item, flight_details)
     food_plan, food_budget_low, food_budget_high = food_plan_for_destination(
-        item.destination, item.duration, flight_details.get("dietary_preferences")
+        item.destination, item.duration, flight_details.get("dietary_preferences"),
+        departure_date=flight_details.get("departure_date"),
     )
-    food_restriction_message = (
-        dietary_restriction_message(flight_details.get("dietary_preferences"))
-        if not food_plan else dietary_plan_notice(
-            food_plan, flight_details.get("dietary_preferences")
-        )
-    )
+    food_restriction_message = ""
     live_price = get_live_flight_price(
         flight_details.get("departure", "Kuala Lumpur"),
         item.destination,
@@ -828,7 +888,8 @@ def download_itinerary(itinerary_id):
         Spacer(1, 8 * mm),
     ]
     food_plan, _, _ = food_plan_for_destination(
-        item.destination, item.duration, flight_details.get("dietary_preferences")
+        item.destination, item.duration, flight_details.get("dietary_preferences"),
+        departure_date=flight_details.get("departure_date"),
     )
     schedule = build_timed_schedule(item, {meal_day["day"]: meal_day for meal_day in food_plan})
     content.append(Paragraph(
@@ -856,7 +917,19 @@ def download_itinerary(itinerary_id):
         styles["Heading2"],
     ))
     content.append(Paragraph(
-        f"Accommodation: {cost_breakdown['accommodation_status']}",
+        f"Transport: RM {cost_breakdown['transport_cost']:.2f} | "
+        f"Confirmed attraction tickets: RM {cost_breakdown['attraction_cost']:.2f} | "
+        f"Accommodation: RM {cost_breakdown['accommodation_cost']:.2f}",
+        styles["BodyText"],
+    ))
+    if cost_breakdown["unknown_attraction_count"]:
+        content.append(Paragraph(
+            f"Not included: {cost_breakdown['unknown_attraction_count']} "
+            "attraction ticket(s) with unconfirmed prices.",
+            styles["BodyText"],
+        ))
+    content.append(Paragraph(
+        f"Accommodation note: {cost_breakdown['accommodation_status']}",
         styles["BodyText"],
     ))
     document.build(content)

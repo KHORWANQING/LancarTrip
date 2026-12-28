@@ -98,3 +98,20 @@ def test_validation_rejects_duration_as_departure(app):
                     "travel_styles": ["Keluarga"],
                 }
             )
+
+
+def test_validation_accepts_city_alias_and_multiple_styles(app):
+    with app.app_context():
+        result = validate_selection(
+            {
+                "destination": "Pulau Pinang",
+                "departure": "kangar",
+                "duration": "3",
+                "departure_date": "2099-12-18",
+                "travel_styles": ["Makanan", "Percutian Keluarga", "Membeli-belah"],
+            }
+        )
+
+    assert result["destination"] == "Pulau Pinang"
+    assert result["departure"] == "kangar"
+    assert result["travel_styles"] == ["Makanan", "Keluarga", "Membeli-belah"]

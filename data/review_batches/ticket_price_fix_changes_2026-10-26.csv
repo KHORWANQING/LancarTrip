@@ -1,0 +1,93 @@
+﻿id,destination,place_name,before_status,before_amount,after_status,after_amount,entrance_fee,entrance_fee_ms
+101,Cameron Highlands,The Sheep Sanctuary,unknown,0,paid,15,RM15 (Adult) / RM10 (Child),RM15 (Dewasa) / RM10 (Kanak-kanak)
+102,Cameron Highlands,Cameron Lavender Garden,unknown,0,paid,20,RM20 (Adult) / RM10 (Child),RM20 (Dewasa) / RM10 (Kanak-kanak)
+104,Cameron Highlands,Cactus Valley,unknown,0,paid,5,RM5 (Adult) / RM2 (Child),RM5 (Dewasa) / RM2 (Kanak-kanak)
+757,Cameron Highlands,Rose Valley,unknown,0,paid,5,Adult RM5; child RM3,Dewasa RM5; kanak-kanak RM3
+759,Cameron Highlands,O&R Garden,unknown,0,paid,16,Adult RM16; child RM6,Dewasa RM16; kanak-kanak RM6
+764,Cameron Highlands,Taman Eko Rimba Sungai Pauh,free,0,paid,3,Malaysian adult 13-59 RM3; child below 12/senior 60+ RM1.50; OKU free,Warganegara dewasa 13-59 RM3; kanak-kanak bawah 12/warga emas 60+ RM1.50; OKU percuma
+786,Cameron Highlands,Cameron Valley Tea Plantation,free,0,paid,4,Walking pass: adult RM4; children 12 and below and seniors 60+ free; buggy/ATV separate,Pas berjalan: dewasa RM4; kanak-kanak 12 tahun ke bawah dan warga emas 60 tahun ke atas percuma; buggy/ATV berasingan
+787,Cameron Highlands,Cameron Highlands Flora Park,unknown,0,paid,50,Published online admission: adult RM50; child (4-11 years / above 100 cm) RM10,Tiket masuk dalam talian: dewasa RM50; kanak-kanak (4-11 tahun / melebihi 100 cm) RM10
+434,Genting Highlands,Genting Strawberry Leisure Farm,unknown,0,paid,20,RM20 (adult admission; strawberry picking separate),RM20 (tiket masuk dewasa; memetik strawberi berasingan)
+782,Genting Highlands,Genting Nature Adventures - Awana Trail,unknown,0,paid,35,Self-guided trail: general public RM35/person (age 7+); Resorts World Awana hotel guests RM20/person,Denai tanpa pemandu: orang awam RM35/seorang (umur 7 tahun ke atas); tetamu hotel Resorts World Awana RM20/seorang
+775,Ipoh,Taman Eko Rimba Kledang Saiong,free,0,paid,2,Malaysian adult 18-59 RM2; child 6-17 RM1; under 6/senior 60+/OKU free,Warganegara dewasa 18-59 RM2; kanak-kanak 6-17 RM1; bawah 6/warga emas 60+/OKU percuma
+790,Ipoh,Tasik Cermin,unknown,0,paid,7,Malaysian admission RM7; boat tours charged separately,Tiket masuk warganegara RM7; lawatan bot dikenakan bayaran berasingan
+643,Johor,Zenxin Organic Park,paid,38,unknown,0,Adult from RM38,Dewasa dari RM38
+678,Johor,Kompleks Warisan Sultan Abu Bakar,free,0,paid,10,Malaysian general admission: adult RM10; child 2-17/senior 60+ RM5; under 2 and OKU free,Lawatan warganegara: dewasa RM10; kanak-kanak 2-17 tahun/warga emas 60+ RM5; bawah 2 tahun dan OKU percuma
+679,Johor,Johor Bahru Chinese Heritage Museum,unknown,0,paid,10,Adult RM10; child/student/senior RM5,Dewasa RM10; kanak-kanak/pelajar/warga emas RM5
+680,Johor,Taman Botani Diraja Johor,free,0,paid,2,Malaysian adult/senior RM2; age 5 and below/OKU free; online tickets only,Warganegara dewasa/warga emas RM2; 5 tahun ke bawah/OKU percuma; tiket dalam talian sahaja
+681,Johor,Gunung Ledang Taman Hutan Lagenda,free,0,paid,5,Malaysian park entry: adult RM5; student/senior RM3; child/OKU free. Hiking activities extra,Masuk taman warganegara: dewasa RM5; pelajar/warga emas RM3; kanak-kanak/OKU percuma. Aktiviti mendaki berbayar berasingan
+388,Kedah,Pusat Sains Negara Cawangan Utara,free,0,paid,2,Main gallery: adult 13-55 RM2; child 7-12 RM1; under 7/senior 56+/OKU free; themed exhibition extra,Galeri utama: dewasa 13-55 RM2; kanak-kanak 7-12 RM1; bawah 7/warga emas 56+/OKU percuma; pameran bertema berasingan
+622,Kedah,Muzium Padi Kedah,unknown,0,paid,5,Adult RM5; child 7-12 RM2,Dewasa RM5; kanak-kanak 7-12 tahun RM2
+225,Kelantan,Kota Bharu State Museum,unknown,0,paid,2,Malaysian: adult RM2; child RM1,Warganegara: dewasa RM2; kanak-kanak RM1
+369,Kelantan,Muzium Perang Bank Kerapu,unknown,0,paid,2,Malaysian: adult RM2; child RM1,Warganegara: dewasa RM2; kanak-kanak RM1
+370,Kelantan,Istana Jahar,unknown,0,paid,2,Malaysian: adult RM2; child RM1,Warganegara: dewasa RM2; kanak-kanak RM1
+774,Kelantan,Jelatok Agroedu Farm,unknown,0,paid,25,Farm visit package: adult RM25; child RM10,Pakej lawatan ladang: dewasa RM25; kanak-kanak RM10
+789,Kelantan,Balai Seni Lukis Kelantan,unknown,0,paid,2,Malaysian adult RM2; child RM1,Warganegara dewasa RM2; kanak-kanak RM1
+119,Kuala Lumpur,Islamic Arts Museum Malaysia,unknown,0,paid,20,Malaysian adult RM20; student RM10; Malaysian senior RM10; children under 6 free,Warganegara dewasa RM20; pelajar RM10; warga emas warganegara RM10; kanak-kanak bawah 6 tahun percuma
+120,Kuala Lumpur,Royal Malaysia Police Museum,unknown,0,free,0,Free admission,Masuk percuma
+125,Kuala Lumpur,Royal Selangor Visitor Centre,unknown,0,free,0,Free admission; guided tours complimentary; optional workshops charged separately,Masuk percuma; lawatan berpandu percuma; bengkel pilihan dikenakan bayaran berasingan
+126,Kuala Lumpur,National Textile Museum,unknown,0,paid,2,Malaysian adult RM2; senior/OKU RM1; Malaysian children 12 and below and secondary students in uniform free,Warganegara dewasa RM2; warga emas/OKU RM1; kanak-kanak warganegara 12 tahun ke bawah dan pelajar sekolah menengah beruniform percuma
+631,Langkawi,Taman Agroteknologi MARDI Langkawi,unknown,0,paid,15,Malaysian adult RM15; child 4-12 RM8,Warganegara dewasa RM15; kanak-kanak 4-12 tahun RM8
+633,Langkawi,Machinchang Petland by ENRat,paid,23,unknown,0,MyKad adult from RM23; MyKid child from RM18,MyKad dewasa dari RM23; MyKid kanak-kanak dari RM18
+674,Langkawi,Dream Forest Langkawi,free,0,paid,68,MyKad: adult 16-59 RM68; child 3-15 RM48; senior 60+ RM38; age 2 and below free,MyKad: dewasa 16-59 tahun RM68; kanak-kanak 3-15 tahun RM48; warga emas 60+ RM38; 2 tahun ke bawah percuma
+50,Melaka,Menara Taming Sari,unknown,0,paid,35,RM 35 / RM 35,RM 35 / RM 35
+52,Melaka,Melaka Zoo,unknown,0,paid,25,RM 25 / RM 25,RM 25 / RM 25
+53,Melaka,Taman Mini Malaysia & ASEAN,unknown,0,paid,20,RM 20 / RM 20,RM 20 / RM 20
+54,Melaka,Melaka Crocodile & Recreational Park,unknown,0,paid,20,RM 20 / RM 20,RM 20 / RM 20
+55,Melaka,Melaka Wonderland,unknown,0,paid,40,RM 40 / RM 40,RM 40 / RM 40
+56,Melaka,Submarine Museum,unknown,0,paid,10,RM 10 / RM 10,RM 10 / RM 10
+58,Melaka,Malaysia Prison Museum,unknown,0,paid,10,RM 10 / RM 10,RM 10 / RM 10
+61,Melaka,Melaka Butterfly & Reptile Sanctuary,unknown,0,paid,20,RM 20 / RM 20,RM 20 / RM 20
+62,Melaka,The Shore Sky Tower,unknown,0,paid,35,RM 35 / RM 35,RM 35 / RM 35
+467,Melaka,Muzium Seni Bina Malaysia,free,0,paid,2,"Malaysian adult RM2; senior/OKU RM1; Malaysian child <=12 free; foreign adult RM5, child 6-12 RM2, under 6 free","Dewasa Malaysia RM2; warga emas/OKU RM1; kanak Malaysia <=12 percuma; dewasa asing RM5, umur 6-12 RM2, bawah 6 percuma"
+647,Negeri Sembilan,Jelita Ostrich Farm,paid,10,unknown,0,Admission from RM10,Masuk dari RM10
+648,Negeri Sembilan,Ladang Alam Warisan,unknown,0,paid,3,Adult RM3; child RM2; activities charged separately,Dewasa RM3; kanak-kanak RM2; aktiviti berbayar berasingan
+769,Negeri Sembilan,PD Ostrich Show Farm,paid,20,unknown,0,"MyKad adult RM20-37; child RM15-25, depending on package","MyKad dewasa RM20-37; kanak-kanak RM15-25, mengikut pakej"
+770,Negeri Sembilan,PD Maze,free,0,paid,18,MyKad adult 13-59 RM18; child 6-12/senior 60+/OKU RM13; age 5 and below free,MyKad dewasa 13-59 RM18; kanak-kanak 6-12/warga emas 60+/OKU RM13; umur 5 tahun ke bawah percuma
+773,Negeri Sembilan,Galeri Diraja Tuanku Ja'afar,free,0,paid,13,Adult RM13; child/student/senior/OKU RM6; under 6 free,Dewasa RM13; kanak-kanak/pelajar/warga emas/OKU RM6; bawah 6 percuma
+777,Negeri Sembilan,X Park Port Dickson,paid,20,unknown,0,Activities RM20-105 depending on activity selected,Aktiviti RM20-105 mengikut aktiviti yang dipilih
+469,Pahang,Muzium Sungai Lembing,free,0,paid,2,"Malaysian adult RM2; senior/OKU RM1; Malaysian child <=12 free; foreign adult RM5, child 6-12 RM2, under 6 free","Dewasa Malaysia RM2; warga emas/OKU RM1; kanak Malaysia <=12 percuma; dewasa asing RM5, umur 6-12 RM2, bawah 6 percuma"
+734,Pahang,Taman Eko Rimba Lentang,free,0,paid,3,Malaysian adult 13-59 RM3; child below 12/senior 60+ RM1.50; OKU free; hiking permits extra,Warganegara dewasa 13-59 RM3; kanak-kanak bawah 12/warga emas 60+ RM1.50; OKU percuma; permit mendaki berasingan
+735,Pahang,Taman Eko Rimba Gunung Senyum,free,0,paid,3,Malaysian adult 13-59 RM3; child below 12/senior 60+ RM1.50; OKU free; hiking permits extra,Warganegara dewasa 13-59 RM3; kanak-kanak bawah 12/warga emas 60+ RM1.50; OKU percuma; permit mendaki berasingan
+763,Pahang,Taman Eko Rimba Chamang,free,0,paid,3,Malaysian adult 13-59 RM3; child below 12/senior 60+ RM1.50; OKU free,Warganegara dewasa 13-59 RM3; kanak-kanak bawah 12/warga emas 60+ RM1.50; OKU percuma
+765,Pahang,The Bentong Farm,free,0,paid,48,MyKad day pass: adult 12+ RM48; child 11 and below/senior 60+ RM38; below 90cm free,Pas harian MyKad: dewasa 12+ RM48; kanak-kanak 11 tahun ke bawah/warga emas 60+ RM38; bawah 90cm percuma
+766,Pahang,Taman Negeri Rompin,free,0,paid,30,Malaysian adult 13-59 RM30; child 3-12 RM10; senior 60+ RM15; OKU free,Warganegara dewasa 13-59 RM30; kanak-kanak 3-12 RM10; warga emas 60+ RM15; OKU percuma
+468,Perak,Muzium Perak,free,0,paid,2,"Malaysian adult RM2; senior/OKU RM1; Malaysian child <=12 free; foreign adult RM5, child 6-12 RM2, under 6 free","Dewasa Malaysia RM2; warga emas/OKU RM1; kanak Malaysia <=12 percuma; dewasa asing RM5, umur 6-12 RM2, bawah 6 percuma"
+635,Perak,The Treasure at Taman Herba Gopeng,paid,10,unknown,0,Admission from RM10/person,Masuk dari RM10 seorang
+682,Perak,Tanjung Tualang Tin Dredge No. 5,free,0,paid,38,Age 4 and above RM38; age 0-3 free; online tickets only,4 tahun ke atas RM38; 0-3 tahun percuma; tiket dalam talian sahaja
+683,Perak,Galeri Rumah Lat,free,0,paid,5,Malaysian: adult 18-59 RM5; age 7-17/student RM2; age 6 and below/senior 60+/OKU free,Warganegara: dewasa 18-59 RM5; 7-17 tahun/pelajar RM2; 6 tahun ke bawah/warga emas 60+/OKU percuma
+706,Perak,Taman Eko Rimba Kuala Woh,free,0,paid,2,Malaysian adult 18-59 RM2; child 6-17 RM1; under 6/senior 60+/OKU free,Warganegara dewasa 18-59 RM2; kanak-kanak 6-17 RM1; bawah 6/warga emas 60+/OKU percuma
+228,Perlis,Gua Kelam,free,0,paid,2,"Malaysian: adult RM2; child under 12 RM1; OKU free. Optional cave exploration, gallery, VR and mirror house charged separately.","Warganegara: dewasa RM2; kanak-kanak bawah 12 RM1; OKU percuma. Aktiviti eksplorasi gua, galeri, VR dan rumah cermin dikenakan bayaran berasingan."
+362,Perlis,Taman Negeri Perlis,free,0,paid,2,Malaysian: adult RM2; child 6-17 RM1; under 6/OKU free. Camping and accommodation charged separately.,Warganegara: dewasa RM2; kanak-kanak 6-17 RM1; bawah 6 tahun/OKU percuma. Perkhemahan dan penginapan dikenakan bayaran berasingan.
+629,Perlis,Taman Buah-Buahan Eksotik Negeri Perlis,free,0,paid,2,Malaysian adult RM2; child/senior 60+ RM1; under 6/OKU free,Warganegara dewasa RM2; kanak-kanak/warga emas 60+ RM1; bawah 6/OKU percuma
+630,Perlis,Santuari Ikan Air Tawar Timah Tasoh,unknown,0,paid,5,Adult RM5; child RM3,Dewasa RM5; kanak-kanak RM3
+696,Perlis,Taman Eko-Rimba Bukit Ayer,free,0,paid,2,"Malaysian: adult RM2; child under 18 RM1; OKU free. Optional pool: adult RM5, child RM3","Warganegara: dewasa RM2; kanak-kanak bawah 18 RM1; OKU percuma. Kolam pilihan: dewasa RM5, kanak-kanak RM3"
+698,Perlis,Rimba Herba Perlis,free,0,paid,2,Malaysian: adult RM2; child RM1; OKU free,Warganegara: dewasa RM2; kanak-kanak RM1; OKU percuma
+760,Perlis,Stesen Penyelidikan FRIM Mata Ayer,unknown,0,paid,5,Adult RM5; child/student RM3,Dewasa RM5; kanak-kanak/pelajar RM3
+475,Sabah,Bornean Sun Bear Conservation Centre,free,0,paid,10,"Malaysian adult RM10, age 2-17 RM5; foreign adult RM50, age 2-17 RM25; under 2 free","Dewasa Malaysia RM10, umur 2-17 RM5; dewasa asing RM50, umur 2-17 RM25; bawah 2 percuma"
+652,Sabah,Karanahan View,free,0,unknown,0,Malaysian adult from RM6; child under 12 from RM4; under 2/OKU free,Warganegara dewasa dari RM6; kanak-kanak bawah 12 dari RM4; bawah 2/OKU percuma
+667,Sabah,Sabah Agriculture Park,free,0,paid,10,Malaysian: adult RM10; student/senior/retiree RM7; child under 13 RM5; accompanied child under 6 and OKU free,Warganegara: dewasa RM10; pelajar/warga emas/pesara RM7; bawah 13 tahun RM5; bawah 6 tahun bersama dewasa dan OKU percuma
+668,Sabah,Rumah Terbalik Sabah,free,0,paid,18,House + 2 train rides: adult RM18; child 4-12 RM10; under 3 free. With 3D museum: adult RM28; child RM15,Rumah + 2 perjalanan kereta api: dewasa RM18; kanak-kanak 4-12 tahun RM10; bawah 3 tahun percuma. Kombo muzium 3D: dewasa RM28; kanak-kanak RM15
+669,Sabah,Lok Kawi Wildlife Park,free,0,paid,10,Malaysian: adult 18-59 RM10; child 3-17 RM5; seniors and OKU free,Warganegara: dewasa 18-59 tahun RM10; kanak-kanak 3-17 tahun RM5; warga emas dan OKU percuma
+670,Sabah,UMS Aquarium and Marine Museum,free,0,paid,10,Malaysian: adult RM10; child/student/senior RM5; OKU cardholders free; optional camera pass RM5,Warganegara: dewasa RM10; kanak-kanak/pelajar/warga emas RM5; pemegang kad OKU percuma; pas kamera pilihan RM5
+627,Sarawak,The Ranee Museum,free,0,paid,10,Malaysian RM10; concession RM5; under 7 free,Warganegara RM10; konsesi RM5; bawah 7 tahun percuma
+663,Sarawak,Jong's Crocodile Farm and Zoo,free,0,paid,30,MyKad/MyKid: adult RM30; child 3-11 RM15; under 3 and OKU cardholders free,MyKad/MyKid: dewasa RM30; kanak-kanak 3-11 tahun RM15; bawah 3 tahun dan pemegang kad OKU percuma
+666,Sarawak,Gunung Gading National Park,free,0,paid,10,Malaysian: adult RM10; senior/disabled RM5; child over 6 and under 18 RM3; age 6 and below free,Warganegara: dewasa RM10; warga emas/OKU RM5; kanak-kanak lebih 6 hingga bawah 18 tahun RM3; 6 tahun ke bawah percuma
+640,Selangor,HL Dragon Fruit Eco Farm,paid,10,unknown,0,Admission from RM10/person,Masuk dari RM10 seorang
+688,Selangor,G2G Animal Garden,free,0,paid,32,MyKad: adult RM32; child/senior RM27; below 90cm free,MyKad: dewasa RM32; kanak-kanak/warga emas RM27; bawah 90cm percuma
+691,Selangor,Zoo Negara Malaysia,free,0,paid,55,Malaysian: adult RM55; child 3-12 RM28; senior 60+ RM33; under 36 months/OKU cardholders free,Warganegara: dewasa RM55; kanak-kanak 3-12 tahun RM28; warga emas 60+ RM33; bawah 36 bulan/pemegang kad OKU percuma
+692,Selangor,Perkampungan Budaya Mah Meri,unknown,0,paid,20,Malaysian: adult RM20; child/senior RM15,Warganegara: dewasa RM20; kanak-kanak/warga emas RM15
+693,Selangor,Wet World Shah Alam,paid,39,unknown,0,From RM39 per person (Malaysia Tourism deal; whole-day entrance ticket),Dari RM39 seorang (tawaran Tourism Malaysia; tiket masuk sehari)
+694,Selangor,Bangi Wonderland,free,0,unknown,0,MyKad holders from RM48; below 90cm free,Pemegang MyKad dari RM48; bawah 90cm percuma
+704,Selangor,Muzium Permainan Tradisional Kuala Selangor,free,0,paid,3,Malaysian adult RM3; children 12 and below free,Warganegara dewasa RM3; kanak-kanak 12 tahun ke bawah percuma
+742,Selangor,KidZania Kuala Lumpur,free,0,unknown,0,Online: age 6-17 from RM84; adult 18-59 from RM48.30; age 3-5 from RM40.60; age 0-2 free; 5% entertainment tax except toddlers,Dalam talian: umur 6-17 dari RM84; dewasa 18-59 dari RM48.30; umur 3-5 dari RM40.60; umur 0-2 percuma; cukai hiburan 5% kecuali tiket 3-5 tahun
+744,Selangor,SplashMania Waterpark,free,0,paid,125,Adult 13-59 RM125; child 3-12/senior 60+ RM110; Malaysian OKU RM65; under 3 free with paying adult,Dewasa 13-59 RM125; kanak-kanak 3-12/warga emas 60+ RM110; OKU Malaysia RM65; bawah 3 percuma bersama dewasa bertiket
+746,Selangor,Taman Eko Rimba Sungai Tekala,unknown,0,paid,2,Adult RM2; child 12 and below RM1; camping extra,Dewasa RM2; kanak-kanak 12 tahun ke bawah RM1; perkhemahan berasingan
+223,Terengganu,Islamic Civilization Park,free,0,paid,24,Monument Park: adult RM24; child 7-12/senior 60+ RM19; child 6 and below free with parent. River cruise/packages priced separately.,Taman Monumen: dewasa RM24; kanak-kanak 7-12/warga emas 60+ RM19; kanak-kanak 6 tahun ke bawah percuma bersama ibu bapa. Pelayaran sungai/pakej berbayar berasingan.
+700,Terengganu,Taman Eko Rimba Sekayu,free,0,paid,2,Malaysian: adult RM2; child RM1; senior/OKU free,Warganegara: dewasa RM2; kanak-kanak RM1; warga emas/OKU percuma
+736,Terengganu,Taman Eko Rimba Lata Tembakah,free,0,paid,2,Malaysian adult RM2; child RM1; senior/OKU free; camping/hiking permits extra,Warganegara dewasa RM2; kanak-kanak RM1; warga emas/OKU percuma; perkhemahan/permit mendaki berasingan
+737,Terengganu,Taman Eko Rimba Lata Belatan,free,0,paid,2,Malaysian adult RM2; child RM1; senior/OKU free; camping/hiking permits extra,Warganegara dewasa RM2; kanak-kanak RM1; warga emas/OKU percuma; perkhemahan/permit mendaki berasingan
+738,Terengganu,Taman Eko Rimba Chemerong,free,0,paid,2,Malaysian adult RM2; child RM1; senior/OKU free; camping/hiking permits extra,Warganegara dewasa RM2; kanak-kanak RM1; warga emas/OKU percuma; perkhemahan/permit mendaki berasingan
+780,Terengganu,Pusat Sains dan Kreativiti Terengganu,unknown,0,paid,25,Science and Dinosaur galleries: adult (18-60) RM25; student (3-17) RM23; family (2 adults + 2 students) RM80; senior/OKU RM15,Galeri Sains dan Dinosaur: dewasa (18-60) RM25; pelajar (3-17) RM23; keluarga (2 dewasa + 2 pelajar) RM80; warga emas/OKU RM15
+784,Terengganu,Kuala Terengganu Drawbridge Gallery,free,0,unknown,0,"Citizen gallery: weekday adult (13-59) RM13, child (3-12)/senior RM8; weekend adult RM15, child/senior RM10; shoe cover RM2; physically impaired visitors free; hydraulic tour separate","Galeri warganegara: hari biasa dewasa (13-59) RM13, kanak-kanak (3-12)/warga emas RM8; hujung minggu dewasa RM15, kanak-kanak/warga emas RM10; sarung kasut RM2; individu kelainan fizikal percuma; lawatan hidraulik berasingan"
+785,Terengganu,Taman Eko Rimba Lata Payung,unknown,0,paid,10,Park admission RM10; mountain hikes and guides separate,Masuk taman RM10; pendakian gunung dan pemandu berasingan

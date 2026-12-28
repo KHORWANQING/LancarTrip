@@ -1,5 +1,10 @@
 import os
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ModuleNotFoundError:  # Optional in minimal/local runtime environments.
+    def load_dotenv():
+        return False
+
 #hi wanqing
 load_dotenv()
 

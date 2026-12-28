@@ -17,23 +17,18 @@
   let awaitingDeparture = false;
   let awaitingDepartureDate = false;
   let awaitingDuration = false;
-  let dietaryPickerShown = false;
 
   const labels = language === "ms"
     ? {
         greeting: "Hai! Ke manakah anda ingin melancong?",
+        destinationInvalid: "Sila masukkan destinasi yang sah, contohnya Pulau Pinang.",
         durationQuestion: "Berapa hari dan malam anda ingin melancong?",
         departureDateQuestion: "Pilih tarikh bertolak anda.",
         styleQuestion: "Gaya pelancongan anda adalah? Sila pilih satu atau lebih.",
-        dietaryQuestion: "Adakah anda mempunyai alahan makanan atau memerlukan makanan halal?",
-        halalLabel: "Saya memerlukan makanan halal",
-        allergyLabel: "Alahan makanan (jika ada)",
-        allergyPlaceholder: "Contoh: kacang, makanan laut",
-        noAllergy: "Tiada alahan",
-        confirmDietary: "Sahkan pilihan makanan",
         departureQuestion: "Dari mana anda akan bertolak?",
-        departureInvalid: "Sila masukkan nama bandar berlepas, contohnya Ipoh. Tempoh perjalanan perlu dimasukkan selepas itu.",
-        durationInvalid: "Sila masukkan tempoh seperti 3 hari atau 3 hari 2 malam.",
+        departureInvalid: "Sila masukkan nama bandar berlepas yang sah, contohnya Ipoh.",
+        departureSameDestination: "Bandar bertolak mesti berbeza daripada destinasi. Sila masukkan bandar asal anda, contohnya Kuala Lumpur.",
+        durationInvalid: "Sila masukkan tempoh yang betul seperti 3 hari atau 3 hari 2 malam.",
         durationRecorded: "Tempoh perjalanan sudah dicatat. Sekarang, sila masukkan bandar berlepas, contohnya Ipoh.",
         error: "Maaf, sesuatu telah berlaku. Sila cuba lagi.",
         sending: "Menghantar...",
@@ -42,13 +37,11 @@
         styles: [
           ["Santai", "Santai"],
           ["Budaya", "Budaya"],
-          ["Makanan", "Makanan"],
           ["Alam Semula Jadi", "Alam Semula Jadi"],
           ["Pengembaraan", "Pengembaraan"],
           ["Keluarga", "Percutian Keluarga"],
           ["Membeli-belah", "Membeli-belah"],
           ["Jalan Bandar", "Jelajah Bandar"],
-          ["Taman Tema & Hiburan", "Taman Tema & Hiburan"],
         ],
       }
     : {
@@ -56,6 +49,7 @@
         durationQuestion: "How many days and nights would you like to travel?",
         styleQuestion: "What travel style do you prefer? You may choose more than one.",
         departureQuestion: "Which city are you departing from?",
+        departureSameDestination: "The departure city must be different from the destination. Please enter your starting city, for example Kuala Lumpur.",
         error: "Sorry, something went wrong. Please try again.",
         sending: "Sending...",
         chooseStyle: "Choose your travel style",
@@ -63,13 +57,11 @@
         styles: [
           ["Santai", "Relaxed"],
           ["Budaya", "Culture & Heritage"],
-          ["Makanan", "Food"],
           ["Alam Semula Jadi", "Nature"],
           ["Pengembaraan", "Adventure"],
           ["Keluarga", "Family Holiday"],
           ["Membeli-belah", "Shopping"],
           ["Jalan Bandar", "City Exploration"],
-          ["Taman Tema & Hiburan", "Theme Parks & Entertainment"],
         ],
       };
 
@@ -88,11 +80,60 @@
     return match ? Number(match[1]) : null;
   };
 
+  const hasInvalidDuration = (content) => {
+    const match = content.match(/(\d+)\s*hari\b.*?(\d+)\s*malam\b/i);
+    if (!match) return false;
+    const days = Number(match[1]);
+    const nights = Number(match[2]);
+    return nights > days || days < 1 || nights < 0;
+  };
+
   const looksLikeDate = (content) => /^\d{4}-\d{2}-\d{2}$/.test(content.trim());
+  const supportedDestinations = [
+    "pulau pinang", "penang", "george town", "ipoh", "langkawi", "melaka", "malacca",
+    "kuala lumpur", "kl", "genting", "genting highlands", "cameron", "cameron highlands",
+    "kedah", "alor setar", "perlis", "kangar", "perak", "pahang", "kuantan",
+    "selangor", "subang", "negeri sembilan", "seremban", "kelantan", "kota bharu",
+    "terengganu", "kuala terengganu", "johor", "johor bahru", "sabah", "kota kinabalu",
+    "sarawak", "kuching",
+  ];
+  const isValidDestination = (content) => {
+    const value = content.trim().toLocaleLowerCase("ms").replace(/\s+/g, " ");
+    return supportedDestinations.some((destination) => (
+      value === destination || value.includes(destination)
+    ));
+  };
   const isValidDeparture = (content) => {
     const value = content.trim();
-    return value.length >= 2 && /\p{L}/u.test(value) && !looksLikeDate(value);
+    return value.length >= 2 && /\p{L}/u.test(value) && !looksLikeDate(value)
+      && supportedDepartureCities.has(normalizeCity(value));
   };
+  const cityAliases = new Map([
+    ["penang", "pulau pinang"], ["pulau pinang", "pulau pinang"], ["george town", "pulau pinang"],
+    ["kl", "kuala lumpur"], ["kuala lumpur", "kuala lumpur"],
+    ["langkawi", "langkawi"], ["pulau langkawi", "langkawi"],
+    ["melaka", "melaka"], ["malacca", "melaka"],
+    ["genting", "genting highlands"], ["genting highlands", "genting highlands"], ["tanah tinggi genting", "genting highlands"],
+    ["cameron", "cameron highlands"], ["cameron highland", "cameron highlands"], ["cameron highlands", "cameron highlands"], ["tanah tinggi cameron", "cameron highlands"],
+    ["sabah", "sabah"], ["kota kinabalu", "sabah"],
+    ["sarawak", "sarawak"], ["kuching", "sarawak"],
+    // Accept Malaysian state names as departure input and route them through
+    // the corresponding supported airport/city alias.
+    ["perak", "ipoh"], ["kedah", "alor setar"], ["perlis", "kangar"],
+    ["pahang", "kuantan"], ["kelantan", "kota bharu"],
+    ["terengganu", "kuala terengganu"], ["negeri sembilan", "seremban"],
+    ["johor", "johor bahru"], ["selangor", "subang"], ["pulau pinang", "pulau pinang"],
+  ]);
+  const normalizeCity = (value) => {
+    const normalized = String(value || "").trim().toLocaleLowerCase("ms").replace(/\s+/g, " ");
+    return cityAliases.get(normalized) || normalized;
+  };
+  const supportedDepartureCities = new Set([
+    "kuala lumpur", "ipoh", "johor bahru", "alor setar", "kangar", "kota bharu", "kuantan",
+    "melaka", "pulau pinang", "george town", "langkawi", "kota kinabalu", "sandakan",
+    "tawau", "kuching", "miri", "sibu", "bintulu", "kuala terengganu", "subang",
+    "seremban", "putrajaya", "klia", "klia1", "klia2",
+  ].map((city) => normalizeCity(city)));
 
   const recordUserOnly = (content) => {
     conversation.push({ role: "user", content });
@@ -146,11 +187,15 @@
     if (!requirements.duration) return "duration";
     if (!requirements.departure_date) return "departureDate";
     if (!requirements.travel_styles?.length) return "style";
-    if (!requirements.dietary_preferences) return "dietary";
     return "complete";
   };
 
-  const showStylePicker = () => {
+  const showStylePicker = (reset = false) => {
+    if (reset) {
+      const previousPicker = messages.querySelector(".dialog-style-picker");
+      if (previousPicker) previousPicker.remove();
+      stylePickerShown = false;
+    }
     if (stylePickerShown) return;
     stylePickerShown = true;
     const picker = document.createElement("div");
@@ -184,59 +229,6 @@
         travel_styles: selected,
         travel_style: selected[0],
       };
-      showDietaryPicker();
-    });
-    picker.appendChild(button);
-    messages.appendChild(picker);
-    messages.scrollTop = messages.scrollHeight;
-    form.hidden = true;
-  };
-
-  const showDietaryPicker = () => {
-    if (dietaryPickerShown) return;
-    dietaryPickerShown = true;
-    addMessage("assistant", labels.dietaryQuestion);
-    const picker = document.createElement("div");
-    picker.className = "dialog-style-picker dietary-picker";
-    const halalLabel = document.createElement("label");
-    halalLabel.className = "selection-card";
-    const halalCheckbox = document.createElement("input");
-    halalCheckbox.type = "checkbox";
-    halalLabel.append(halalCheckbox, document.createTextNode(` ${labels.halalLabel}`));
-    picker.appendChild(halalLabel);
-    const allergyLabel = document.createElement("label");
-    allergyLabel.className = "form-label mt-3";
-    allergyLabel.textContent = labels.allergyLabel;
-    const allergyInput = document.createElement("input");
-    allergyInput.className = "form-control";
-    allergyInput.type = "text";
-    allergyInput.placeholder = labels.allergyPlaceholder;
-    allergyLabel.appendChild(allergyInput);
-    picker.appendChild(allergyLabel);
-    const noAllergy = document.createElement("p");
-    noAllergy.className = "small text-muted mb-0";
-    noAllergy.textContent = labels.noAllergy;
-    picker.appendChild(noAllergy);
-    const button = document.createElement("button");
-    button.className = "btn btn-primary mt-3";
-    button.type = "button";
-    button.textContent = labels.confirmDietary;
-    button.addEventListener("click", () => {
-      const allergies = allergyInput.value
-        .split(/[,;]+/)
-        .map((value) => value.trim())
-        .filter(Boolean);
-      requirements = {
-        ...requirements,
-        dietary_preferences: {
-          halal_required: halalCheckbox.checked,
-          allergies,
-        },
-      };
-      addMessage("user", halalCheckbox.checked
-        ? `Halal${allergies.length ? `; alahan: ${allergies.join(", ")}` : ""}`
-        : (allergies.length ? `Alahan: ${allergies.join(", ")}` : labels.noAllergy));
-      picker.remove();
       showSummary();
     });
     picker.appendChild(button);
@@ -257,14 +249,6 @@
       .join(", ");
     const depRow = document.getElementById("summary-departure");
     if (depRow) depRow.textContent = requirements.departure || "Kuala Lumpur";
-    const dietaryRow = document.getElementById("summary-dietary");
-    if (dietaryRow) {
-      const dietary = requirements.dietary_preferences || {};
-      const allergyText = dietary.allergies?.length
-        ? `; alahan: ${dietary.allergies.join(", ")}`
-        : "; tiada alahan dinyatakan";
-      dietaryRow.textContent = `${dietary.halal_required ? "Halal diperlukan" : "Halal tidak diwajibkan"}${allergyText}`;
-    }
     summary.hidden = false;
     form.hidden = true;
   };
@@ -311,8 +295,6 @@
       } else if (step === "style") {
         addMessage("assistant", labels.styleQuestion);
         showStylePicker();
-      } else if (step === "dietary") {
-        showDietaryPicker();
       } else {
         form.hidden = false;
       }
@@ -337,6 +319,10 @@
       if (awaitingDuration) {
         recordUserOnly(content);
         const duration = extractDuration(content);
+        if (hasInvalidDuration(content)) {
+          addMessage("assistant", labels.durationInvalid);
+          return;
+        }
         if (!duration && content && !looksLikeDate(content)) {
           requirements = {...requirements, departure: content};
           addMessage("assistant", labels.durationQuestion);
@@ -386,6 +372,10 @@
           addMessage("assistant", labels.departureInvalid);
           return;
         }
+        if (normalizeCity(content) === normalizeCity(requirements.destination)) {
+          addMessage("assistant", labels.departureSameDestination);
+          return;
+        }
         awaitingDeparture = false;
         requirements = {...requirements, departure: content};
         const step = nextStep();
@@ -396,6 +386,10 @@
           showStylePicker();
         }
       } else {
+        if (!requirements.destination && !isValidDestination(content)) {
+          addMessage("assistant", labels.destinationInvalid);
+          return;
+        }
         sendMessage(content);
       }
     }
@@ -416,6 +410,10 @@
     } catch (error) {
       addMessage("assistant", error.message || labels.error);
       button.disabled = false;
+      button.textContent = labels.confirm || "Teruskan ke itinerari";
+      requirements = { ...requirements, travel_styles: [], travel_style: null };
+      summary.hidden = true;
+      showStylePicker(true);
     }
   });
 })();
