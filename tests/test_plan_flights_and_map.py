@@ -52,7 +52,7 @@ def test_plan_flights(client, app, monkeypatch, caplog, destination, code):
     monkeypatch.setattr(booking, "request_travelpayouts_prices_one_way",
                         lambda *args, **kwargs: {"data": {"prices_one_way": []}})
     page = client.get(url).get_data(as_text=True)
-    assert "Tiada penerbangan masa nyata" in page
+    assert "Tiada penerbangan masa nyata" not in page
     assert "MYR 123.45" not in page
     assert "Bas Ekspres" not in page
 
@@ -61,7 +61,7 @@ def test_plan_flights(client, app, monkeypatch, caplog, destination, code):
 
     monkeypatch.setattr(booking, "request_travelpayouts_prices_one_way", fail)
     page = client.get(url).get_data(as_text=True)
-    assert "Tiada penerbangan masa nyata" in page
+    assert "Tiada penerbangan masa nyata" not in page
     assert "TravelpayoutsAuthenticationError" in caplog.text
     assert "private response" not in caplog.text
     assert "Bas Ekspres" not in page
@@ -121,7 +121,7 @@ def test_penang_three_days_offers_distinct_schedules_and_transport(app, client, 
     page = client.get(url).get_data(as_text=True)
     assert page.count("transport-primary") == 3
     assert "Kereta Api Laju ETS" in page and "Bas Ekspres" in page
-    assert "Tiada penerbangan masa nyata" in page
+    assert "Tiada penerbangan masa nyata" not in page
 
     monkeypatch.setattr("services.itinerary_service.get_live_flight_price", lambda *args: {
         "source": "travelpayouts", "price_type": "cached", "price": "MYR 125.38",

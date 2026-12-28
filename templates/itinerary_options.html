@@ -57,9 +57,6 @@
       <div class="journey-details">
         <div class="detail-section">
           <h4>{{ _('Pengangkutan') }}</h4>
-          {% if plan.metadata.flight_unavailable %}
-            <p class="detail-note">✈️ Tiada penerbangan masa nyata buat masa ini.</p>
-          {% endif %}
           {% if plan.metadata.transport %}
             {% set t = plan.metadata.transport %}
             <div class="detail-value transport-primary">
