@@ -5,6 +5,8 @@ from sqlalchemy.engine import make_url
 
 
 BASE_DIR = Path(__file__).resolve().parent
+DATABASE_DIR = BASE_DIR / "database"
+DATABASE_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def _load_env_file():
@@ -24,7 +26,7 @@ _load_env_file()
 
 class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-change-me")
-    SQLALCHEMY_DATABASE_URI = f"sqlite:///{BASE_DIR / 'database' / 'travel.db'}"
+    SQLALCHEMY_DATABASE_URI = f"sqlite:///{DATABASE_DIR / 'travel.db'}"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     FLIGHT_API_PROVIDER = os.environ.get("FLIGHT_API_PROVIDER", "duffel").lower()
     FLIGHT_API_KEY = os.environ.get("FLIGHT_API_KEY", "")
