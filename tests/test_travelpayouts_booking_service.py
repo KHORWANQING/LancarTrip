@@ -225,7 +225,7 @@ def test_service_returns_empty_when_api_has_no_requested_date(monkeypatch):
     ) == []
 
 
-def test_service_discards_price_without_ticket_link(monkeypatch):
+def test_service_keeps_price_without_ticket_link(monkeypatch):
     monkeypatch.setenv(
         "TRAVELPAYOUTS_AVIASALES_BASE_URL", "https://www.aviasales.com"
     )
@@ -237,9 +237,12 @@ def test_service_discards_price_without_ticket_link(monkeypatch):
         lambda query, api_token=None: {"data": {"prices_one_way": [missing_link]}},
     )
 
-    assert booking_service.get_travelpayouts_transport_options(
+    offers = booking_service.get_travelpayouts_transport_options(
         "Kuala Lumpur", "Pulau Pinang", None, "2026-12-09"
-    ) == []
+    )
+    assert len(offers) == 1
+    assert offers[0]["value"] == 150
+    assert not offers[0]["booking_url"]
 
 
 def test_service_rejects_invalid_date_format():

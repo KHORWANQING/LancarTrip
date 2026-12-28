@@ -17,6 +17,7 @@ from urllib.parse import urlsplit, urlunsplit
 from services.itinerary_service import get_airport_code
 from services.travelpayouts_graphql_adapter import (
     TravelpayoutsConfigurationError,
+    TravelpayoutsResponseError,
     build_prices_one_way_query,
     extract_prices_one_way,
     request_travelpayouts_prices_one_way,
@@ -28,8 +29,6 @@ TRUSTED_AVIASALES_HOSTS = {"aviasales.com", "www.aviasales.com"}
 REQUIRED_PRICE_FIELDS = (
     "departure_at",
     "value",
-    "trip_duration",
-    "ticket_link",
 )
 DEFAULT_PAGE_LIMIT = 12
 DEFAULT_MAX_PRICE_PAGES = 10
@@ -61,7 +60,7 @@ def filter_travelpayouts_prices_by_budget(prices, budget):
             numeric_value = float(price["value"])
         except (TypeError, ValueError):
             continue
-        if not math.isfinite(numeric_value):
+        if not math.isfinite(numeric_value) or numeric_value <= 0:
             continue
         if budget_range is None or minimum <= numeric_value <= maximum:
             filtered.append(price)
@@ -282,6 +281,7 @@ def get_travelpayouts_transport_options(
             origin=origin_code,
             destination=destination_code,
             depart_dates=[requested_date],
+            currency="MYR",
             limit=page_limit,
             offset=page_number * page_limit,
             sort_by="price",
@@ -291,6 +291,8 @@ def get_travelpayouts_transport_options(
             query, api_token=api_token
         )
         page_prices = extract_prices_one_way(response)
+        if page_prices is None or "prices_one_way" not in response.get("data", {}):
+            raise TravelpayoutsResponseError("Invalid prices_one_way response")
         if not page_prices:
             break
         prices.extend(
@@ -315,14 +317,14 @@ def get_travelpayouts_transport_options(
     options = []
     for price in filter_travelpayouts_prices_by_budget(prices, budget):
         try:
-            booking_url = build_aviasales_url(price["ticket_link"])
+            booking_url = build_aviasales_url(price.get("ticket_link"))
         except (TravelpayoutsConfigurationError, ValueError):
-            continue
+            booking_url = ""
         options.append({
             "departure_at": price["departure_at"],
-            "value": price["value"],
-            "trip_duration": price["trip_duration"],
-            "ticket_link": price["ticket_link"],
+            "value": float(price["value"]),
+            "trip_duration": price.get("trip_duration"),
+            "ticket_link": price["ticket_link"] if booking_url else "",
             "booking_url": booking_url,
             "budget": budget,
             "passenger_count": passengers,

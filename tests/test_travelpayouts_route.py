@@ -487,7 +487,8 @@ def test_travelpayouts_service_error_keeps_page_available_and_is_distinct(
     assert b"Perkhidmatan penerbangan tidak tersedia buat sementara waktu" in response.data
     assert b"Tiada harga penerbangan tersedia" not in response.data
     assert "Travelpayouts flight search failed" in caplog.text
-    assert "Travelpayouts unavailable" in caplog.text
+    assert "RuntimeError" in caplog.text
+    assert "Travelpayouts unavailable" not in caplog.text
 
 
 def test_existing_flightapi_provider_still_renders_results(client, app, monkeypatch):

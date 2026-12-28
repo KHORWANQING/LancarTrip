@@ -42,14 +42,18 @@
               <p class="mb-3"><strong>{{ departure_date[8:10]|int }} {{ month_names[departure_date[5:7]|int - 1] }} {{ departure_date[:4] }}</strong><br><strong>{{ "%02d"|format(display_hour) }}:{{ departure_time[3:5] }} {{ meridiem }}</strong></p>
               <p class="fs-4 fw-bold mb-2">RM {{ "%.2f"|format(flight.value) }}</p>
               <span class="small text-muted">{% if session.get('language') == 'ms' %}Dalam bajet anda{% else %}Within your budget{% endif %}</span>
-              <div class="mt-4 d-flex gap-2"><form method="post"><input type="hidden" name="selected_transport_mode" value="Travelpayouts"><input type="hidden" name="selected_transport_kind" value="flight"><input type="hidden" name="selected_transport_estimated_price" value="{{ flight.value }}"><input type="hidden" name="selected_transport_origin" value="{{ flight.origin }}"><input type="hidden" name="selected_transport_destination" value="{{ flight.destination }}"><input type="hidden" name="selected_transport_departure_at" value="{{ flight.departure_at }}"><input type="hidden" name="selected_transport_ticket_link" value="{{ flight.ticket_link }}"><input type="hidden" name="selected_transport_booking_url" value="{{ flight.booking_url }}">{% if is_selected_flight %}<button class="btn btn-outline-primary" type="button" disabled>✓ {% if session.get('language') == 'ms' %}Dipilih{% else %}Selected{% endif %}</button>{% else %}<button class="btn btn-outline-primary" type="submit">{% if session.get('language') == 'ms' %}Pilih{% else %}{{ _('Select') }}{% endif %}</button>{% endif %}</form>{% if flight.booking_url %}
+              {% if flight.booking_url %}
+              <div class="mt-4 d-flex gap-2"><form method="post"><input type="hidden" name="selected_transport_mode" value="Travelpayouts"><input type="hidden" name="selected_transport_kind" value="flight"><input type="hidden" name="selected_transport_estimated_price" value="{{ flight.value }}"><input type="hidden" name="selected_transport_origin" value="{{ flight.origin }}"><input type="hidden" name="selected_transport_destination" value="{{ flight.destination }}"><input type="hidden" name="selected_transport_departure_at" value="{{ flight.departure_at }}"><input type="hidden" name="selected_transport_ticket_link" value="{{ flight.ticket_link }}"><input type="hidden" name="selected_transport_booking_url" value="{{ flight.booking_url }}">{% if is_selected_flight %}<button class="btn btn-outline-primary" type="button" disabled>✓ {% if session.get('language') == 'ms' %}Dipilih{% else %}Selected{% endif %}</button>{% else %}<button class="btn btn-outline-primary" type="submit">{% if session.get('language') == 'ms' %}Pilih{% else %}{{ _('Select') }}{% endif %}</button>{% endif %}</form>
                 <a class="btn btn-primary"
                    target="_blank"
                    rel="noopener"
                    href="{{ url_for('user.flight_booking_redirect', itinerary_id=itinerary.id, ticket_link=flight.ticket_link, departure_at=flight.departure_at) }}">
                     {% if session.get('language') == 'ms' %}Tempah penerbangan{% else %}Book Flight{% endif %}
                 </a>
-              {% endif %}</div>
+              </div>
+              {% else %}
+                <p>Pautan tempahan tidak tersedia</p>
+              {% endif %}
               {% else %}
               <h2>{{ flight.airline }}</h2>
               <p class="mb-1"><strong>{% if session.get('language') == 'ms' %}Nombor penerbangan{% else %}Flight number{% endif %}:</strong> {{ flight.flight_number }}</p>

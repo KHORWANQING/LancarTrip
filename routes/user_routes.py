@@ -443,41 +443,37 @@ def flight_options(itinerary_id):
                 flight_details.get("departure_date", ""),
             )
         except TravelpayoutsConfigurationError:
-            logger.exception("Travelpayouts configuration is incomplete")
+            logger.error("Travelpayouts configuration is incomplete")
             flight_recommendations = []
             flight_service_error = True
             flight_service_error_kind = "configuration"
         except TravelpayoutsAuthenticationError:
-            logger.exception("Travelpayouts authentication failed")
+            logger.error("Travelpayouts authentication failed")
             flight_recommendations = []
             flight_service_error = True
             flight_service_error_kind = "authentication"
         except TravelpayoutsHTTPError:
-            logger.exception("Travelpayouts HTTP request failed")
+            logger.error("Travelpayouts HTTP request failed")
             flight_recommendations = []
             flight_service_error = True
             flight_service_error_kind = "http"
         except TravelpayoutsNetworkError:
-            logger.exception("Travelpayouts network request failed")
+            logger.error("Travelpayouts network request failed")
             flight_recommendations = []
             flight_service_error = True
             flight_service_error_kind = "network"
         except TravelpayoutsGraphQLError:
-            logger.exception("Travelpayouts GraphQL request failed")
+            logger.error("Travelpayouts GraphQL request failed")
             flight_recommendations = []
             flight_service_error = True
             flight_service_error_kind = "graphql"
         except TravelpayoutsResponseError:
-            logger.exception("Travelpayouts returned an invalid response")
+            logger.error("Travelpayouts returned an invalid response")
             flight_recommendations = []
             flight_service_error = True
             flight_service_error_kind = "response"
-        except Exception:
-            logger.exception(
-                "Travelpayouts flight search failed for %s -> %s",
-                flight_details.get("departure", "Kuala Lumpur"),
-                item.destination,
-            )
+        except Exception as error:
+            logger.error("Travelpayouts flight search failed (%s)", type(error).__name__)
             flight_recommendations = []
             flight_service_error = True
             flight_service_error_kind = "unknown"
@@ -646,10 +642,8 @@ def flight_booking_redirect(itinerary_id):
                 trusted_booking_url,
                 sub_id,
             )
-        except Exception:
-            logger.exception(
-                "Unable to create Travelpayouts partner link"
-            )
+        except Exception as error:
+            logger.error("Unable to create Travelpayouts partner link (%s)", type(error).__name__)
             flash(
                 "Pautan rakan niaga tidak dapat dijana; pautan carian Aviasales digunakan.",
                 "warning",
@@ -697,7 +691,7 @@ def flight_booking_redirect(itinerary_id):
         TravelpayoutsGraphQLError,
         TravelpayoutsResponseError,
     ):
-        logger.exception("Travelpayouts booking link lookup failed")
+        logger.error("Travelpayouts booking link lookup failed")
         flash("Travelpayouts tidak dapat menyediakan pautan tempahan buat sementara waktu.", "warning")
         return redirect(url_for("user.itinerary", itinerary_id=item.id))
 

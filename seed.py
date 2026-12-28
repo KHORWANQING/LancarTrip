@@ -1,3 +1,4 @@
+import json
 from models import db
 from models.place import TourismPlace
 from pathlib import Path
@@ -1494,6 +1495,26 @@ def _read_bilingual_workbooks():
     return rows
 
 
+def backfill_place_coordinates():
+    """Match public attraction coordinates by destination and name, never by local ID."""
+    from services.itinerary_service import is_valid_map_coordinate
+
+    path = Path(__file__).parent / "data" / "attraction_coordinates.json"
+    coordinates = {
+        (destination, name): (lat, lon)
+        for destination, name, lat, lon in json.loads(path.read_text(encoding="utf-8"))
+    }
+    updated = 0
+    for place in TourismPlace.query.all():
+        if is_valid_map_coordinate(place.latitude, place.longitude):
+            continue
+        pair = coordinates.get((place.destination, place.place_name))
+        if pair and is_valid_map_coordinate(*pair):
+            place.latitude, place.longitude = pair
+            updated += 1
+    return updated
+
+
 def seed_places():
     for data in (
         _read_bilingual_workbooks()
@@ -1511,10 +1532,11 @@ def seed_places():
         else:
             for field in (
                 "place_name_ms", "category", "category_ms", "address_ms", "operating_hours_ms",
-                "description_ms", "entrance_fee_ms", "latitude", "longitude",
+                "description_ms", "entrance_fee_ms",
             ):
                 if normalized.get(field) is not None and normalized.get(field) != "":
                     setattr(exists, field, normalized[field])
+    backfill_place_coordinates()
     db.session.commit()
 
 

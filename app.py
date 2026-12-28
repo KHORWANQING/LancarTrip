@@ -25,6 +25,26 @@ login_manager = LoginManager()
 login_manager.login_view = "auth.login"
 
 
+def prepare_places():
+    from models.place import TourismPlace
+    from seed import backfill_place_coordinates, seed_places
+    from services.itinerary_service import is_valid_map_coordinate
+
+    # Serialize the empty-table check across workers sharing the SQLite file.
+    if db.engine.dialect.name == "sqlite":
+        db.session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+    if TourismPlace.query.first() is None:
+        seed_places()
+        print("Seeded tourism places.")
+    else:
+        updated = backfill_place_coordinates()
+        db.session.commit()
+        print(f"Updated {updated} coordinate pairs.")
+    places = TourismPlace.query.all()
+    mapped = sum(is_valid_map_coordinate(p.latitude, p.longitude) for p in places)
+    print(f"Valid coordinates: {mapped}/{len(places)} tourism places (including food).")
+
+
 def create_app(config_object=Config):
     # pytest's conftest sets this process-local flag before importing app.py.
     # It prevents a hand-written test that calls create_app() without a
@@ -33,6 +53,7 @@ def create_app(config_object=Config):
         config_object = TestingConfig
     app = Flask(__name__)
     app.config.from_object(config_object)
+    app.config["ASSET_VERSION"] = os.environ.get("RENDER_GIT_COMMIT", "")[:12] or None
     if os.environ.get("LANCATRIP_TEST_MODE") == "1" and not app.config.get("TESTING"):
         raise RuntimeError(
             "LANCATRIP_TEST_MODE requires a testing configuration; "
@@ -61,6 +82,8 @@ def create_app(config_object=Config):
         db.create_all()
         create_default_admin()
         ensure_schema_compatibility()
+        if os.environ.get("RENDER") == "true" and not app.testing:
+            prepare_places()
 
     @app.route("/")
     def index():
@@ -75,6 +98,11 @@ def create_app(config_object=Config):
         seed_places()
         seed_accommodations()
         print("Database initialized with default admin and sample tourism data.")
+
+    @app.cli.command("prepare-places")
+    def prepare_places_command():
+        """Run once before starting web workers, including on ephemeral Render disks."""
+        prepare_places()
 
     @app.cli.command("init-schema")
     def init_schema_command():

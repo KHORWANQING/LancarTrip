@@ -1,5 +1,6 @@
 import base64
 import json
+import logging
 import math
 import os
 import re
@@ -512,30 +513,29 @@ EAST_MALAYSIA_DESTINATIONS = {
     "Sibu",
     "Bintulu",
     "Mulu",
+    "Labuan",
+    "Lahad Datu",
 }
 
 
+EAST_MALAYSIA_CODES = {AIRPORT_CODES[name] for name in EAST_MALAYSIA_DESTINATIONS}
+
+
 def requires_flight_transport(origin, destination):
-    """Whether the route must use air travel instead of ground transport."""
-    locations = {(origin or "").strip().casefold(), (destination or "").strip().casefold()}
-    east_malaysia = {value.casefold() for value in EAST_MALAYSIA_DESTINATIONS}
-    return bool(locations & east_malaysia)
+    """Whether either endpoint requires air travel instead of ground transport."""
+    return any(
+        get_airport_code(location) in EAST_MALAYSIA_CODES
+        or re.search(r"\b(sabah|sarawak)\b", location or "", re.IGNORECASE)
+        for location in (origin, destination)
+    )
 
 
 def has_airport(value):
     """Return whether a location is a supported airport endpoint."""
-    normalized = (value or "").strip()
-    known_location = next(
-        (location for location in AIRPORT_CODES if location.casefold() == normalized.casefold()),
-        normalized,
-    )
-    return (
-        known_location not in NON_AIRPORT_DESTINATIONS
-        and (
-            known_location in AIRPORT_CODES
-            or (len(normalized) == 3 and normalized.upper() in AIRPORT_CODES.values())
-        )
-    )
+    normalized = (value or "").strip().casefold()
+    return bool(get_airport_code(value)) and normalized not in {
+        place.casefold() for place in NON_AIRPORT_DESTINATIONS
+    }
 
 
 def get_airport_code(value, default=""):
@@ -543,6 +543,8 @@ def get_airport_code(value, default=""):
     normalized = (value or "").strip()
     if not normalized:
         return default
+    # Accept city labels that also include the state, e.g. "Kuching, Sarawak".
+    normalized = re.sub(r",\s*(Sabah|Sarawak)$", "", normalized, flags=re.IGNORECASE).strip()
     if len(normalized) == 3 and normalized.upper() in set(AIRPORT_CODES.values()):
         return normalized.upper()
     for location, code in AIRPORT_CODES.items():
@@ -653,6 +655,8 @@ def get_live_flight_price(origin, destination, departure_date="", return_date=""
         if provider == "amadeus":
             credentials_missing = credentials_missing or not api_secret or api_secret.lower() in {"demo-secret", "demo"}
     if credentials_missing:
+        if provider == "travelpayouts":
+            logging.getLogger(__name__).warning("Travelpayouts missing API credentials")
         estimated = estimated_domestic_flight_fare(destination)
         return {"price": estimated, "source": "fallback", "price_type": "estimated", "currency": "MYR", "provider": provider}
     if provider == "duffel":
@@ -675,20 +679,31 @@ def get_live_flight_price(origin, destination, departure_date="", return_date=""
     if provider == "travelpayouts":
         try:
             from services.travelpayouts_booking_service import get_travelpayouts_transport_options
-            offers = get_travelpayouts_transport_options(origin, destination, None, departure_date)
+            # Results are sorted by ascending fare for this exact date.
+            offers = get_travelpayouts_transport_options(
+                origin, destination, None, departure_date, passenger_count, max_pages=1
+            )
+            logging.getLogger(__name__).info(
+                "Travelpayouts %s-%s date=%s offers=%d",
+                get_airport_code(origin), get_airport_code(destination), departure_date, len(offers)
+            )
             if offers:
-                lowest = min(offers, key=lambda x: float(x.get("value", float("inf"))))
-                val = float(lowest["value"])
+                lowest = min(offers, key=lambda offer: float(offer["value"]))
                 return {
-                    "price": f"MYR {val:.2f}",
-                    "source": "travelpayouts",
-                    "price_type": "current",
+                    "price": f"MYR {float(lowest['value']):.2f}",
+                    "source": provider,
+                    "price_type": "cached",
                     "currency": "MYR",
                     "provider": provider,
-                    "url": lowest.get("booking_url") or lowest.get("aviasales_url") or lowest.get("ticket_link"),
+                    "url": lowest.get("booking_url") or "",
                 }
-        except Exception:
-            pass
+        except Exception as error:
+            # Never include provider response bodies, request headers or credentials.
+            logging.getLogger(__name__).warning(
+                "Travelpayouts %s-%s date=%s failed (%s, HTTP %s)",
+                get_airport_code(origin), get_airport_code(destination), departure_date,
+                type(error).__name__, getattr(error, "status_code", "-"),
+            )
         estimated = estimated_domestic_flight_fare(destination)
         return {"price": estimated, "source": "fallback", "price_type": "estimated", "currency": "MYR", "provider": provider}
 
@@ -2228,7 +2243,7 @@ def get_destination_transport_choices(
     passenger_count=1,
 ):
     """Return realistic transport choices for a destination.
-    Uses real-time flight API pricing where available, and accurate estimated fares
+    Uses provider fares where available, and estimated fares
     for ETS, KTM, Bus, Ferry, Cable Car, etc.
     """
     dest = (destination or "").strip()
@@ -2259,96 +2274,40 @@ def get_destination_transport_choices(
     origin_airport = _origin_airport_label(origin)
 
     airport_route = has_airport(origin) and has_airport(destination)
-    # Live flight price or fallback estimate
-    flight_data = (
-        get_live_flight_price(origin, destination, departure_date, return_date, passenger_count)
-        if airport_route
-        else {}
-    )
-    flight_price_str = flight_data.get("price") or estimated_domestic_flight_fare(destination)
-    is_live_flight = flight_data.get("source") in ("travelpayouts", "flightapi", "duffel", "amadeus")
-    has_actionable_flight = is_live_flight and bool(str(flight_data.get("url") or "").strip())
-
-    def _parse_cost(val, default=50):
-        nums = re.findall(r"\d+(?:\.\d+)?", str(val or ""))
-        return float(nums[0]) if nums else float(default)
-
     choices = []
+    if airport_route:
+        fare = get_live_flight_price(origin, destination, departure_date, return_date, passenger_count)
+        amount = re.search(r"\d+(?:\.\d+)?", str(fare.get("price", "")))
+        if (
+            amount and fare.get("price_type") != "estimated"
+            and fare.get("source") in {"travelpayouts", "flightapi", "duffel", "amadeus"}
+        ):
+            code = get_airport_code(destination)
+            arrival = {
+                "MKZ": "Lapangan Terbang Batu Berendam (MKZ)",
+                "PEN": "Lapangan Terbang Pulau Pinang (PEN)",
+                "LGK": "Lapangan Terbang Antarabangsa Langkawi (LGK)",
+            }.get(code, f"Lapangan Terbang {dest} ({code})")
+            notes = []
+            if fare.get("price_type") == "current":
+                notes.append("Harga masa nyata")
+            if not fare.get("url"):
+                notes.append("Pautan tempahan tidak tersedia")
+            note = " · ".join(notes)
+            choices.append({
+                "mode": "Flight", "mode_ms": "Penerbangan", "icon": "✈️",
+                "estimated_cost": fare["price"],
+                "cost_value": float(amount.group()),
+                "note": note, "note_ms": note,
+                "departure_station": origin_airport, "departure_station_ms": origin_airport,
+                "arrival_station": arrival, "arrival_station_ms": arrival,
+                "url": fare.get("url") or "",
+            })
 
-    if (
-        "sabah" in dest_lower
-        or "sarawak" in dest_lower
-        or dest_lower in {
-            "kota kinabalu",
-            "sandakan",
-            "tawau",
-            "kuching",
-            "miri",
-            "sibu",
-            "bintulu",
-            "mulu",
-        }
-    ):
-        f_cost = _parse_cost(flight_price_str, 220)
-        choices.append({
-            "mode": "Flight",
-            "mode_ms": "Penerbangan (AirAsia / MAS)",
-            "icon": "✈️",
-            "estimated_cost": flight_price_str,
-            "cost_value": f_cost,
-            "note": "Penerbangan terus (Terpantas)" if not is_live_flight else f"Harga semasa API ({flight_data.get('source', '').capitalize()})",
-            "note_en": "Direct flight (Fastest)",
-            "departure_station": origin_airport,
-            "arrival_station": f"Lapangan Terbang {dest}",
-            "departure_station_ms": origin_airport,
-            "arrival_station_ms": f"Lapangan Terbang {dest}",
-            "url": flight_data.get("url") or "https://www.google.com/travel/flights?q=" + quote(f"flights from {origin} to {dest}"),
-        })
-        choices.append({
-            "mode": "Flight",
-            "mode_ms": "Penerbangan Bajet (AirAsia / Firefly)",
-            "icon": "✈️",
-            "estimated_cost": "RM 150-250",
-            "cost_value": 180,
-            "note": "Pilihan tambang jimat awal",
-            "note_en": "Budget carrier advance fare",
-            "departure_station": origin_airport,
-            "arrival_station": f"Lapangan Terbang {dest}",
-            "departure_station_ms": origin_airport,
-            "arrival_station_ms": f"Lapangan Terbang {dest}",
-            "url": "https://www.airasia.com/flights/",
-        })
-        choices.append({
-            "mode": "Flight",
-            "mode_ms": "Penerbangan Penuh (MAS / Batik Air)",
-            "icon": "✈️",
-            "estimated_cost": "RM 240-380",
-            "cost_value": 260,
-            "note": "Termasuk elaun bagasi & minuman",
-            "note_en": "Full-service with luggage allowance",
-            "departure_station": origin_airport,
-            "arrival_station": f"Lapangan Terbang {dest}",
-            "departure_station_ms": origin_airport,
-            "arrival_station_ms": f"Lapangan Terbang {dest}",
-            "url": "https://www.malaysiaairlines.com/",
-        })
+    if requires_flight_transport(origin, destination):
+        return choices
 
-    elif "langkawi" in dest_lower:
-        f_cost = _parse_cost(flight_price_str, 150)
-        choices.append({
-            "mode": "Flight",
-            "mode_ms": "Penerbangan (AirAsia / MAS / Firefly)",
-            "icon": "✈️",
-            "estimated_cost": flight_price_str,
-            "cost_value": f_cost,
-            "note": "Penerbangan terus (1 jam)" if not is_live_flight else f"Harga semasa API ({flight_data.get('source', '').capitalize()})",
-            "note_en": "Direct flight to LGK (1 hr)",
-            "departure_station": origin_airport,
-            "arrival_station": "Lapangan Terbang Antarabangsa Langkawi (LGK)",
-            "departure_station_ms": origin_airport,
-            "arrival_station_ms": "Lapangan Terbang Antarabangsa Langkawi (LGK)",
-            "url": flight_data.get("url") or "https://www.google.com/travel/flights?q=" + quote(f"flights from {origin} to Langkawi"),
-        })
+    if "langkawi" in dest_lower:
         choices.append({
             "mode": "ETS",
             "mode_ms": "ETS + Feri",
@@ -2379,21 +2338,6 @@ def get_destination_transport_choices(
         })
 
     elif "cameron" in dest_lower:
-        f_cost = _parse_cost(flight_price_str, 140)
-        choices.append({
-            "mode": "Flight",
-            "mode_ms": "Penerbangan ke Ipoh + Bas Sambungan",
-            "icon": "✈️",
-            "estimated_cost": "RM 140-260",
-            "cost_value": f_cost + 25,
-            "note": "Penerbangan ke Ipoh diikuti bas ke Cameron Highlands",
-            "note_en": "Flight to Ipoh followed by a connecting bus to Cameron Highlands",
-            "departure_station": origin_airport,
-            "arrival_station": "Lapangan Terbang Ipoh ➔ Cameron Highlands",
-            "departure_station_ms": origin_airport,
-            "arrival_station_ms": "Lapangan Terbang Ipoh ➔ Cameron Highlands",
-            "url": flight_data.get("url") or "https://www.google.com/travel/flights?q=" + quote(f"flights from {origin} to Ipoh"),
-        })
         choices.append({
             "mode": "Bus",
             "mode_ms": "Bas Ekspres Terus",
@@ -2482,7 +2426,7 @@ def get_destination_transport_choices(
         })
 
     elif "melaka" in dest_lower:
-        choices.append({
+        choices.insert(0, {
             "mode": "ETS",
             "mode_ms": "Kereta Api Laju ETS",
             "icon": "🚄",
@@ -2495,25 +2439,6 @@ def get_destination_transport_choices(
             "departure_station_ms": "KL Sentral",
             "arrival_station_ms": "Stesen Keretapi Pulau Sebang (Tampin)",
             "url": "https://online.ktmb.com.my/",
-        })
-        f_cost = _parse_cost(flight_price_str, 180)
-        choices.append({
-            "mode": "Flight",
-            "mode_ms": "Penerbangan ke Lapangan Terbang Batu Berendam (MKZ)",
-            "icon": "✈️",
-            "estimated_cost": flight_price_str,
-            "cost_value": f_cost,
-            "note": (
-                f"Harga semasa API ({flight_data.get('source', '').capitalize()})"
-                if is_live_flight
-                else "Penerbangan ke Lapangan Terbang Batu Berendam"
-            ),
-            "note_en": "Flight option via Batu Berendam Airport (MKZ)",
-            "departure_station": origin_airport,
-            "arrival_station": "Lapangan Terbang Batu Berendam (MKZ)",
-            "departure_station_ms": origin_airport,
-            "arrival_station_ms": "Lapangan Terbang Batu Berendam (MKZ)",
-            "url": flight_data.get("url") or "https://www.google.com/travel/flights?q=" + quote(f"flights from {origin} to Melaka"),
         })
         choices.append({
             "mode": "Bus",
@@ -2545,21 +2470,6 @@ def get_destination_transport_choices(
         })
 
     elif "pinang" in dest_lower or "penang" in dest_lower:
-        f_cost = _parse_cost(flight_price_str, 130)
-        choices.append({
-            "mode": "Flight",
-            "mode_ms": "Penerbangan (AirAsia / Firefly / MAS)",
-            "icon": "✈️",
-            "estimated_cost": flight_price_str,
-            "cost_value": f_cost,
-            "note": "Penerbangan terus (55 min)" if not is_live_flight else f"Harga semasa API ({flight_data.get('source', '').capitalize()})",
-            "note_en": "Direct flight (55 mins)",
-            "departure_station": origin_airport,
-            "arrival_station": "Lapangan Terbang Pulau Pinang (PEN)",
-            "departure_station_ms": origin_airport,
-            "arrival_station_ms": "Lapangan Terbang Pulau Pinang (PEN)",
-            "url": flight_data.get("url") or "https://www.google.com/travel/flights?q=" + quote(f"flights from {origin} to Penang"),
-        })
         choices.append({
             "mode": "ETS",
             "mode_ms": "Kereta Api Laju ETS (Platinum / Gold)",
@@ -2590,21 +2500,6 @@ def get_destination_transport_choices(
         })
 
     else:
-        f_cost = _parse_cost(flight_price_str, 140)
-        choices.append({
-            "mode": "Flight",
-            "mode_ms": "Penerbangan (AirAsia / MAS / Batik Air)",
-            "icon": "✈️",
-            "estimated_cost": flight_price_str,
-            "cost_value": f_cost,
-            "note": "Penerbangan terus (AirAsia / MAS / Batik Air)" if not is_live_flight else f"Harga semasa API ({flight_data.get('source', '').capitalize()})",
-            "note_en": "Direct flight (AirAsia / MAS / Batik Air)",
-            "departure_station": origin_airport,
-            "arrival_station": f"Lapangan Terbang {dest}",
-            "departure_station_ms": origin_airport,
-            "arrival_station_ms": f"Lapangan Terbang {dest}",
-            "url": flight_data.get("url") or "https://www.google.com/travel/flights?q=" + quote(f"flights from {origin} to {dest}"),
-        })
         choices.append({
             "mode": "ETS",
             "mode_ms": "Kereta Api Laju ETS",
@@ -2634,12 +2529,6 @@ def get_destination_transport_choices(
             "url": "https://www.redbus.my/?from=" + quote(origin) + "&to=" + quote(dest),
         })
 
-    # Never present a fallback fare as if it were a bookable flight. A flight
-    # option is shown only when the provider returned a current result and a
-    # usable link for that result; otherwise ground transport remains honest
-    # and available.
-    if not airport_route or not has_actionable_flight:
-        choices = [choice for choice in choices if choice.get("mode") != "Flight"]
     return choices
 
 
@@ -2796,6 +2685,9 @@ def itinerary_option_metadata(
             compat_opts = recommend_transport_options(origin, destination, transport_budget)
             if compat_opts:
                 selected_transport = next((opt for opt in compat_opts if opt.get("mode") == "KTM"), compat_opts[0])
+                if not selected_transport.get("mode_ms"):
+                    mode = selected_transport["mode"]
+                    selected_transport["mode_ms"] = {"KTM": "Kereta Api KTM", "Bus": "Bas"}.get(mode, mode)
                 if "icon" not in selected_transport:
                     selected_transport["icon"] = "🚆" if selected_transport.get("mode") == "KTM" else "🚌"
 
@@ -2886,6 +2778,10 @@ def itinerary_option_metadata(
     return {
         "transport": selected_transport,
         "all_transports": choices,
+        "flight_unavailable": (
+            (requires_flight_transport(origin, destination) or (has_airport(origin) and has_airport(destination)))
+            and not any(choice["mode"] == "Flight" for choice in choices)
+        ),
         "transport_cost": transport_cost,
         "attraction_cost": attraction_cost,
         "unknown_attraction_count": unknown_attraction_count,

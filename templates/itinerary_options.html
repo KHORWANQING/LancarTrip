@@ -57,6 +57,9 @@
       <div class="journey-details">
         <div class="detail-section">
           <h4>{{ _('Pengangkutan') }}</h4>
+          {% if plan.metadata.flight_unavailable %}
+            <p class="detail-note">✈️ Tiada penerbangan masa nyata buat masa ini.</p>
+          {% endif %}
           {% if plan.metadata.transport %}
             {% set t = plan.metadata.transport %}
             <div class="detail-value transport-primary">
@@ -72,28 +75,6 @@
                 {{ t.departure_station_ms if session.get('language') == 'ms' else t.departure_station }}
                 &rarr;
                 {{ t.arrival_station_ms if session.get('language') == 'ms' else t.arrival_station }}
-              </div>
-            {% endif %}
-            {% if plan.metadata.all_transports and plan.metadata.all_transports|length > 1 %}
-              <div class="transport-alternatives mt-3">
-                <p class="detail-note mb-2">Pilihan pengangkutan tersedia</p>
-                {% for option in plan.metadata.all_transports %}
-                  <div class="transport-alternative d-flex align-items-start gap-2 mb-2">
-                    <span class="detail-icon">{{ option.icon or '🚌' }}</span>
-                    <div>
-                      <strong>{{ option.mode_ms if session.get('language') == 'ms' else option.mode }}</strong>
-                      <span class="ms-2">{{ option.estimated_cost }}</span>
-                      {% if option.departure_station_ms or option.departure_station %}
-                        <div class="small text-muted">
-                          {{ option.departure_station_ms if session.get('language') == 'ms' else option.departure_station }}
-                          &rarr;
-                          {{ option.arrival_station_ms if session.get('language') == 'ms' else option.arrival_station }}
-                        </div>
-                      {% endif %}
-                      <div class="small text-muted">{{ option.note_ms if session.get('language') == 'ms' else option.note }}</div>
-                    </div>
-                  </div>
-                {% endfor %}
               </div>
             {% endif %}
           {% else %}
