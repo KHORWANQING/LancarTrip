@@ -56,6 +56,10 @@ def create_app(config_object=Config):
         session["language"] = "ms"
 
     with app.app_context():
+        # Render instances may start with an empty ephemeral filesystem.
+        # Create missing tables before compatibility checks or requests query them.
+        db.create_all()
+        create_default_admin()
         ensure_schema_compatibility()
 
     @app.route("/")
