@@ -1,3 +1,4 @@
+import os
 import re
 
 from services.i18n import ui_text as _
@@ -84,10 +85,14 @@ def authenticate_admin(email, password):
 def create_default_admin():
     if Admin.query.first():
         return
+    admin_email = os.environ.get("ADMIN_EMAIL", "").strip().lower()
+    admin_password = os.environ.get("ADMIN_PASSWORD", "")
+    if not admin_email or not admin_password:
+        return
     admin = Admin(
         name="System Administrator",
-        email="admin@example.com",
-        password_hash=generate_password_hash("admin12345"),
+        email=admin_email,
+        password_hash=generate_password_hash(admin_password),
     )
     db.session.add(admin)
     db.session.commit()

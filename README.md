@@ -14,7 +14,12 @@ flask --app app run
 
 Open `http://127.0.0.1:5000`.
 
+## Admin Account
 
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` as environment variables before running
+`flask --app app init-db` to create the initial administrator account.
+
+Create normal user accounts through `/signup`.
 
 ## Flight live pricing setup
 
