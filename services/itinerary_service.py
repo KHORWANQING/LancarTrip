@@ -2150,37 +2150,35 @@ def generate_diverse_itineraries(
         max_options = 5
     
     options = []
-    itinerary_place_sets = []
+    itinerary_place_sets = set()
+    schedules = set()
+    alternate_schedules = []
+    schedule_target = min(3, max_options)
     generated_variants = set()
 
     def add_unique_option(itinerary, theme, description, transport_budget):
-        """Reject only options with exactly the same attraction set."""
-        current_places = {
-            detail.place_id
-            for detail in itinerary.details
-            if detail.place_id is not None
-        }
-        is_duplicate = any(
-            current_places == existing_places
-            for existing_places in itinerary_place_sets
-        )
-        if is_duplicate:
-            # generate_itinerary() commits immediately, so remove a duplicate
-            # record instead of leaving identical options in the database.
+        """Prefer distinct attractions, then different routes through the same places."""
+        route = tuple((d.day_number, d.place_id) for d in itinerary.details)
+        places = frozenset(place_id for _, place_id in route)
+        option = (itinerary, theme, description, transport_budget)
+        if places not in itinerary_place_sets:
+            itinerary_place_sets.add(places)
+            schedules.add(route)
+            options.append(option)
+        elif route not in schedules and len(options) + len(alternate_schedules) < schedule_target:
+            schedules.add(route)
+            alternate_schedules.append(option)
+        else:
+            # generate_itinerary has already persisted the candidate.
             db.session.delete(itinerary)
             db.session.commit()
-            return False
 
-        itinerary_place_sets.append(current_places)
-        options.append((itinerary, theme, description, transport_budget))
-        return True
-    
     # Strategy 1: Generate options based on different style focuses
     for style in travel_styles[:max_options]:
         if style in STYLE_TO_CATEGORIES:
             places = get_active_places(destination, style_focus=style)
             if places:
-                variant = len(options)  # Use variant count to ensure different arrangements
+                variant = len(generated_variants)
                 preferences = {
                     "travel_styles": travel_styles,
                     "interests": travel_styles,  # For backward compatibility
@@ -2232,6 +2230,14 @@ def generate_diverse_itineraries(
                 add_unique_option(itinerary, theme, desc, transport_budget)
             variant_num += 1
     
+    # A later variant with new attractions takes priority over a saved route.
+    needed = max(0, schedule_target - len(options))
+    options.extend(alternate_schedules[:needed])
+    unused = alternate_schedules[needed:]
+    if unused:
+        for itinerary, *_ in unused:
+            db.session.delete(itinerary)
+        db.session.commit()
     return options
 
 

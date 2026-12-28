@@ -583,7 +583,7 @@ def test_diverse_option_cap_uses_style_eligible_candidates(app, monkeypatch):
     assert generated_variants == [0, 1, 2]
 
 
-def test_diverse_options_reject_same_attractions_with_different_schedules(app):
+def test_diverse_options_keep_different_daily_routes_when_attractions_are_limited(app):
     with app.app_context():
         db.session.add_all([
             TourismPlace(
@@ -609,13 +609,17 @@ def test_diverse_options_reject_same_attractions_with_different_schedules(app):
             destination="Schedule Options Destination"
         ).all()
 
-    assert len(options) == 1
+        routes = {
+            tuple((detail.day_number, detail.place_id) for detail in item.details)
+            for item in stored_itineraries
+        }
+
     assert len(signatures) == 1
-    assert len(stored_itineraries) == 1
-    assert len(stored_itineraries[0].details) == 2
+    assert len(routes) == len(options) == len(stored_itineraries) == 2
+    assert all(len(route) == 2 for route in routes)
 
 
-def test_diverse_options_reject_only_exact_attraction_sets_and_delete_duplicates(
+def test_diverse_options_prefer_new_attractions_and_delete_unused_schedules(
     app, monkeypatch
 ):
     with app.app_context():

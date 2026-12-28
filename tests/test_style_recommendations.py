@@ -120,12 +120,12 @@ def test_generate_route_passes_departure_date_to_dynamic_builder(client, monkeyp
         "destination": "Pulau Pinang",
         "departure": "Kuala Lumpur",
         "duration": 1,
-        "departure_date": "2026-12-14",
+        "departure_date": "2099-12-14",
         "travel_styles": ["Budaya"],
     })
 
     assert response.status_code == 422
-    assert received["departure_date"] == "2026-12-14"
+    assert received["departure_date"] == "2099-12-14"
 
 
 def test_generate_route_fallback_keeps_departure_date_in_preferences(client, monkeypatch):
@@ -152,14 +152,14 @@ def test_generate_route_fallback_keeps_departure_date_in_preferences(client, mon
         "destination": "Pulau Pinang",
         "departure": "Kuala Lumpur",
         "duration": 1,
-        "departure_date": "2026-12-14",
+        "departure_date": "2099-12-14",
         "travel_styles": ["Budaya"],
     })
 
     assert response.status_code == 422
     assert len(received_preferences) == 3
     assert all(
-        preferences["departure_date"] == "2026-12-14"
+        preferences["departure_date"] == "2099-12-14"
         for preferences in received_preferences
     )
 

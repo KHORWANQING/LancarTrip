@@ -100,3 +100,33 @@ def test_low_budget_ktm_summary(client, monkeypatch):
     page = client.get(f"/itinerary-options?ids={item.id}").get_data(as_text=True)
     assert "Kereta Api KTM" in page
     assert "RM 50" in page
+
+
+def test_penang_three_days_offers_distinct_schedules_and_transport(app, client, monkeypatch):
+    TourismPlace.query.delete()
+    db.session.commit()
+    assert app.test_cli_runner().invoke(args=["prepare-places"]).exit_code == 0
+    response = client.post("/ai-dialog/generate", json={
+        "departure": "Kuala Lumpur", "destination": "Pulau Pinang",
+        "duration": 3, "travel_styles": ["Pengembaraan", "Membeli-belah"],
+        "departure_date": "2099-01-05",
+    })
+    url = response.get_json()["redirect_url"]
+    items = Itinerary.query.all()
+    routes = {tuple((d.day_number, d.place_id) for d in item.details) for item in items}
+    assert len(routes) == len(items) == 3
+    assert all(len(route) == 9 for route in routes)
+
+    monkeypatch.setattr("services.itinerary_service.get_live_flight_price", lambda *args: {})
+    page = client.get(url).get_data(as_text=True)
+    assert page.count("transport-primary") == 3
+    assert "Kereta Api Laju ETS" in page and "Bas Ekspres" in page
+    assert "Tiada penerbangan masa nyata" in page
+
+    monkeypatch.setattr("services.itinerary_service.get_live_flight_price", lambda *args: {
+        "source": "travelpayouts", "price_type": "cached", "price": "MYR 125.38",
+    })
+    page = client.get(url).get_data(as_text=True)
+    assert page.count("transport-primary") == 3
+    assert page.count("MYR 125.38") == 1
+    assert page.count("Kereta Api Laju ETS") == page.count("Bas Ekspres") == 1
