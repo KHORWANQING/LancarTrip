@@ -630,7 +630,9 @@ def flight_booking_redirect(itinerary_id):
     if (
         flight_details.get("selected_transport_confirmed")
         and trusted_booking_url
-        and trusted_booking_url == saved_booking_url
+        # Older itineraries saved the same ticket at the domain root.
+        # Always redirect using the rebuilt search URL.
+        and saved_booking_url in (trusted_booking_url, trusted_booking_url.replace("/search/", "/", 1))
         and selected_origin == current_origin
         and selected_destination == current_destination
         and selected_date == current_date

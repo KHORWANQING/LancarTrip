@@ -93,11 +93,14 @@ def build_aviasales_url(ticket_link, base_url=None):
     ):
         raise ValueError("ticket_link must be a relative path returned by Travelpayouts")
 
-    base_path = parsed_base.path.rstrip("/")
+    # Travelpayouts usually returns /KUL1501PEN1?... without the search prefix.
+    path = parsed_link.path
+    if not path.startswith("/search/"):
+        path = "/search" + path
     return urlunsplit((
         parsed_base.scheme,
         parsed_base.netloc,
-        f"{base_path}{parsed_link.path}",
+        path,
         parsed_link.query,
         parsed_link.fragment,
     ))

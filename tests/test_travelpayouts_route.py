@@ -79,7 +79,7 @@ def test_travelpayouts_successful_response_is_rendered(client, app, monkeypatch)
             "value": 150.0,
             "trip_duration": 0,
             "ticket_link": "/KUL0912PEN1?t=opaque",
-            "booking_url": "https://www.aviasales.com/KUL0912PEN1?t=opaque",
+            "booking_url": "https://www.aviasales.com/search/KUL0912PEN1?t=opaque",
             "budget": "RM 100-200",
             "passenger_count": 2,
         }],
@@ -96,7 +96,7 @@ def test_travelpayouts_successful_response_is_rendered(client, app, monkeypatch)
     assert b"Tempah penerbangan" in response.data
     assert b"Dalam bajet anda" in response.data
     assert b"Ticket link" not in response.data
-    assert b"https://www.aviasales.com/KUL0912PEN1?t=opaque" in response.data
+    assert b"https://www.aviasales.com/search/KUL0912PEN1?t=opaque" in response.data
     assert b"Flight number" not in response.data
     assert b"Duration" not in response.data
 
@@ -111,7 +111,7 @@ def test_overall_budget_does_not_filter_flight_price(client, app, monkeypatch):
             "value": 235.57,
             "trip_duration": 0,
             "ticket_link": "/JHB1809PEN1?t=opaque",
-            "booking_url": "https://www.aviasales.com/JHB1809PEN1?t=opaque",
+            "booking_url": "https://www.aviasales.com/search/JHB1809PEN1?t=opaque",
             "budget": None,
             "passenger_count": 1,
         }],
@@ -137,7 +137,7 @@ def test_select_flight_saves_api_price_and_itinerary_details(client, app, monkey
             "value": 235.57,
             "trip_duration": 0,
             "ticket_link": "/KUL0912PEN1?t=opaque",
-            "booking_url": "https://www.aviasales.com/KUL0912PEN1?t=opaque",
+            "booking_url": "https://www.aviasales.com/search/KUL0912PEN1?t=opaque",
             "budget": None,
             "passenger_count": 1,
         }],
@@ -158,7 +158,7 @@ def test_select_flight_saves_api_price_and_itinerary_details(client, app, monkey
             "selected_transport_destination": "Pulau Pinang",
             "selected_transport_departure_at": "2026-12-09T08:00:00+08:00",
             "selected_transport_ticket_link": "/KUL0912PEN1?t=opaque",
-            "selected_transport_booking_url": "https://www.aviasales.com/KUL0912PEN1?t=opaque",
+            "selected_transport_booking_url": "https://www.aviasales.com/search/KUL0912PEN1?t=opaque",
         },
     )
 
@@ -180,6 +180,7 @@ def test_select_flight_saves_api_price_and_itinerary_details(client, app, monkey
 
 
 def test_booking_redirect_reuses_matching_saved_travelpayouts_url(client, app, monkeypatch):
+    monkeypatch.delenv("TRAVELPAYOUTS_TRS", raising=False)  # Exercise the direct fallback.
     monkeypatch.setenv("FLIGHT_API_PROVIDER", "travelpayouts")
     monkeypatch.setenv(
         "TRAVELPAYOUTS_AVIASALES_BASE_URL", "https://www.aviasales.com"
@@ -194,7 +195,7 @@ def test_booking_redirect_reuses_matching_saved_travelpayouts_url(client, app, m
             "value": 235.57,
             "trip_duration": 0,
             "ticket_link": "/KUL0912PEN1?t=opaque",
-            "booking_url": "https://www.aviasales.com/KUL0912PEN1?t=opaque",
+            "booking_url": "https://www.aviasales.com/search/KUL0912PEN1?t=opaque",
         }],
     )
     assert client.get(f"/itinerary/{itinerary_id}/flights").status_code == 200
@@ -209,7 +210,7 @@ def test_booking_redirect_reuses_matching_saved_travelpayouts_url(client, app, m
             "selected_transport_destination": "Pulau Pinang",
             "selected_transport_departure_at": "2026-12-09T08:00:00+08:00",
             "selected_transport_ticket_link": "/KUL0912PEN1?t=opaque",
-            "selected_transport_booking_url": "https://www.aviasales.com/KUL0912PEN1?t=opaque",
+            "selected_transport_booking_url": "https://www.aviasales.com/search/KUL0912PEN1?t=opaque",
         },
     )
     with app.app_context():
@@ -223,12 +224,13 @@ def test_booking_redirect_reuses_matching_saved_travelpayouts_url(client, app, m
     response = client.get(f"/itinerary/{itinerary_id}/flight-booking")
 
     assert response.status_code == 302
-    assert response.location == "https://www.aviasales.com/KUL0912PEN1?t=opaque"
+    assert response.location == "https://www.aviasales.com/search/KUL0912PEN1?t=opaque"
 
 
 def test_saved_one_way_ticket_redirects_even_when_itinerary_has_return_date(
     client, app, monkeypatch
 ):
+    monkeypatch.delenv("TRAVELPAYOUTS_TRS", raising=False)  # Exercise the direct fallback.
     monkeypatch.setenv("FLIGHT_API_PROVIDER", "travelpayouts")
     monkeypatch.setenv(
         "TRAVELPAYOUTS_AVIASALES_BASE_URL", "https://www.aviasales.com/search"
@@ -243,7 +245,7 @@ def test_saved_one_way_ticket_redirects_even_when_itinerary_has_return_date(
         "selected_transport_destination": "Pulau Pinang",
         "selected_transport_departure_date": "2026-12-09",
         "selected_transport_ticket_link": "/KUL0912PEN1?t=outbound",
-        "selected_transport_booking_url": "https://www.aviasales.com/search/KUL0912PEN1?t=outbound",
+        "selected_transport_booking_url": "https://www.aviasales.com/KUL0912PEN1?t=outbound",
     })
     monkeypatch.setattr(
         user_routes,

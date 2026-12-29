@@ -43,7 +43,7 @@ def test_build_aviasales_url_uses_configured_base_url(monkeypatch):
     )
 
     assert result == (
-        "https://www.aviasales.com/KUL0912PEN1?"
+        "https://www.aviasales.com/search/KUL0912PEN1?"
         "t=example&expected_price=2017"
     )
 
@@ -180,7 +180,7 @@ def test_service_preserves_raw_fields_and_adds_aviasales_url(monkeypatch):
         "value": raw_price["value"],
         "trip_duration": raw_price["trip_duration"],
         "ticket_link": raw_price["ticket_link"],
-        "booking_url": "https://www.aviasales.com/KUL0912PEN1?t=opaque-token",
+        "booking_url": "https://www.aviasales.com/search/KUL0912PEN1?t=opaque-token",
         "budget": "RM 100-200",
         "passenger_count": 2,
     }]
@@ -250,3 +250,12 @@ def test_service_rejects_invalid_date_format():
         booking_service.get_travelpayouts_transport_options(
             "Kuala Lumpur", "Pulau Pinang", None, "2026/12/09"
         )
+
+
+@pytest.mark.parametrize("base", ["https://aviasales.com", "https://aviasales.com/search/"])
+@pytest.mark.parametrize("prefix", ["", "/search"])
+def test_aviasales_search_path_once(base, prefix):
+    ticket = "/KUL1501PEN1?t=opaque%2Btoken&search_date=23122026"
+    assert booking_service.build_aviasales_url(prefix + ticket, base) == (
+        "https://aviasales.com/search" + ticket
+    )
