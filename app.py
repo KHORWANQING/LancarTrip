@@ -53,6 +53,8 @@ def create_app(config_object=Config):
         config_object = TestingConfig
     app = Flask(__name__)
     app.config.from_object(config_object)
+    if os.environ.get("RENDER") == "true":
+        app.logger.getChild("flights").setLevel("INFO")
     app.config["ASSET_VERSION"] = os.environ.get("RENDER_GIT_COMMIT", "")[:12] or None
     if os.environ.get("LANCATRIP_TEST_MODE") == "1" and not app.config.get("TESTING"):
         raise RuntimeError(

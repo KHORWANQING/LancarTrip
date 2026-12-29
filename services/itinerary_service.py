@@ -10,7 +10,7 @@ from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
-from flask import has_app_context
+from flask import current_app, has_app_context
 from services.i18n import translate_ticket_fee, ui_text as _
 from services.place_style_service import (
     classify_place_styles,
@@ -640,8 +640,18 @@ def get_duffel_flight_offers(
     return result
 
 
+def _flight_logger():
+    if has_app_context():
+        return current_app.logger.getChild("flights")
+    return logging.getLogger(__name__)
+
+
+def _flight_provider():
+    return os.environ.get("FLIGHT_API_PROVIDER", "duffel").strip().lower()
+
+
 def get_live_flight_price(origin, destination, departure_date="", return_date="", passenger_count=1):
-    provider = os.environ.get("FLIGHT_API_PROVIDER", "duffel").lower()
+    provider = _flight_provider()
     if provider == "travelpayouts":
         api_token = (os.environ.get("TRAVELPAYOUTS_API_TOKEN") or "").strip()
         credentials_missing = not api_token
@@ -656,7 +666,7 @@ def get_live_flight_price(origin, destination, departure_date="", return_date=""
             credentials_missing = credentials_missing or not api_secret or api_secret.lower() in {"demo-secret", "demo"}
     if credentials_missing:
         if provider == "travelpayouts":
-            logging.getLogger(__name__).warning("Travelpayouts missing API credentials")
+            _flight_logger().warning("Travelpayouts missing API credentials")
         estimated = estimated_domestic_flight_fare(destination)
         return {"price": estimated, "source": "fallback", "price_type": "estimated", "currency": "MYR", "provider": provider}
     if provider == "duffel":
@@ -683,9 +693,9 @@ def get_live_flight_price(origin, destination, departure_date="", return_date=""
             offers = get_travelpayouts_transport_options(
                 origin, destination, None, departure_date, passenger_count, max_pages=1
             )
-            logging.getLogger(__name__).info(
-                "Travelpayouts %s-%s date=%s offers=%d",
-                get_airport_code(origin), get_airport_code(destination), departure_date, len(offers)
+            _flight_logger().info(
+                "Travelpayouts %s-%s offers=%d",
+                get_airport_code(origin), get_airport_code(destination), len(offers)
             )
             if offers:
                 lowest = min(offers, key=lambda offer: float(offer["value"]))
@@ -699,10 +709,11 @@ def get_live_flight_price(origin, destination, departure_date="", return_date=""
                 }
         except Exception as error:
             # Never include provider response bodies, request headers or credentials.
-            logging.getLogger(__name__).warning(
-                "Travelpayouts %s-%s date=%s failed (%s, HTTP %s)",
-                get_airport_code(origin), get_airport_code(destination), departure_date,
-                type(error).__name__, getattr(error, "status_code", "-"),
+            _flight_logger().warning(
+                "Travelpayouts %s-%s failed (%s, HTTP %s)",
+                get_airport_code(origin), get_airport_code(destination),
+                type(error).__name__,
+                getattr(error, "status_code", None) or getattr(error.__cause__, "code", "-"),
             )
         estimated = estimated_domestic_flight_fare(destination)
         return {"price": estimated, "source": "fallback", "price_type": "estimated", "currency": "MYR", "provider": provider}
@@ -787,7 +798,7 @@ def get_live_flight_price(origin, destination, departure_date="", return_date=""
 
 
 def get_live_flight_offers(origin, destination, departure_date="", return_date="", passenger_count=1):
-    provider = os.environ.get("FLIGHT_API_PROVIDER", "duffel").lower()
+    provider = _flight_provider()
     if provider == "duffel":
         return get_duffel_flight_offers(
             origin, destination, departure_date, return_date, passenger_count
@@ -2281,6 +2292,16 @@ def get_destination_transport_choices(
 
     airport_route = has_airport(origin) and has_airport(destination)
     choices = []
+    provider = _flight_provider()
+    # Only log recognized settings and normalized values, never raw inputs or credentials.
+    _flight_logger().info(
+        "Flight search provider=%s token_present=%s route=%s-%s date=%s action=%s",
+        provider if provider in {"travelpayouts", "duffel", "flightapi", "amadeus"} else "unknown",
+        bool(os.getenv("TRAVELPAYOUTS_API_TOKEN", "").strip()) if provider == "travelpayouts" else "-",
+        get_airport_code(origin) or "?", get_airport_code(destination) or "?",
+        departure_date if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(departure_date)) else "invalid",
+        "lookup" if airport_route else "skip_unsupported_route",
+    )
     if airport_route:
         fare = get_live_flight_price(origin, destination, departure_date, return_date, passenger_count)
         amount = re.search(r"\d+(?:\.\d+)?", str(fare.get("price", "")))
@@ -2735,6 +2756,11 @@ def itinerary_option_metadata(
             "note": "Pengangkutan bas",
         }
 
+    _flight_logger().info(
+        "Flight card=%d flight_available=%s selected=%s",
+        plan_index + 1, any(choice.get("mode") == "Flight" for choice in choices),
+        selected_transport.get("mode"),
+    )
     transport_cost = Decimal("0")
     if selected_transport:
         cost_val = selected_transport.get("cost_value")

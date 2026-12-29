@@ -17,8 +17,9 @@ from services.travelpayouts_graphql_adapter import TravelpayoutsAuthenticationEr
     ("Sarawak", "KCH"), ("Kuching", "KCH"), ("Kuching, Sarawak", "KCH"),
 ])
 def test_plan_flights(client, app, monkeypatch, caplog, destination, code):
-    monkeypatch.setenv("FLIGHT_API_PROVIDER", "travelpayouts")
-    monkeypatch.setenv("TRAVELPAYOUTS_API_TOKEN", "test")
+    caplog.set_level("INFO", logger=app.logger.getChild("flights").name)
+    monkeypatch.setenv("FLIGHT_API_PROVIDER", " travelpayouts ")
+    monkeypatch.setenv("TRAVELPAYOUTS_API_TOKEN", "private-test-token")
     item = Itinerary(destination=destination, duration=1, preferences_json=json.dumps({
         "departure": "Kuala Lumpur", "departure_date": "2099-01-11",
     }))
@@ -37,6 +38,9 @@ def test_plan_flights(client, app, monkeypatch, caplog, destination, code):
     monkeypatch.setattr(booking, "request_travelpayouts_prices_one_way", request)
     page = client.get(url).get_data(as_text=True)
     assert len(queries) == 1
+    assert f"provider=travelpayouts token_present=True route=KUL-{code} date=2099-01-11 action=lookup" in caplog.text
+    assert f"Travelpayouts KUL-{code} offers=1" in caplog.text
+    assert "Flight card=1 flight_available=True selected=Flight" in caplog.text
     assert 'origin: "KUL"' in queries[0] and f'destination: "{code}"' in queries[0]
     assert 'depart_dates: "2099-01-11"' in queries[0]
     assert "MYR 123.45" in page
@@ -54,6 +58,8 @@ def test_plan_flights(client, app, monkeypatch, caplog, destination, code):
     page = client.get(url).get_data(as_text=True)
     assert "Tiada penerbangan masa nyata" not in page
     assert "MYR 123.45" not in page
+    assert f"Travelpayouts KUL-{code} offers=0" in caplog.text
+    assert "Flight card=1 flight_available=False" in caplog.text
     assert "Bas Ekspres" not in page
 
     def fail(*args, **kwargs):
@@ -64,6 +70,7 @@ def test_plan_flights(client, app, monkeypatch, caplog, destination, code):
     assert "Tiada penerbangan masa nyata" not in page
     assert "TravelpayoutsAuthenticationError" in caplog.text
     assert "private response" not in caplog.text
+    assert "private-test-token" not in caplog.text
     assert "Bas Ekspres" not in page
     assert ("Kereta Api Laju ETS" in page) == (code == "PEN")
 
@@ -130,3 +137,17 @@ def test_penang_three_days_offers_distinct_schedules_and_transport(app, client, 
     assert page.count("transport-primary") == 3
     assert page.count("MYR 125.38") == 1
     assert page.count("Kereta Api Laju ETS") == page.count("Bas Ekspres") == 1
+
+
+def test_flight_diagnostics_skipped_route_and_missing_token(app, monkeypatch, caplog):
+    from services.itinerary_service import get_destination_transport_choices
+
+    caplog.set_level("INFO", logger=app.logger.getChild("flights").name)
+    monkeypatch.setenv("FLIGHT_API_PROVIDER", "travelpayouts")
+    monkeypatch.delenv("TRAVELPAYOUTS_API_TOKEN", raising=False)
+    get_destination_transport_choices(destination="Cameron Highlands")
+    assert "action=skip_unsupported_route" in caplog.text
+    assert "missing API credentials" not in caplog.text
+    get_destination_transport_choices(destination="Pulau Pinang", departure_date="2099-01-11")
+    assert "token_present=False route=KUL-PEN" in caplog.text
+    assert "Travelpayouts missing API credentials" in caplog.text
